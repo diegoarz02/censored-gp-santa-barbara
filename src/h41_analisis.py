@@ -176,7 +176,7 @@ def main():
 
 El experimento principal impone la censura por cuantiles sobre campos que no la tienen. El argumento
 de validez es correcto —un límite de laboratorio fijo que produce un c % de no detectados *es* un
-cuantil— pero un revisor lo iba a señalar.
+cuantil— pero quedaba abierto a esa objeción.
 
 La respuesta estaba en los datos y no costó recolectar nada: **seis metales con censura real en las
 mismas 114 localizaciones, el mismo día y el mismo laboratorio**, cubriendo de 37.7 % a 93.0 %.
@@ -200,7 +200,7 @@ predice la que se observa cuando la censura la puso el laboratorio.
 
 ## Lo que no hay que sobrevender
 
-Las dos mitades **no son el mismo experimento**, y conviene decirlo antes de que lo diga un revisor:
+Las dos mitades **no son el mismo experimento**, y conviene decirlo:
 
 * La censura impuesta tiene **10 réplicas por celda** y campos de verdad completos; la real tiene
   **un solo conjunto de datos por metal** y cinco pliegues.

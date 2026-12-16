@@ -1,0 +1,17 @@
+analyte,statistic,V16_p,TABLE14_p,V16_compat,TABLE14_compat,identica
+As,median_log,0.6717,0.6717,True,True,True
+As,sd_log,0.48,0.48,True,True,True
+As,max_log,0.4383,0.4383,True,True,True
+Ba,median_log,0.43,0.43,True,True,True
+Ba,sd_log,0.4783,0.4783,True,True,True
+Ba,max_log,0.3067,0.3067,True,True,True
+Pb,median_log,0.3317,0.3317,True,True,True
+Pb,sd_log,0.4933,0.4933,True,True,True
+Pb,max_log,0.0767,0.0767,True,True,True
+Hg,median_log,0.385,0.3567,True,True,False
+Hg,sd_log,0.475,0.4767,True,True,False
+Hg,max_log,0.9717,0.9533,True,True,False
+Cd,median_log,0.005,0.145,False,True,False
+Cd,sd_log,1.0,0.92,False,True,False
+Cd,max_log,0.8333,0.6417,True,True,False
+Cd,pct_censored,0.0933,0.27,True,True,False

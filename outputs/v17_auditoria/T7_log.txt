@@ -1,0 +1,63 @@
+g++ not available, if using conda: `conda install gxx`
+NUTS[nutpie]: [beta0, beta, b_background, ell, sigma_tot, rho, f_rotated_, log_tau]
+a_logLD: 320 s
+  resolucion 50m: 7381 celdas, 456s
+                                                          0
+especificacion               (a) centro = log(LD) = log 0.5
+centro_prior_beta0                                -0.693147
+rhat_max                                           1.009065
+ess_bulk_min                                     978.564637
+ess_tail_min                                    1487.297658
+divergencias                                              0
+segundos_ajuste                                  320.088533
+beta0_media                                       -1.165878
+beta0_ic95_bajo                                   -2.224257
+beta0_ic95_alto                                    0.012295
+pct_dominio_P_gt_0.5                              16.393443
+area_excedida_mediana_pct                         30.592061
+area_excedida_ic95_bajo_pct                       14.929888
+area_excedida_ic95_alto_pct                       48.421962
+E_area_agri_pct                                   30.914358
+NUTS[nutpie]: [beta0, beta, b_background, ell, sigma_tot, rho, f_rotated_, log_tau]
+b_mean114: 415 s
+  resolucion 50m: 7381 celdas, 477s
+                                                                                         1
+especificacion               (b) centro = media de log c de los 114 (censurados en log LD)
+centro_prior_beta0                                                               -0.114495
+rhat_max                                                                          1.003546
+ess_bulk_min                                                                    1077.50217
+ess_tail_min                                                                   1537.740027
+divergencias                                                                             0
+segundos_ajuste                                                                 415.139511
+beta0_media                                                                      -0.772648
+beta0_ic95_bajo                                                                  -1.915992
+beta0_ic95_alto                                                                   0.410879
+pct_dominio_P_gt_0.5                                                             20.403739
+area_excedida_mediana_pct                                                        32.692047
+area_excedida_ic95_bajo_pct                                                      16.460845
+area_excedida_ic95_alto_pct                                                      50.386465
+E_area_agri_pct                                                                  32.806679
+NUTS[nutpie]: [beta0, beta, b_background, ell, sigma_tot, rho, f_rotated_, log_tau]
+c_control: 354 s
+  resolucion 50m: 7381 celdas, 323s
+                                                                                                            2
+especificacion               (c) control: centro por defecto (media de log-detecciones), reproduce flip_LD_Cd
+centro_prior_beta0                                                                                   2.174957
+rhat_max                                                                                             1.005573
+ess_bulk_min                                                                                       885.796479
+ess_tail_min                                                                                      1334.850811
+divergencias                                                                                                0
+segundos_ajuste                                                                                    354.356124
+beta0_media                                                                                          1.047232
+beta0_ic95_bajo                                                                                     -0.224839
+beta0_ic95_alto                                                                                       2.33575
+pct_dominio_P_gt_0.5                                                                                38.612654
+area_excedida_mediana_pct                                                                           40.387481
+area_excedida_ic95_bajo_pct                                                                         22.448855
+area_excedida_ic95_alto_pct                                                                         56.537393
+E_area_agri_pct                                                                                     40.167406
+                                                                  especificacion  centro_prior_beta0  rhat_max  ess_bulk_min  ess_tail_min  divergencias  segundos_ajuste  beta0_media  beta0_ic95_bajo  beta0_ic95_alto  pct_dominio_P_gt_0.5  area_excedida_mediana_pct  area_excedida_ic95_bajo_pct  area_excedida_ic95_alto_pct  E_area_agri_pct
+                                         principal (flip_LD_Cd.nc, ya publicado)              2.1750    1.0051      767.0524      844.5098             0         155.6600       1.0508          -0.2337           2.3860               38.1656                    40.0894                      22.1108                      56.3074          39.8230
+                                                  (a) centro = log(LD) = log 0.5             -0.6931    1.0091      978.5646     1487.2977             0         320.0885      -1.1659          -2.2243           0.0123               16.3934                    30.5921                      14.9299                      48.4220          30.9144
+                   (b) centro = media de log c de los 114 (censurados en log LD)             -0.1145    1.0035     1077.5022     1537.7400             0         415.1395      -0.7726          -1.9160           0.4109               20.4037                    32.6920                      16.4608                      50.3865          32.8067
+(c) control: centro por defecto (media de log-detecciones), reproduce flip_LD_Cd              2.1750    1.0056      885.7965     1334.8508             0         354.3561       1.0472          -0.2248           2.3358               38.6127                    40.3875                      22.4489                      56.5374          40.1674

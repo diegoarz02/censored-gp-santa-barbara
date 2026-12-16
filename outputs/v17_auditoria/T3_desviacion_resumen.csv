@@ -1,0 +1,5 @@
+metal,cantidad,clave,media,minimo,maximo,fuente
+Hg,sd de eta(s) (clave 'f' de predict_field),Hg_sd_f,0.9542839458146727,0.2786435898661135,1.835460044434589,outputs/springer_r2/posterior_maps_Hg_refuerzo.npz
+Hg,sd de y(s) (observacion nueva),Hg_sd_y,1.4219536818112792,1.0490508413930135,2.1213609572080196,outputs/springer_r2/posterior_maps_Hg_refuerzo.npz
+Cd,sd de eta(s) (clave 'f' de predict_field),Cd_sd_f,1.7700661292092008,0.5878309690616256,3.65379633300959,"recalculado con predict_field (semilla 20260906, 4000 muestras) y verificado contra maps_50m.npz"
+Cd,sd de y(s) (observacion nueva),Cd_sd_y,2.6954512731504847,2.0536971405946507,4.163263646242132,"recalculado con predict_field (semilla 20260906, 4000 muestras) y verificado contra maps_50m.npz"

@@ -1,0 +1,13 @@
+figure,width_mm,height_mm,text_min_pt,text_max_pt,base_min_pt,fonts,all_arial,pdf_fonts_embedded,eps_fonts_embedded,eps_mb,line_min_pt,text_contrast_min,pdf_title
+Fig1,174.0,116.0,8.1,9.0,9.0,Arial-BoldMT ArialMT,True,True,True,0.6,0.35,21.0,"Fig1 - Study site, sampling design and mercury concentration"
+Fig2,174.0,110.0,9.0,9.0,9.0,Arial-BoldMT ArialMT,True,True,True,5.0,0.35,21.0,Fig2 - Spatial pattern of censoring
+Fig3,174.0,122.0,8.1,9.0,8.1,Arial-BoldItalicMT Arial-BoldMT Arial-ItalicMT ArialMT,True,True,True,0.8,0.5,21.0,Fig3 - Plate diagram of the generative model
+Fig4,84.0,106.0,8.1,9.0,9.0,ArialMT,True,True,True,0.4,0.6,21.0,Fig4 - Prior predictive check
+Fig5,174.0,176.0,8.1,9.0,9.0,Arial-BoldMT Arial-ItalicMT ArialMT,True,True,True,1.5,0.45,21.0,Fig5 - Traces of the site fits
+Fig6,84.0,96.0,8.1,9.0,9.0,Arial-BoldMT Arial-ItalicMT ArialMT,True,True,True,0.6,0.5,21.0,Fig6 - Traces of the arsenic stress test
+Fig7,174.0,110.0,9.0,9.0,9.0,Arial-BoldMT Arial-ItalicMT ArialMT,True,True,True,0.5,0.4,21.0,Fig7 - Posterior predictive check
+Fig8,84.0,92.0,9.0,9.0,9.0,Arial-ItalicMT ArialMT,True,True,True,0.4,0.35,21.0,Fig8 - Coverage against imposed censoring
+Fig9,174.0,58.0,8.1,9.0,9.0,Arial-ItalicMT ArialMT,True,True,True,0.5,0.4,21.0,Fig9 - Simulation-based calibration rank histograms
+Fig10,174.0,168.0,8.1,9.0,9.0,Arial-BoldMT ArialMT,True,True,True,14.4,0.35,18.9,Fig10 - Mercury maps
+Fig11,174.0,168.0,8.1,9.0,9.0,Arial-BoldMT ArialMT,True,True,True,14.4,0.35,18.9,Fig11 - Cadmium maps
+Fig12,174.0,168.0,8.1,9.0,9.0,Arial-BoldMT Arial-ItalicMT ArialMT,True,True,True,14.5,0.35,18.9,Fig12 - Cadmium exceedance probability

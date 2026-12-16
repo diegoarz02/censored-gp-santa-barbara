@@ -1,0 +1,17 @@
+analyte,statistic,observed,replicated_mean,rep_ci95_low,rep_ci95_high,p_bayes,compatible,idata
+Hg,median_log,4.1047,4.0371,3.6099,4.4443,0.385,True,probe_Hg_strict_2026-10-26_ta0999.nc
+Hg,sd_log,1.7998,1.7965,1.5527,2.069,0.475,True,probe_Hg_strict_2026-10-26_ta0999.nc
+Hg,max_log,7.0716,8.0349,7.0598,9.3082,0.9717,True,probe_Hg_strict_2026-10-26_ta0999.nc
+Pb,median_log,5.9558,5.8709,5.5146,6.2158,0.3317,True,main_Pb.nc
+Pb,sd_log,1.7928,1.7936,1.6186,1.9885,0.4933,True,main_Pb.nc
+Pb,max_log,10.9682,10.2172,9.3049,11.3958,0.0767,True,main_Pb.nc
+As,median_log,4.5109,4.5691,4.3329,4.8138,0.6717,True,main_As.nc
+As,sd_log,1.1093,1.1075,0.9706,1.2544,0.48,True,main_As.nc
+As,max_log,7.4559,7.4304,6.7819,8.3587,0.4383,True,main_As.nc
+Ba,median_log,5.5139,5.4943,5.2725,5.7192,0.43,True,main_Ba.nc
+Ba,sd_log,1.3169,1.3159,1.1897,1.4546,0.4783,True,main_Ba.nc
+Ba,max_log,8.5562,8.4089,7.8207,9.1869,0.3067,True,main_Ba.nc
+Cd,median_log,1.9459,0.8531,0.2058,1.7013,0.005,False,flip_LD_Cd.nc
+Cd,sd_log,0.6372,1.4714,0.9731,2.0794,1.0,False,flip_LD_Cd.nc
+Cd,max_log,3.8373,5.1193,2.9332,8.2216,0.8333,True,flip_LD_Cd.nc
+Cd,pct_censored,79.8246,73.3421,64.9123,82.4561,0.0933,True,flip_LD_Cd.nc

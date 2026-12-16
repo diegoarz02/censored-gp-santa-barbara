@@ -1,0 +1,63 @@
+== T5: pruebas de la verosimilitud censurada (sbmodel.build_censored_gp) ==
+Cd: LD (reported_limit) = 0.5, resolucion = 0.1, 91 censurados de 114
+
+-- 1. Casos controlados: potencial del modelo vs integracion numerica independiente (quad) --
+   v = 2.3, resolucion 0.1: |modelo - quad| deteccion 1.6e-08 (vs mpmath 40 digitos 1.6e-08); censurada 1.2e-08 (vs mpmath 1.2e-08)
+   v = 7, resolucion 0.1: |modelo - quad| deteccion 1.7e-08 (vs mpmath 40 digitos 1.7e-08); censurada 1.4e-08 (vs mpmath 1.4e-08)
+   v = 46.4, resolucion 0.1: |modelo - quad| deteccion 6.9e-09 (vs mpmath 40 digitos 6.9e-09); censurada 1.6e-08 (vs mpmath 1.6e-08)
+   v = 58000, resolucion 1: |modelo - quad| deteccion 1.3e-07 (vs mpmath 40 digitos 1.3e-07); censurada 1.7e-08 (vs mpmath 1.7e-08)
+   v = 91, resolucion 1: |modelo - quad| deteccion 1.7e-08 (vs mpmath 40 digitos 1.7e-08); censurada 1.5e-08 (vs mpmath 1.5e-08)
+   v = 0.5, resolucion 0.1: |modelo - quad| deteccion 5.6e-09 (vs mpmath 40 digitos 5.6e-09); censurada 1.9e-08 (vs mpmath 1.9e-08)
+FALLA | 1a. deteccion con intervalo [v-d/2, v+d/2): potencial = log de la integral (quad) [tolerancia 1e-8] | max |dif| = 1.33e-07. (vs mpmath: 1.3e-07)
+PASA  | 1a. deteccion con intervalo [v-d/2, v+d/2): potencial = log de la integral (quad) [tolerancia operativa 1e-5] | max |dif| = 1.33e-07
+FALLA | 1b. no deteccion bajo L: potencial = log P(y < log L) (quad) [tolerancia 1e-8] | max |dif| = 1.93e-08. (vs mpmath: 1.9e-08)
+PASA  | 1b. no deteccion bajo L: potencial = log P(y < log L) (quad) [tolerancia operativa 1e-5] | max |dif| = 1.93e-08
+
+-- 2. Muestra real: 10 observaciones de Cd (detectadas y censuradas) con sigma_tot y rho fijos --
+   5 detectadas y 5 censuradas, de las cuales 1 compuestas; sigma_tot = 1.7, rho = 0.45
+FALLA | 2a. logp de las detecciones: modelo PyMC = calculo manual (quad) [tolerancia 1e-8] | max |dif| = 4.04e-08. modelo -29.9148981846, manual -29.9148982250
+PASA  | 2a. logp de las detecciones: modelo PyMC = calculo manual (quad) [tolerancia operativa 1e-5] | max |dif| = 4.04e-08
+FALLA | 2b. logp de las censuradas: modelo PyMC = calculo manual (quad) [tolerancia 1e-8] | max |dif| = 6.59e-08. modelo -23.0167230350, manual -23.0167229692
+PASA  | 2b. logp de las censuradas: modelo PyMC = calculo manual (quad) [tolerancia operativa 1e-5] | max |dif| = 6.59e-08
+PASA  | 2c. sigma_n fijado = sigma_tot*sqrt(1-rho) (eta = sigma_tot*sqrt(rho)) | sigma_n modelo 1.260753742806, esperado 1.260753742806; eta = 1.140395
+FALLA | 2d. formula cerrada con Phi (extremos en log) = potencial [tolerancia 1e-8] | max |dif| = 4.04e-08. 
+PASA  | 2d. formula cerrada con Phi (extremos en log) = potencial [tolerancia operativa 1e-5] | max |dif| = 4.04e-08
+
+-- 3. Propiedades --
+PASA  | 3a. los extremos del intervalo pasan a log antes de evaluar Phi | con extremos en log la diferencia es 4.0e-08; con extremos lineales seria 703.0
+PASA  | 3b. cada analito con censura tiene un unico LD en reported_limit, igual al de TABLE1, y ninguna deteccion queda bajo el LD; los sin censura no tienen LD | Ag: LD 0.6, minimo detectado 1.9; Bi: LD 1.5, minimo detectado 15.2; Cd: LD 0.5, minimo detectado 2.3; Co: LD 0.8, minimo detectado 2.2; Ni: LD 1.0, minimo detectado 8.0; Sb: LD 2.5, minimo detectado 16.3
+PASA  | 3c. el LD que recibe el modelo principal (nb02.metal_arrays) y la validacion cruzada del Cd (cv_cd_LD.py) sale de reported_limit | en el enmascaramiento el umbral es el cuantil, por diseno
+PASA  | 3d. el redondeo no se cuenta dos veces | variables observadas = 0; potenciales = ['logp_detected', 'logp_censored']; una deteccion entra solo como integral sobre su intervalo de redondeo, sin densidad puntual adicional
+PASA  | 3e. la sigma_i de las muestras compuestas incluye tau (sd_i = sigma_n * exp(log_tau * compuesta)) | el potencial coincide con el calculo con tau (dif 6.6e-08); sin tau diferiria 4.367 (1 censuradas compuestas en la muestra). Nota: ninguna deteccion de Cd es compuesta (las 23 son simples)
+   detecciones compuestas por analito: {'Ag': 0, 'As': 30, 'Ba': 30, 'Bi': 0, 'Cd': 0, 'Co': 16, 'Hg': 30, 'Ni': 0, 'Pb': 30, 'Sb': 0}
+PASA  | 3f. la diferencia de CDF (log-diff-exp) es finita en todas las evaluaciones de los 5 ajustes finales | formula a + log1p(-exp(b-a)); 0 valores no finitos de 2372000 (iteraciones posteriores x detecciones); |z| maximo = 5.01
+   limite numerico (informativo, no es falla de los datos): intervalo de 0.04 sd en la cola superior, z = 4, 6, 8, 10, 12 -> formula del modelo: -12.22, -22.26, -36.04, -inf, -inf | referencia mpmath: -12.22, -22.26, -36.29, -54.33, -76.37
+   (la formula da -inf cuando ambos logcdf se acercan a 0, z > ~8 en la cola superior; los datos llegan a |z| = 5.0)
+
+PASA  | 3g. la sustitucion L/2 solo entra en los modelos de referencia | default substitute_half_lod=False: True; con L/2 desaparece logp_censored y todo se trata como deteccion con el valor LD/2 (dif vs quad 2.8e-08); 9 llamadas con substitute_half_lod=True, todas en modelos 'GP with L/2'/sustitucion: src/a2_baseline_no_convergencia.py:65, src/c2_recovery_reps.py:160, src/h_masking_distance_censoring.py:111, src/q1_t2_cobertura_50_80.py:105, notebooks/_src/masking_worker.py:181, notebooks/_src/masking_worker.py:257, notebooks/_src/nb02.py:819, notebooks/_src/nb02_b_priors.py:241, notebooks/_src/worker_v4.py:52
+PASA  | 3h. el modelo censurado de los experimentos no sustituye (MODELS['censored GP'] = limit_as_parameter=False, sin substitute_half_lod) | worker_v4.py:50-53
+
+-- 4. Precision de logcdf de PyMC (origen de las diferencias de 1e-8 en las pruebas numericas) --
+PASA  | 4. pm.logcdf(Normal) coincide con scipy.special.log_ndtr en z in [-38, 8] con error absoluto del orden de 1e-8 (no es un error de formula) | max |pm.logcdf - log_ndtr| = 2.61e-08 (vs mpmath en una submuestra: 1.71e-08); el error de logcdf se amplifica en intervalos estrechos (resolucion 1 sobre valores de 58000)
+
+RESUMEN: 15/20 pruebas PASA (5 FALLA)
+  FALLA  1a. deteccion con intervalo [v-d/2, v+d/2): potencial = log de la integral (quad) [tolerancia 1e-8]
+  PASA   1a. deteccion con intervalo [v-d/2, v+d/2): potencial = log de la integral (quad) [tolerancia operativa 1e-5]
+  FALLA  1b. no deteccion bajo L: potencial = log P(y < log L) (quad) [tolerancia 1e-8]
+  PASA   1b. no deteccion bajo L: potencial = log P(y < log L) (quad) [tolerancia operativa 1e-5]
+  FALLA  2a. logp de las detecciones: modelo PyMC = calculo manual (quad) [tolerancia 1e-8]
+  PASA   2a. logp de las detecciones: modelo PyMC = calculo manual (quad) [tolerancia operativa 1e-5]
+  FALLA  2b. logp de las censuradas: modelo PyMC = calculo manual (quad) [tolerancia 1e-8]
+  PASA   2b. logp de las censuradas: modelo PyMC = calculo manual (quad) [tolerancia operativa 1e-5]
+  PASA   2c. sigma_n fijado = sigma_tot*sqrt(1-rho) (eta = sigma_tot*sqrt(rho))
+  FALLA  2d. formula cerrada con Phi (extremos en log) = potencial [tolerancia 1e-8]
+  PASA   2d. formula cerrada con Phi (extremos en log) = potencial [tolerancia operativa 1e-5]
+  PASA   3a. los extremos del intervalo pasan a log antes de evaluar Phi
+  PASA   3b. cada analito con censura tiene un unico LD en reported_limit, igual al de TABLE1, y ninguna deteccion queda bajo el LD; los sin censura no tienen LD
+  PASA   3c. el LD que recibe el modelo principal (nb02.metal_arrays) y la validacion cruzada del Cd (cv_cd_LD.py) sale de reported_limit
+  PASA   3d. el redondeo no se cuenta dos veces
+  PASA   3e. la sigma_i de las muestras compuestas incluye tau (sd_i = sigma_n * exp(log_tau * compuesta))
+  PASA   3f. la diferencia de CDF (log-diff-exp) es finita en todas las evaluaciones de los 5 ajustes finales
+  PASA   3g. la sustitucion L/2 solo entra en los modelos de referencia
+  PASA   3h. el modelo censurado de los experimentos no sustituye (MODELS['censored GP'] = limit_as_parameter=False, sin substitute_half_lod)
+  PASA   4. pm.logcdf(Normal) coincide con scipy.special.log_ndtr en z in [-38, 8] con error absoluto del orden de 1e-8 (no es un error de formula)

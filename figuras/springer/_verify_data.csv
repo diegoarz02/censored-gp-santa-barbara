@@ -1,0 +1,13 @@
+figure,v18_source,data_artists_v18,data_artists_new,data_identical,colour_scales_identical,axis_limits_identical
+Fig1,fig1,6.0,6.0,True,True,True
+Fig2,fig27,33.0,33.0,True,True,True
+Fig3,plate diagram (no data),,,not applicable,,
+Fig4,fig5b,10.0,10.0,True,True,True
+Fig5,fig37,40.0,40.0,True,True,True
+Fig6,fig29,8.0,8.0,True,True,True
+Fig7,fig36,32.0,32.0,True,True,True
+Fig8,fig28_es,9.0,9.0,True,True,True
+Fig9,fig35b,50.0,50.0,True,True,True
+Fig10,map,13.0,13.0,True,True,True
+Fig11,map,13.0,13.0,True,True,True
+Fig12,map + map,16.0,16.0,True,True,True

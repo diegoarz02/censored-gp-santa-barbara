@@ -1,0 +1,12 @@
+item,bloque_de_prueba,valor_global,valor_sin_prueba,diferencia,ocurre_en
+"centro del prior de beta0 (y_bar, Cd)",0,2.174957265796086,2.142886678901466,-0.03207058689462006,"NO: build_censored_gp recibe solo los valores de entrenamiento (cv_cd_LD.py, worker_v4.py, masking_worker.py)"
+"min_detected (cota de la razon limit_ratio), Cd",0,2.3,2.3,0.0,"SI en masking_worker.run_cv_fold con 'censored GP' (limit_as_parameter=True, min_det sobre los 114); NO en cv_cd_LD.py (L=LD fijo)"
+"centro del prior de beta0 (y_bar, Cd)",1,2.174957265796086,2.174957265796086,0.0,"NO: build_censored_gp recibe solo los valores de entrenamiento (cv_cd_LD.py, worker_v4.py, masking_worker.py)"
+"min_detected (cota de la razon limit_ratio), Cd",1,2.3,2.3,0.0,"SI en masking_worker.run_cv_fold con 'censored GP' (limit_as_parameter=True, min_det sobre los 114); NO en cv_cd_LD.py (L=LD fijo)"
+"centro del prior de beta0 (y_bar, Cd)",2,2.174957265796086,2.0599420521718663,-0.11501521362421974,"NO: build_censored_gp recibe solo los valores de entrenamiento (cv_cd_LD.py, worker_v4.py, masking_worker.py)"
+"min_detected (cota de la razon limit_ratio), Cd",2,2.3,2.3,0.0,"SI en masking_worker.run_cv_fold con 'censored GP' (limit_as_parameter=True, min_det sobre los 114); NO en cv_cd_LD.py (L=LD fijo)"
+"centro del prior de beta0 (y_bar, Cd)",3,2.174957265796086,2.347991853481094,0.17303458768500812,"NO: build_censored_gp recibe solo los valores de entrenamiento (cv_cd_LD.py, worker_v4.py, masking_worker.py)"
+"min_detected (cota de la razon limit_ratio), Cd",3,2.3,4.0,1.7000000000000002,"SI en masking_worker.run_cv_fold con 'censored GP' (limit_as_parameter=True, min_det sobre los 114); NO en cv_cd_LD.py (L=LD fijo)"
+"centro del prior de beta0 (y_bar, Cd)",4,2.174957265796086,2.1453047041536797,-0.029652561642406372,"NO: build_censored_gp recibe solo los valores de entrenamiento (cv_cd_LD.py, worker_v4.py, masking_worker.py)"
+"min_detected (cota de la razon limit_ratio), Cd",4,2.3,2.3,0.0,"SI en masking_worker.run_cv_fold con 'censored GP' (limit_as_parameter=True, min_det sobre los 114); NO en cv_cd_LD.py (L=LD fijo)"
+umbral de censura del enmascaramiento (cuantil de los 114 valores),todos,1368.0,86.0,6.286549707602339,"SI en worker_v4.run_deep (limit = np.quantile(value, level) antes de separar entrenamiento y prueba); columnas: puntos de prueba, los que cambian de estado, % (outputs/springer_r1/umbral_fuga.csv)"

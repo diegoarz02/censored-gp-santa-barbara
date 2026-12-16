@@ -45,38 +45,67 @@
 !/figuras/*.csv
 !/figuras/*.tex
 
-# --- figuras/serra/: SERRA submission figures. Unlike the rule above, the TIFF IS the
+# --- figuras/springer/: Springer submission figures. Unlike the rule above, the TIFF IS the
 # deliverable here (journals ask for a 600 dpi raster, not a redundant duplicate of the PDF), and
 # EPS is the third required format -- so all three stay, plus the verification CSVs/thumbnails
-# (SERRA-R1 T7). The _prev/ backup of a figure about to be replaced is deliberately NOT published:
+# (Springer-R1 T7). The _prev/ backup of a figure about to be replaced is deliberately NOT published:
 # it is a local safety copy, not deliverable evidence. ---
-!/figuras/serra/
-/figuras/serra/*
-!/figuras/serra/*.pdf
-!/figuras/serra/*.eps
-!/figuras/serra/*.tif
-!/figuras/serra/*.csv
-!/figuras/serra/*.png
+!/figuras/springer/
+/figuras/springer/*
+!/figuras/springer/*.pdf
+!/figuras/springer/*.eps
+!/figuras/springer/*.tif
+!/figuras/springer/*.csv
+!/figuras/springer/*.png
 
-# --- outputs/: private by design (internal audit reports) -- EXCEPT outputs/serra_r1/, the
-# reproducible-evidence CSV/informe for the pre-submission review (SERRA-R1), which is meant to be
+# --- outputs/: private by design (internal audit reports) -- EXCEPT outputs/springer_r1/, the
+# reproducible-evidence CSV/informe for the pre-submission review (Springer-R1), which is meant to be
 # public. No checkpoints (.nc/.npz) go here regardless. ---
 /outputs/*
-!/outputs/serra_r1/
-/outputs/serra_r1/*
-!/outputs/serra_r1/*.csv
-!/outputs/serra_r1/*.md
-!/outputs/serra_r1/*.txt
+!/outputs/springer_r1/
+/outputs/springer_r1/*
+!/outputs/springer_r1/*.csv
+!/outputs/springer_r1/*.md
+!/outputs/springer_r1/*.txt
+!/outputs/springer_r1/FigS1_latent_diagnostics.pdf
 
-# --- outputs/serra_r2/: same rule for the second evidence round (mercury results recomputed with the
+# --- outputs/springer_r2/: same rule for the second evidence round (mercury results recomputed with the
 # reinforced fit). One small derived-summary .npz (map products, no posterior draws) is shipped on
 # purpose; its _prev/ backups stay local. ---
-!/outputs/serra_r2/
-/outputs/serra_r2/*
-!/outputs/serra_r2/*.csv
-!/outputs/serra_r2/*.md
-!/outputs/serra_r2/*.txt
-!/outputs/serra_r2/posterior_maps_Hg_refuerzo.npz
+!/outputs/springer_r2/
+/outputs/springer_r2/*
+!/outputs/springer_r2/*.csv
+!/outputs/springer_r2/*.md
+!/outputs/springer_r2/*.txt
+!/outputs/springer_r2/posterior_maps_Hg_refuerzo.npz
+
+# --- outputs/v16_ppc/, v17_auditoria/, v18_figuras/: posterior predictive check, audit tables and the
+# Spanish class-version figures. Tables, logs and summaries only: no checkpoints (.nc) and no working
+# reports (V16_REPORT.md, V17_REPORT.md). ---
+!/outputs/v16_ppc/
+/outputs/v16_ppc/*
+!/outputs/v16_ppc/*.csv
+!/outputs/v16_ppc/*.txt
+!/outputs/v17_auditoria/
+/outputs/v17_auditoria/*
+!/outputs/v17_auditoria/*.csv
+!/outputs/v17_auditoria/*.txt
+!/outputs/v17_auditoria/*.md
+/outputs/v17_auditoria/V17_REPORT.md
+# the number-tracing table and the scripts that build it quote the manuscript: kept local
+/outputs/v17_auditoria/consistencia_numerica.csv
+/outputs/v17_auditoria/consistencia_numerica.md
+/src/v17_consistencia*.py
+/src/v17_cobertura_cifras.py
+!/outputs/v17_auditoria/figuras_es/
+/outputs/v17_auditoria/figuras_es/*
+!/outputs/v17_auditoria/figuras_es/FIG38_bloques_cv_es.pdf
+!/outputs/v18_figuras/
+/outputs/v18_figuras/*
+!/outputs/v18_figuras/*.pdf
+!/outputs/v18_figuras/*.png
+!/outputs/v18_figuras/*.csv
+!/outputs/v18_figuras/V18_REPORT.md
 
 # --- never, anywhere, regardless of the allowlist above ---
 .env

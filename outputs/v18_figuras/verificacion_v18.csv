@@ -1,0 +1,14 @@
+figura,ancho_objetivo_mm,ancho_pdf_mm,alto_pdf_mm,fuente_min_texto_pt,fuente_min_con_subindices_pt,datos_identicos,escalas_color_identicas,limites_ejes_identicos,artistas_v17,artistas_v18,rotulos
+FIG1_sampling_design_and_mercury,75,75.0,108.0,8.0,7.2,True,True,True,6,6,«Este (km)» 2 veces → 1 centrado bajo los dos paneles; «Norte UTM 18S (km)» 1 vez (panel a)
+FIG27_censura_espacial,79,79.0,75.0,8.0,8.0,True,True,True,33,33,sin repeticiones (cada panel tiene rótulos distintos); re-maquetada a 79 mm
+FIG30_plate_diagram,88,88.0,148.0,7.2,7.2,True,True,True,,idéntica a la V17 (misma función),sin cambios respecto de la V17 (ya medía el ancho final y no repite rótulos)
+FIG5b_prior_predictive_concentrations,75,75.0,100.0,8.0,7.2,True,True,True,10,10,sin repeticiones en v17 (un solo eje x); se mantiene; leyenda en dos columnas al ancho de 75 mm
+FIG37_trazas_sitio,84,84.0,148.0,8.0,7.2,True,True,True,40,40,«Iteración (tras el calentamiento)» 2 veces → 1 (supxlabel); «σ_n» sin repetir el nombre del metal en la columna derecha
+FIG29_trazas_no_convergencia,79,79.0,76.0,8.0,7.2,True,True,True,8,8,«σ_f» 2 veces → 1 (supylabel); «iteración» solo en el panel inferior
+FIG36_ppc_final,88,88.0,114.4,8.0,8.0,True,True,True,32,32,"nombres de metal del eje y en (b) quitados (iguales a los de (a), misma fila); cada eje x tiene un rótulo distinto"
+FIG28_coverage_three_models,88,88.0,50.0,8.0,8.0,True,True,True,,idéntica a la V17 (misma función),sin cambios respecto de la V17 (ya medía el ancho final y no repite rótulos)
+FIG35b_sbc_ranks_5param,181,181.0,54.0,8.0,7.2,True,True,True,50,50,«Rango normalizado» 5 veces → 1 (supxlabel); «Réplicas» 1 vez (eje y compartido)
+FIG17_Hg_mean_and_uncertainty,88,88.0,118.0,7.5,7.2,True,True,True,13,13,«Este UTM 18S (km)» 2 veces → 1 centrado bajo los dos paneles; «Norte UTM 18S (km)» 1 vez (panel a)
+FIG17_Cd_mean_and_uncertainty,88,88.0,118.0,7.5,7.2,True,True,True,13,13,«Este UTM 18S (km)» 2 veces → 1 centrado bajo los dos paneles; «Norte UTM 18S (km)» 1 vez (panel a)
+FIG18_Cd_exceedance,72,72.0,84.0,7.5,7.2,True,True,True,8,8,un solo «Este UTM 18S (km)» y un solo «Norte UTM 18S (km)» (ya era así); re-maquetada a 72 mm
+FIG18_Cd_exceedance_residential,72,72.0,84.0,7.5,7.2,True,True,True,8,8,un solo «Este UTM 18S (km)» y un solo «Norte UTM 18S (km)» (ya era así); re-maquetada a 72 mm

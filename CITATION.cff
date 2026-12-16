@@ -7,22 +7,22 @@ authors:
     given-names: "Diego Alonso"
     orcid: "https://orcid.org/0000-0002-6987-3948"
     affiliation: "Universidad Nacional Mayor de San Marcos"
-version: v2.0.1
-doi: 10.5281/zenodo.24353450
+version: v2.1.0
+doi: 10.5281/zenodo.24347679
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.24353450
-    description: "Version v2.0.1 (this version)"
-  - type: doi
     value: 10.5281/zenodo.24347679
-    description: "Concept DOI (all versions)"
+    description: "Concept DOI (all versions; resolves to the latest one)"
+  - type: doi
+    value: 10.5281/zenodo.24353450
+    description: "Version v2.0.1 (previous version)"
   - type: doi
     value: 10.5281/zenodo.24347680
-    description: "Version v2.0.0 (previous version)"
-date-released: 2026-11-18
+    description: "Version v2.0.0 (earlier version)"
+date-released: 2026-12-16
 license: MIT
 repository-code: "https://github.com/diegoarz02/censored-gp-santa-barbara"
-abstract: "Code and analytical data supporting the article on Bayesian spatial geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mercury mine (Huancavelica, Peru): a spatial Gaussian process with an interval-censored (Tobit) likelihood, compared against substitution by half the detection limit and ordinary kriging through spatial block cross-validation and a masking experiment, and used to map concentrations, uncertainty and exceedance probabilities."
+abstract: "Code and analytical data supporting the article on Bayesian spatial geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mercury mine (Huancavelica, Peru): a spatial Gaussian process with an interval-censored (Tobit) likelihood, compared against substitution by half the detection limit and ordinary kriging through spatial block cross-validation and a masking experiment, and used to map concentrations, uncertainty and exceedance probabilities. Version v2.1.0 adds the article figures redrawn to the Springer artwork guidelines, a posterior predictive check of the final fits, an audit of figures, cross-validation, likelihood and prior sensitivity, and class-version figures in Spanish; no previously reported result changed."
 keywords:
   - censored data
   - Gaussian process

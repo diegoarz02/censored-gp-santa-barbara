@@ -1,0 +1,6 @@
+param,label,n_replicates,chi2,p_value,uniform_p_gt_0.05,counts_10_bins
+eta,sigma_f,200,12.4,0.191687,True,31 18 20 18 22 18 15 19 26 13
+ell_0,ell_1,200,8.1,0.524101,True,23 19 20 22 29 17 20 17 13 20
+ell_1,ell_2,200,8.0,0.534146,True,25 20 14 16 16 21 18 19 26 25
+sigma_n,sigma_n,200,8.6,0.474986,True,20 12 25 16 24 17 22 22 25 17
+beta0,beta_0,200,42.4,3e-06,False,47 21 15 15 17 19 18 18 15 15

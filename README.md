@@ -6,11 +6,19 @@
 
 ## About
 
-Code and analytical data for the article **"Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"**, submitted to *Stochastic Environmental Research and Risk Assessment* (SERRA). Author: Diego Alonso Araujo Villegas, Universidad Nacional Mayor de San Marcos (UNMSM), Lima, Peru — diego.araujo1@unmsm.edu.pe.
+Code and analytical data for the article **"Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"**. Author: Diego Alonso Araujo Villegas, Universidad Nacional Mayor de San Marcos (UNMSM), Lima, Peru — diego.araujo1@unmsm.edu.pe.
 
 The article fits a spatial Gaussian process with an interval-censored (Tobit) likelihood to 114 soil locations around the historical Santa Bárbara mercury mine, where the share of measurements below the limit of detection $L$ ranges from 0 to 93 % depending on the metal. It compares the model against the usual practice of substituting censored values by $L/2$ (in a Gaussian process and in ordinary kriging) through a masking experiment on three metals without real censoring and through spatial block cross-validation. Substitution preserves point accuracy but degrades the calibration of the uncertainty (at 80 % censoring the coverage of the 95 % intervals for arsenic falls to 0.68 and 0.53, against 0.94 for the censored model). The calibrated model is then used to map concentration, predictive uncertainty and the probability of exceeding the Peruvian environmental quality standards (ECA), with cadmium, 79.8 % censored, as the application case.
 
 The work started as a project of the course *Análisis Bayesiano* (Escuela Profesional de Estadística, Facultad de Ciencias Matemáticas, UNMSM, 2026-II).
+
+## Changes since v2.0.1
+
+- The twelve figures of the article were redrawn in English to the Springer artwork guidelines (`figuras/springer/`, `Fig1`-`Fig12`). Data, colour scales and axis limits are the same as in the previously audited versions of the figures.
+- The figure folder, the evidence folders and the related scripts now share the neutral prefix `springer` (`src/figspringer.py`, `src/springer_r1_*.py`, `outputs/springer_r1/`, and so on).
+- Added: the posterior predictive check of the final fits (`outputs/v16_ppc/`), an audit of figures, cross-validation, likelihood and one prior (`outputs/v17_auditoria/`), and the Spanish class-version figures (`outputs/v18_figuras/`).
+- `requirements.txt` now lists PyMuPDF and pillow, used by the figure checks.
+- No data, seed, prior or previously reported result changed.
 
 ## Repository structure
 
@@ -29,10 +37,13 @@ notebooks/_src/             the code behind both notebooks (sbmodel.py = the mod
                             workers of the masking experiment
 src/                        pipeline, experiments, figure and table scripts; config.py holds the seeds
 figuras/                    figures and tables (CSV/TEX) of the pipeline
-figuras/serra/              the article figures in PDF/EPS/TIFF (Fig1-Fig11, FigS1) and the
-                            font/raster checks of the figure standard
-outputs/serra_r1/           evidence behind Online Resource 1 (CSV, logs, report)
-outputs/serra_r2/           mercury results recomputed with the strengthened fit (CSV, logs, report)
+figuras/springer/           the article figures Fig1-Fig12 in EPS/PDF/TIFF/PNG, greyscale control copies
+                            and the format checks
+outputs/springer_r1/        evidence behind Online Resource 1 (CSV, logs, report, Fig. S1)
+outputs/springer_r2/        mercury results recomputed with the strengthened fit (CSV, logs, report)
+outputs/v16_ppc/            posterior predictive check, posterior table and SBC of the final fits
+outputs/v17_auditoria/      audit tables: figures, CV blocks, likelihood tests, prior sensitivity
+outputs/v18_figuras/        class-version figures in Spanish
 ```
 
 Every other folder (MCMC checkpoints, caches, intermediate outputs) is deliberately not versioned: see *How to reproduce*.
@@ -46,7 +57,7 @@ python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\ac
 pip install -r requirements.txt
 ```
 
-The code was developed and run with Python 3.14 on Windows without a C compiler: PyMC 6 runs on **nutpie with the numba backend** (NUTS), ArviZ does the diagnostics (R-hat, bulk and tail ESS, divergences, LOO), PyKrige gives the kriging baseline and geopandas/rasterio/pyproj handle the spatial data. Exact versions are in `requirements.txt`.
+Python 3.12 or later is required (some scripts use f-string syntax introduced in 3.12, and several pinned packages need it). The code was developed and run with Python 3.14.5 on Windows without a C compiler: PyMC 6 runs on **nutpie with the numba backend** (NUTS), ArviZ does the diagnostics (R-hat, bulk and tail ESS, divergences, LOO), PyKrige gives the kriging baseline and geopandas/rasterio/pyproj handle the spatial data. Exact versions are in `requirements.txt`.
 
 ### Seeds and checkpoints
 
@@ -66,16 +77,17 @@ There is no single driver script; the stages below are run in this order, and ea
 | 3 | Masking experiment: 240 MCMC fits (censored GP and GP with $L/2$) plus the 120 kriging cells | `python src/run_h31_h45.py`, then `python src/a1_kriging_deep.py` | **expensive**: about 12 h with 10 processes; kriging is instantaneous |
 | 4 | Calibration and recovery: 200 SBC replicates, 50 recovery replicates | `python src/c1_sbc.py`, `python src/c2_recovery_reps.py` | **expensive**: about 74 s per replicate, about 5 h in total |
 | 5 | Application fits and checks: cadmium with $L$ = LOD, spatial cross-validation, prior sensitivity, mixture, strengthened mercury fit | `src/flip_ld_cd_f2_f4.py`, `src/cv_cd_LD.py`, `src/prior_sens_cd_LD.py`, `src/b3_mezcla_censurada.py`, `src/h_hg_strict_probe.py` | single fits of the order of 10 min or more (the strengthened mercury fit is the slowest); the maps of the five metals take about 35 min |
-| 6 | Reproducibility evidence of Online Resource 1 and mercury recomputation | `src/serra_r1_*.py`, `src/serra_r2_*.py` | **fast**: post-processing of the stored posteriors, no new MCMC |
-| 7 | Article figures and their checks | `python src/figserra.py`, `python src/verify_figserra.py`, `python src/serra_r2_verificar.py` | **fast** once the checkpoints of the earlier stages exist: redrawing from arrays that already exist, a few minutes |
+| 6 | Reproducibility evidence of Online Resource 1 and mercury recomputation | `src/springer_r1_*.py`, `src/springer_r2_*.py` | **fast**: post-processing of the stored posteriors, no new MCMC |
+| 7 | Posterior predictive check and audit | `python src/v16_ppc.py`, `python src/v16_verificar.py`, `src/v17_*.py` | **fast** (post-processing), except `src/v17_sens_beta0.py`, which runs three new cadmium fits |
+| 8 | Article figures and their checks | `python src/figspringer.py`, `python src/verify_figspringer.py`, `python src/springer_r2_verificar.py` | **fast** once the checkpoints of the earlier stages exist: redrawing from arrays that already exist, a few minutes |
 
 The Spanish-language figures of the pipeline in `figuras/` (`FIG*.pdf`) come from the same results: `python src/mapas_f3.py` draws the maps of mean, uncertainty and exceedance, and `python src/fig9_crps.py` the CRPS curves of the masking experiment (the header of each script in `src/` names the figure it writes). Every output carries its `RUN_ID` in the metadata.
 
-Stages 3 and 4 are the only ones that need hours; everything after the posteriors exist is quick. To check the numbers without refitting anything, two scripts work straight from a fresh clone: `python src/serra_r1_tabla6.py` recomputes Table 6 and the Wilcoxon tests from the versioned `figuras/TABLE_H6_MAIN_con_kriging.csv`, and `python src/verify_figserra.py` checks fonts and sizes of the figures in `figuras/serra/`. The 42 checks of the mercury recomputation (`src/serra_r2_verificar.py`) read the posterior checkpoints, which are not versioned; their recorded result is `outputs/serra_r2/verificacion_R2.csv`.
+Stages 3 and 4 are the only ones that need hours; everything after the posteriors exist is quick. To check the numbers without refitting anything, two scripts work straight from a fresh clone: `python src/springer_r1_tabla6.py` recomputes Table 7 (coverage) and the Wilcoxon tests from the versioned `figuras/TABLE_H6_MAIN_con_kriging.csv`, and `python src/verify_figspringer.py` checks fonts, sizes, line widths, contrast and rasters of the figures in `figuras/springer/` (with `--data` it also compares the plotted data, which needs the checkpoints). The 42 checks of the mercury recomputation (`src/springer_r2_verificar.py`) read the posterior checkpoints, which are not versioned; their recorded result is `outputs/springer_r2/verificacion_R2.csv`.
 
 ## Results map
 
-File names of the article figures follow `src/figserra.py` (eleven figures are drawn): manuscript Figs. 7–10 are the files `Fig8`–`Fig11`, and the file `Fig7` (real versus imposed censoring gradient) is drawn but not used in the manuscript.
+Table and figure numbers follow the current version of the article. File names of the figures follow `src/figspringer.py`.
 
 ### Tables of the article
 
@@ -84,42 +96,62 @@ File names of the article figures follow `src/figserra.py` (eleven figures are d
 | Table 1, data set by analyte | `notebooks/_src/nb01_dataset.py` (notebook 1) | `figuras/TABLE1_dataset_summary.csv` |
 | Table 2, distance of censored vs detected locations to the workings | `src/a0_eda_consolidado.py` | `figuras/TABLE_A0_censura_espacial.csv` |
 | Table 3, ECA/LOD indicator | `notebooks/_src/nb01_dataset.py` | `figuras/TABLE3_eca_lod_criterion.csv` |
-| Table 4, convergence diagnostics | `notebooks/_src/nb02_c_main.py`; mercury row with the strengthened fit: `src/h_hg_strict_probe.py`, `src/serra_r2_hg_refuerzo.py` | `figuras/TABLE10_convergence.csv`, `outputs/serra_r2/tabla4_convergencia_articulo.csv` |
-| Table 5, parameter recovery (50 replicates) | `src/c2_recovery_reps.py` | `figuras/TABLE9b_recovery_reps.csv` |
-| Table 6, coverage by metal and censoring level (360 rows) | `src/run_h31_h45.py` with `notebooks/_src/worker_v4.py`; `src/a1_kriging_deep.py`; independent recomputation and Wilcoxon tests: `src/serra_r1_tabla6.py` | `figuras/TABLE_H6_MAIN_con_kriging.csv`; `outputs/serra_r1/T6_recalculo.csv`, `T6_diff.csv`, `T6_wilcoxon.csv` |
-| Table 7, spatial block cross-validation | `notebooks/_src/nb02_e_cv.py`; cadmium with $L$ = LOD: `src/cv_cd_LD.py` | `figuras/TABLE17_cross_validation.csv` |
-| Table 8, prior sensitivity | `src/prior_sens_cd_LD.py` | `figuras/TABLE_prior_sens_Cd_LD.csv` |
-| Table 9, exceedance by threshold and land use | `src/t2_1_area_excedida_posterior.py`, `notebooks/_src/nb02_f_maps.py`; cadmium: `src/flip_ld_cd_f2_f4.py`; mercury: `src/serra_r2_hg_refuerzo.py` | `figuras/TABLE_area_excedida_posterior.csv`, `figuras/TABLE20_exceedance_summary.csv`, `outputs/serra_r2/hg_antes_despues.csv`; checks in `outputs/serra_r2/verificacion_R2.csv` |
-| Table 10, coregionalisation | `notebooks/_src/nb02_g_design_lmc.py` | `figuras/TABLE23_lmc_cross_correlation.csv` |
-| Table 11, mixture components | `src/b3_mezcla_censurada.py` | `figuras/TABLE_B3_mixture_components.csv` |
+| Table 4, priors of the censored model | `notebooks/_src/sbmodel.py` | defined in the code |
+| Table 5, convergence diagnostics | `notebooks/_src/nb02_c_main.py`; mercury row with the strengthened fit: `src/h_hg_strict_probe.py`, `src/springer_r2_hg_refuerzo.py` | `figuras/TABLE10_convergence.csv`, `outputs/springer_r2/tabla4_convergencia_articulo.csv` |
+| Table 6, parameter recovery (50 replicates) | `src/c2_recovery_reps.py` | `figuras/TABLE9b_recovery_reps.csv` |
+| Table 7, coverage by metal and censoring level (360 rows) | `src/run_h31_h45.py` with `notebooks/_src/worker_v4.py`; `src/a1_kriging_deep.py`; independent recomputation and Wilcoxon tests: `src/springer_r1_tabla6.py` | `figuras/TABLE_H6_MAIN_con_kriging.csv`; `outputs/springer_r1/T6_recalculo.csv`, `T6_diff.csv`, `T6_wilcoxon.csv` |
+| Table 8, spatial block cross-validation | `notebooks/_src/nb02_e_cv.py`; cadmium with $L$ = LOD: `src/cv_cd_LD.py`; block audit: `src/v17_t4_bloques.py` | `figuras/TABLE17_cross_validation.csv`; `outputs/v17_auditoria/T4_*.csv` |
+| Table 9, posterior of the parameters | `notebooks/_src/nb02_c_main.py`, `src/v16_ppc.py` | `figuras/TABLE11_posterior_parameters.csv`, `outputs/v16_ppc/TABLE_posterior_final.csv` |
+| Table 10, prior sensitivity | `src/prior_sens_cd_LD.py`; centre of the intercept prior: `src/v17_sens_beta0.py` | `figuras/TABLE_prior_sens_Cd_LD.csv`; `outputs/v17_auditoria/sens_beta0_resultados.csv` |
+| Table 11, exceedance by threshold and land use | `src/t2_1_area_excedida_posterior.py`, `notebooks/_src/nb02_f_maps.py`; cadmium: `src/flip_ld_cd_f2_f4.py`; mercury: `src/springer_r2_hg_refuerzo.py` | `figuras/TABLE_area_excedida_posterior.csv`, `figuras/TABLE20_exceedance_summary.csv`, `outputs/springer_r2/hg_antes_despues.csv`; checks in `outputs/springer_r2/verificacion_R2.csv` |
+| Table 12, coregionalisation | `notebooks/_src/nb02_g_design_lmc.py` | `figuras/TABLE23_lmc_cross_correlation.csv` |
+| Table 13, mixture components | `src/b3_mezcla_censurada.py` | `figuras/TABLE_B3_mixture_components.csv` |
 
 ### Figures of the article
 
-All are drawn by `src/figserra.py` into `figuras/serra/` (PDF, EPS and TIFF); `src/verify_figserra.py` checks fonts, sizes and rasters (`figuras/serra/_verify_fonts.csv`, `_verify_rasters.csv`).
+All are drawn by `src/figspringer.py` into `figuras/springer/` (EPS, PDF, TIFF and PNG, 84 or 174 mm wide, Arial, no titles inside the figure); `src/verify_figspringer.py` checks the format (`_verify_fonts.csv`, `_verify_rasters.csv`) and, with `--data`, the plotted data (`_verify_data.csv`).
 
 | Article item | File | Input data |
 |---|---|---|
-| Fig. 1, study site | `figuras/serra/Fig1.pdf` | `data/final/` |
-| Fig. 2, spatial pattern of censoring | `figuras/serra/Fig2.pdf` | `data/final/` |
-| Fig. 3, plate diagram | `figuras/serra/Fig3.pdf` | nodes and edges defined in `src/c2_plate_diagram.py` |
-| Fig. 4, prior predictive check | `figuras/serra/Fig4.pdf` | prior predictive draws simulated inside `src/figserra.py` from the priors of `notebooks/_src/sbmodel.py` and `data/final/` |
-| Fig. 5, MCMC traces | `figuras/serra/Fig5.pdf` | the two fits of `src/a2_baseline_no_convergencia.py` (checkpoints in `outputs/a2_stress_test/`, not versioned) |
-| Fig. 6, coverage against censoring level | `figuras/serra/Fig6.pdf` | `figuras/TABLE_H6_MAIN_con_kriging.csv` |
-| Fig. 7, SBC rank histograms | `figuras/serra/Fig8.pdf` | `figuras/TABLE_C1_sbc_ranks.csv` (`src/c1_sbc.py`) |
-| Fig. 8, mercury maps | `figuras/serra/Fig9.pdf` | `outputs/serra_r2/posterior_maps_Hg_refuerzo.npz`; drawn by `src/serra_r2_figuras.py` |
-| Fig. 9, cadmium maps | `figuras/serra/Fig10.pdf` | cadmium maps of `src/flip_ld_cd_f2_f4.py` (checkpoint, not versioned) |
-| Fig. 10, cadmium exceedance by land use | `figuras/serra/Fig11.pdf` | same cadmium maps |
+| Fig. 1, study site, sampling design and mercury | `figuras/springer/Fig1.pdf` | `data/final/` |
+| Fig. 2, spatial pattern of censoring | `figuras/springer/Fig2.pdf` | `data/final/` and the elevation model (hillshade) |
+| Fig. 3, plate diagram | `figuras/springer/Fig3.pdf` | nodes follow `notebooks/_src/sbmodel.py`; correspondence in `outputs/v17_auditoria/FIG30_correspondencia.md` |
+| Fig. 4, prior predictive check | `figuras/springer/Fig4.pdf` | prior predictive draws simulated in `src/figspringer.py` from the priors of `sbmodel.py` and `data/final/` |
+| Fig. 5, traces of the five site fits | `figuras/springer/Fig5.pdf` | final posterior draws (checkpoints, not versioned) |
+| Fig. 6, traces of the arsenic stress test | `figuras/springer/Fig6.pdf` | the two fits of `src/a2_baseline_no_convergencia.py` (`outputs/a2_stress_test/`, not versioned) |
+| Fig. 7, posterior predictive check | `figuras/springer/Fig7.pdf` | `outputs/v16_ppc/TABLE_PPC_final.csv` |
+| Fig. 8, coverage against censoring level | `figuras/springer/Fig8.pdf` | `figuras/TABLE_H6_MAIN_con_kriging.csv` |
+| Fig. 9, SBC rank histograms | `figuras/springer/Fig9.pdf` | `figuras/TABLE_C1_sbc_ranks.csv` (`src/c1_sbc.py`) |
+| Fig. 10, mercury maps | `figuras/springer/Fig10.pdf` | `outputs/springer_r2/posterior_maps_Hg_refuerzo.npz` |
+| Fig. 11, cadmium maps | `figuras/springer/Fig11.pdf` | cadmium maps of `src/flip_ld_cd_f2_f4.py` (checkpoint, not versioned) |
+| Fig. 12, cadmium exceedance by land use | `figuras/springer/Fig12.pdf` | same cadmium maps |
+
+The maps (Figs. 1, 2, 10-12) also need the unversioned map inputs listed under *Seeds and checkpoints*.
 
 ### Online Resource 1 and the reports
 
 | Item | Script | Output |
 |---|---|---|
-| Sect. 1, Table S1: masking threshold with and without the test block | `src/serra_r1_umbral.py` | `outputs/serra_r1/umbral_fuga.csv` |
-| Sect. 2, Tables S2–S3 and Fig. S1: convergence of the latent field and of the map quantities | `src/serra_r1_campo_latente.py` | `outputs/serra_r1/campo_latente_diag.csv`, `campo_latente_por_dimension.csv`, `cantidades_mapa_diag*.csv`; `figuras/serra/FigS1_latent_diagnostics.pdf` |
-| Sect. 3, Table S4: stability of the $L/2$ baseline | `src/serra_r1_baseline.py` | `outputs/serra_r1/baseline_diag.csv`, `baseline_cobertura_restringida.csv`, `baseline_mecanismo_ties.csv`, `baseline_diff_implementacion.md` |
-| Sect. 4: SBC of derived quantities (not available, with the reason) | `src/serra_r1_sbc.py` | `outputs/serra_r1/sbc_derivadas.csv`, `sbc_derivadas_nota.md` |
-| Mercury with the strengthened fit: results, noise analysis, figures, 42 checks | `src/serra_r2_inventario.py`, `serra_r2_hg_refuerzo.py`, `serra_r2_figuras.py`, `serra_r2_verificar.py` | `outputs/serra_r2/` |
-| Evidence reports (English, with the Spanish originals alongside) | `src/serra_r2_informe.py` (R2 Spanish) | `outputs/serra_r1/SERRA_R1_REPORT.md` (`SERRA_R1_INFORME.md`), `outputs/serra_r2/SERRA_R2_REPORT.md` (`SERRA_R2_INFORME.md`) |
+| Sect. 1, Table S1: masking threshold with and without the test block | `src/springer_r1_umbral.py` | `outputs/springer_r1/umbral_fuga.csv` |
+| Sect. 2, Tables S2–S3 and Fig. S1: convergence of the latent field and of the map quantities | `src/springer_r1_campo_latente.py` | `outputs/springer_r1/campo_latente_diag.csv`, `campo_latente_por_dimension.csv`, `cantidades_mapa_diag*.csv`; `outputs/springer_r1/FigS1_latent_diagnostics.pdf` |
+| Sect. 3, Table S4: stability of the $L/2$ baseline | `src/springer_r1_baseline.py` | `outputs/springer_r1/baseline_diag.csv`, `baseline_cobertura_restringida.csv`, `baseline_mecanismo_ties.csv`, `baseline_diff_implementacion.md` |
+| Sect. 4: SBC of derived quantities (not available, with the reason) | `src/springer_r1_sbc.py` | `outputs/springer_r1/sbc_derivadas.csv`, `sbc_derivadas_nota.md` |
+| Mercury with the strengthened fit: results, noise analysis, figures, 42 checks | `src/springer_r2_inventario.py`, `springer_r2_hg_refuerzo.py`, `springer_r2_figuras.py`, `springer_r2_verificar.py` | `outputs/springer_r2/` |
+| Evidence reports (English, with the Spanish originals alongside) | `src/springer_r2_informe.py` (R2 Spanish) | `outputs/springer_r1/SPRINGER_R1_REPORT.md` (`SPRINGER_R1_INFORME.md`), `outputs/springer_r2/SPRINGER_R2_REPORT.md` (`SPRINGER_R2_INFORME.md`) |
+
+## Checks added after v2.0.1
+
+**Posterior predictive check** (`outputs/v16_ppc/`, `src/v16_ppc.py`, checked by `src/v16_verificar.py`). No refit: 600 replicated data sets per metal from the five final fits. 14 of 16 statistics are compatible with the data. The two that are not are the median and the standard deviation of the log concentration of the cadmium detections under $L$ = LOD: no cadmium value lies between the limit of detection (0.5 mg/kg) and the smallest detection (2.3 mg/kg), while the replicates place about half of their detections there. The same folder holds the posterior table of the five fits and the simulation-based calibration of five parameters (four are uniform; the intercept is not).
+
+**Audit** (`outputs/v17_auditoria/`, `src/v17_*.py`). The inventory of the figures of the manuscript (`src/v17_inventario.py`) expects its image files in `manuscript/imagenes/` (not included; environment variable `V16_IMG`).
+
+- The uncertainty panels of the maps show the posterior predictive standard deviation of a **new observation** (field plus measurement noise), not of the latent field alone.
+- Cross-validation blocks have 26, 36, 12, 33 and 7 locations. Covariates are standardised, and the range prior is set, with all 114 locations (coordinates and covariates, not the responses of the test block), and the masking threshold uses all values; the size of each effect is in `T4_*.csv`. The cadmium cross-validation is evaluated on only 23 detections, and one block of 12 locations carries 57 % of the squared error.
+- Unit tests of the censored likelihood (`test_verosimilitud.txt`): 15 of 20 pass at a tolerance of 1e-8; the other five differ by about 1e-7 or less, the numerical precision of the log-CDF, and pass at 1e-5.
+- 832 numbers of the Spanish version of the text were traced to their sources: 818 exact, 10 rounding, 3 Monte Carlo, 1 difference of definition, none unexplained. That table and the scripts that build it quote the manuscript and are not distributed here.
+- **The cadmium exceedance depends on the centre of the intercept prior.** The share of the domain with exceedance probability above 0.5 is 38.2 % with the main specification (prior centred at the mean of the log detections), 16.4 % with the centre at the log of the limit of detection and 20.4 % with the centre at the mean log concentration of the 114 locations, censored values set at the limit (`sens_beta0_resultados.csv`).
+
+**Class-version figures** (`outputs/v18_figuras/`, `src/v18_figuras_rotulos.py`): the Spanish figures at their printed width, without repeated labels, with the same plotted data.
 
 ## Data provenance
 
@@ -133,11 +165,11 @@ All are drawn by `src/figserra.py` into `figuras/serra/` (PDF, EPS and TIFF); `s
 
 If you use the code or the analytical data, please cite the archived version of this repository and the source report.
 
-> Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.0.1) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24353450>
+> Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.1.0) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24347679>
 
-- Version DOI (v2.0.1, this version): [10.5281/zenodo.24353450](https://doi.org/10.5281/zenodo.24353450)
-- Version DOI (v2.0.0, previous version): [10.5281/zenodo.24347680](https://doi.org/10.5281/zenodo.24347680)
-- Concept DOI (all versions): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
+- Concept DOI, resolves to the latest version (v2.1.0): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
+- Version DOI (v2.0.1, previous version): [10.5281/zenodo.24353450](https://doi.org/10.5281/zenodo.24353450)
+- Version DOI (v2.0.0, earlier version): [10.5281/zenodo.24347680](https://doi.org/10.5281/zenodo.24347680)
 
 The metadata for citation managers are in [`CITATION.cff`](CITATION.cff). Data source: Organismo de Evaluación y Fiscalización Ambiental (OEFA), *Informe N.º 00341-2018-OEFA/DEAM-STEC*, evaluación ambiental de la unidad minera Santa Bárbara, Huancavelica, 2018.
 
