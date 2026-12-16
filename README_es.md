@@ -168,7 +168,7 @@ Si usas el código o los datos analíticos, cita la versión archivada de este r
 > Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.1.0) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24347679>
 
 - DOI de concepto, resuelve a la versión más reciente (v2.1.0): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
-- DOI de la versión (v2.0.1, versión anterior): [10.5281/zenodo.24353450](https://doi.org/10.5281/zenodo.24353450)
+- DOI de la versión (v2.1.0, esta versión): [10.5281/zenodo.25308644](https://doi.org/10.5281/zenodo.25308644)
 - DOI de la versión (v2.0.0, versión previa): [10.5281/zenodo.24347680](https://doi.org/10.5281/zenodo.24347680)
 
 Los metadatos para gestores de citas están en [`CITATION.cff`](CITATION.cff). **Cita de los datos:** Organismo de Evaluación y Fiscalización Ambiental (OEFA), Informe N.º 00341-2018-OEFA/DEAM-STEC, evaluación ambiental de la unidad minera Santa Bárbara, Huancavelica, 2018.
