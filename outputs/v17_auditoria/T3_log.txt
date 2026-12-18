@@ -1,8 +1,0 @@
-Hg: sqrt(sd_y^2 - sd_f^2) medio sobre la grilla = 1.0306; sigma_n posterior medio = 1.0286 (la diferencia es el ruido de observacion)
-Cd: sd_y recalculado vs outputs/flip_ld_cd/maps_50m.npz: max |diferencia| = 3.464e-14 (0 = misma cantidad y mismo flujo aleatorio)
-Cd: sqrt(sd_y^2 - sd_f^2) medio = 1.9985; sigma_n posterior medio = 1.9836
-metal                                  cantidad   clave  media  minimo  maximo                                                                                           fuente
-   Hg sd de eta(s) (clave 'f' de predict_field) Hg_sd_f 0.9543  0.2786  1.8355                                                  outputs/springer_r2/posterior_maps_Hg_refuerzo.npz
-   Hg            sd de y(s) (observacion nueva) Hg_sd_y 1.4220  1.0491  2.1214                                                  outputs/springer_r2/posterior_maps_Hg_refuerzo.npz
-   Cd sd de eta(s) (clave 'f' de predict_field) Cd_sd_f 1.7701  0.5878  3.6538 recalculado con predict_field (semilla 20260906, 4000 muestras) y verificado contra maps_50m.npz
-   Cd            sd de y(s) (observacion nueva) Cd_sd_y 2.6955  2.0537  4.1633 recalculado con predict_field (semilla 20260906, 4000 muestras) y verificado contra maps_50m.npz

@@ -1,4 +1,4 @@
-"""Figure style and export for the Springer artwork guidelines (Environmental Monitoring and Assessment).
+"""Figure style and export for the Springer artwork guidelines.
 
 Kept apart from `estilo_figuras.py` on purpose: the Spanish figures are not touched. Writes only to `figuras/springer/`.
 

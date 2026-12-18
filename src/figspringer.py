@@ -1,4 +1,4 @@
-"""The twelve figures of the article, drawn to the Springer artwork guidelines (Environmental Monitoring and Assessment).
+"""The twelve figures of the article, drawn to the Springer artwork guidelines.
 
 Redrawing only: no model is refitted and no prediction is new; every array, idata and CSV already exists on disk. Output goes to
 figuras/springer/ as Fig1..Fig12 in EPS (fonts embedded), PDF, TIFF (600 dpi, RGB 8 bit) and PNG (300 dpi), plus a greyscale

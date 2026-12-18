@@ -58,41 +58,33 @@
 !/figuras/springer/*.csv
 !/figuras/springer/*.png
 
-# --- outputs/: private by design (internal audit reports) -- EXCEPT outputs/springer_r1/, the
-# reproducible-evidence CSV/informe for the pre-submission review (Springer-R1), which is meant to be
-# public. No checkpoints (.nc/.npz) go here regardless. ---
+# --- outputs/: private by design EXCEPT the result tables listed below. Only CSV tables, one derived
+# summary .npz and a few figures are published; no checkpoints (.nc), logs or narrative notes. ---
 /outputs/*
 !/outputs/springer_r1/
 /outputs/springer_r1/*
 !/outputs/springer_r1/*.csv
-!/outputs/springer_r1/*.md
-!/outputs/springer_r1/*.txt
 !/outputs/springer_r1/FigS1_latent_diagnostics.pdf
 
-# --- outputs/springer_r2/: same rule for the second evidence round (mercury results recomputed with the
-# reinforced fit). One small derived-summary .npz (map products, no posterior draws) is shipped on
-# purpose; its _prev/ backups stay local. ---
+# --- outputs/springer_r2/: mercury results recomputed with the strengthened fit. One small
+# derived-summary .npz (map products, no posterior draws) is shipped on purpose; its _prev/ backups
+# stay local. ---
 !/outputs/springer_r2/
 /outputs/springer_r2/*
 !/outputs/springer_r2/*.csv
-!/outputs/springer_r2/*.md
-!/outputs/springer_r2/*.txt
 !/outputs/springer_r2/posterior_maps_Hg_refuerzo.npz
 
 # --- outputs/v16_ppc/, v17_auditoria/, v18_figuras/: posterior predictive check, audit tables and the
-# Spanish class-version figures. Tables, logs and summaries only: no checkpoints (.nc) and no working
-# reports (V16_REPORT.md, V17_REPORT.md). ---
+# Spanish class-version figures. CSV tables and figures only, plus the output of the likelihood tests. ---
 !/outputs/v16_ppc/
 /outputs/v16_ppc/*
 !/outputs/v16_ppc/*.csv
-!/outputs/v16_ppc/*.txt
 !/outputs/v17_auditoria/
 /outputs/v17_auditoria/*
 !/outputs/v17_auditoria/*.csv
-!/outputs/v17_auditoria/*.txt
-!/outputs/v17_auditoria/*.md
+!/outputs/v17_auditoria/test_verosimilitud.txt
 /outputs/v17_auditoria/V17_REPORT.md
-# the number-tracing table and the scripts that build it quote the manuscript: kept local
+# the number-tracing table and the scripts that build it: kept local
 /outputs/v17_auditoria/consistencia_numerica.csv
 /outputs/v17_auditoria/consistencia_numerica.md
 /src/v17_consistencia*.py
@@ -105,11 +97,10 @@
 !/outputs/v18_figuras/*.pdf
 !/outputs/v18_figuras/*.png
 !/outputs/v18_figuras/*.csv
-!/outputs/v18_figuras/V18_REPORT.md
 
 # --- outputs/sens_r3/ and outputs/sens_r4/: sensitivity analyses. Only the CSV tables, the short .txt
-# lists and the seed patch are published. The MCMC checkpoints, the run logs, and the reports and the
-# number-tracing table that quote the manuscript stay local. ---
+# lists and the seed patch are published. The MCMC checkpoints, the run logs, the reports and the
+# number-tracing table stay local. ---
 !/outputs/sens_r3/
 /outputs/sens_r3/*
 !/outputs/sens_r3/*.csv
@@ -126,7 +117,14 @@
 /src/sens_r4_t3_textos_release.py
 /outputs/sens_r4/T3_barrido_menciones.csv
 
-# --- never, anywhere, regardless of the allowlist above ---
+# --- never, anywhere, regardless of the allowlist above: working logs and narrative notes ---
+*_log.txt
+*_run.txt
+*_REPORT.md
+*_INFORME.md
+/src/springer_r2_informe.py
+/src/h_sens_priors_informe.py
+/src/audit_figure_language.py
 .env
 *.env
 __pycache__/

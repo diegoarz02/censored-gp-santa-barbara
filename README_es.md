@@ -19,6 +19,7 @@ El trabajo nació como proyecto del curso *Análisis Bayesiano* (Escuela Profesi
 - Se añadieron: la verificación predictiva posterior de los ajustes finales (`outputs/v16_ppc/`), una auditoría de figuras, validación cruzada, verosimilitud y un prior (`outputs/v17_auditoria/`) y las figuras en español de la versión del curso (`outputs/v18_figuras/`).
 - `requirements.txt` incluye ahora PyMuPDF y pillow, que usan las comprobaciones de las figuras.
 - No cambió ningún dato, semilla, prior ni resultado ya reportado.
+- v2.2.1: se quitaron del repositorio los logs de trabajo y las notas narrativas; el código, los datos, las figuras y las tablas de resultados no cambiaron.
 
 ## Estructura del repositorio
 
@@ -39,8 +40,8 @@ src/                        pipeline, experimentos, scripts de figuras y tablas;
 figuras/                    figuras y tablas (CSV/TEX) del pipeline
 figuras/springer/           las figuras del artículo Fig1-Fig12 en EPS/PDF/TIFF/PNG, copias de control en
                             gris y comprobaciones de formato
-outputs/springer_r1/        evidencia del Online Resource 1 (CSV, logs, informe, Fig. S1)
-outputs/springer_r2/        resultados de mercurio recalculados con el ajuste reforzado (CSV, logs, informe)
+outputs/springer_r1/        evidencia del Online Resource 1 (tablas CSV, Fig. S1)
+outputs/springer_r2/        resultados de mercurio recalculados con el ajuste reforzado (tablas CSV)
 outputs/v16_ppc/            verificación predictiva posterior, tabla posterior y SBC de los ajustes finales
 outputs/v17_auditoria/      tablas de auditoría: figuras, bloques de CV, verosimilitud, sensibilidad
 outputs/v18_figuras/        figuras en español de la versión del curso
@@ -62,7 +63,7 @@ Se requiere Python 3.12 o posterior (algunos scripts usan sintaxis de f-strings 
 ### Semillas y checkpoints
 
 - Construcción del dataset: semilla 20260906 (notebook 1). Corrida de modelos: `SEED = 20260923`, `RUN_ID = F4-20260923` (`src/config.py`). Mapas posteriores: 4000 muestras, semilla 20260906.
-- Los resultados publicados usaron semillas que, en algunos scripts, dependían de `hash()` de Python (cambiaban entre procesos); se reconstruyeron 138 y los demás resultados se reproducen desde los archivos archivados. Desde v2.2.0 esos scripts usan semillas deterministas (`zlib.crc32`), así que una corrida nueva no repite las muestras publicadas. La sensibilidad a la semilla (12 reajustes) está en `outputs/sens_r3/`. `outputs/v17_auditoria/hashes_entrada.txt` registra los insumos tal como se auditaron en v2.0.x; tras el cambio de semillas el hash de `notebooks/_src/masking_worker.py` ya no coincide.
+- Los resultados publicados usaron semillas que, en algunos scripts, dependían de `hash()` de Python (cambiaban entre procesos); se reconstruyeron 138 y los demás resultados se reproducen desde los archivos archivados. Desde v2.2.0 esos scripts usan semillas deterministas (`zlib.crc32`), así que una corrida nueva no repite las muestras publicadas. La sensibilidad a la semilla (12 reajustes) está en `outputs/sens_r3/`.
 - Los checkpoints de MCMC (`.nc`, `.npz`, `.json`) son voluminosos y **no se versionan**. Los scripts los escriben bajo `outputs/` y son reanudables: una unidad que ya tiene su checkpoint se omite.
 - Rutas absolutas: `PROJ` está escrito a mano al inicio de `notebooks/_src/nb01_dataset.py`, `nb02.py` y `nb02_*.py` (y en los notebooks): edítalo a la ubicación de tu clon. Los scripts de `src/` encuentran la raíz del proyecto desde su propia ubicación.
 - Entradas que no se versionan: las tablas Excel del OEFA (`data/fase1/oefa/suelo__*.xlsx`) y el modelo de elevación SRTM de 30 m (`data/fase1/covariables/santa_barbara_dem_srtm30.tif`), que necesitan el notebook 1, los mapas sobre la grilla de predicción y los scripts de Cd/Hg que reconstruyen las covariables de la grilla; los límites administrativos de los mapas (INEI) y los mosaicos del mapa base (OpenStreetMap vía `contextily`, requiere red).
@@ -116,7 +117,7 @@ Todas las dibuja `src/figspringer.py` en `figuras/springer/` (EPS, PDF, TIFF y P
 |---|---|---|
 | Fig. 1, sitio de estudio, diseño de muestreo y mercurio | `figuras/springer/Fig1.pdf` | `data/final/` |
 | Fig. 2, patrón espacial de la censura | `figuras/springer/Fig2.pdf` | `data/final/` y el modelo de elevación (sombreado) |
-| Fig. 3, diagrama de placas | `figuras/springer/Fig3.pdf` | los nodos siguen `notebooks/_src/sbmodel.py`; correspondencia en `outputs/v17_auditoria/FIG30_correspondencia.md` |
+| Fig. 3, diagrama de placas | `figuras/springer/Fig3.pdf` | los nodos siguen `build_censored_gp` en `notebooks/_src/sbmodel.py` |
 | Fig. 4, chequeo predictivo a priori | `figuras/springer/Fig4.pdf` | muestras predictivas a priori simuladas en `src/figspringer.py` con los priors de `sbmodel.py` y `data/final/` |
 | Fig. 5, trazas de los cinco ajustes del sitio | `figuras/springer/Fig5.pdf` | posteriores finales (checkpoints, no versionados) |
 | Fig. 6, trazas de la prueba de estrés del arsénico | `figuras/springer/Fig6.pdf` | los dos ajustes de `src/a2_baseline_no_convergencia.py` (`outputs/a2_stress_test/`, no versionados) |
@@ -129,22 +130,21 @@ Todas las dibuja `src/figspringer.py` en `figuras/springer/` (EPS, PDF, TIFF y P
 
 Los mapas (Figs. 1, 2 y 10-12) necesitan además las entradas no versionadas que se listan en *Semillas y checkpoints*.
 
-### Online Resource 1 y los informes
+### Online Resource 1
 
 | Elemento | Script | Salida |
 |---|---|---|
 | Sec. 1, Tabla S1: umbral de enmascaramiento con y sin el bloque de prueba | `src/springer_r1_umbral.py` | `outputs/springer_r1/umbral_fuga.csv` |
 | Sec. 2, Tablas S2–S3 y Fig. S1: convergencia del campo latente y de las cantidades de los mapas | `src/springer_r1_campo_latente.py` | `outputs/springer_r1/campo_latente_diag.csv`, `campo_latente_por_dimension.csv`, `cantidades_mapa_diag*.csv`; `outputs/springer_r1/FigS1_latent_diagnostics.pdf` |
-| Sec. 3, Tabla S4: estabilidad del baseline $L/2$ | `src/springer_r1_baseline.py` | `outputs/springer_r1/baseline_diag.csv`, `baseline_cobertura_restringida.csv`, `baseline_mecanismo_ties.csv`, `baseline_diff_implementacion.md` |
-| Sec. 4: SBC de cantidades derivadas (no disponible, con su motivo) | `src/springer_r1_sbc.py` | `outputs/springer_r1/sbc_derivadas.csv`, `sbc_derivadas_nota.md` |
+| Sec. 3, Tabla S4: estabilidad del baseline $L/2$ | `src/springer_r1_baseline.py` | `outputs/springer_r1/baseline_diag.csv`, `baseline_cobertura_restringida.csv`, `baseline_mecanismo_ties.csv` |
+| Sec. 4: SBC de cantidades derivadas (no disponible: los scripts de SBC y de recuperación no guardaron los draws del campo latente) | `src/springer_r1_sbc.py` | `outputs/springer_r1/sbc_derivadas.csv` |
 | Mercurio con el ajuste reforzado: resultados, análisis de ruido, figuras, 42 comprobaciones | `src/springer_r2_inventario.py`, `springer_r2_hg_refuerzo.py`, `springer_r2_figuras.py`, `springer_r2_verificar.py` | `outputs/springer_r2/` |
-| Informes de evidencia (originales en español e inglés) | `src/springer_r2_informe.py` (R2 en español) | `outputs/springer_r1/SPRINGER_R1_INFORME.md` (`SPRINGER_R1_REPORT.md`), `outputs/springer_r2/SPRINGER_R2_INFORME.md` (`SPRINGER_R2_REPORT.md`) |
 
 ## Comprobaciones añadidas después de v2.0.1
 
 **Verificación predictiva posterior** (`outputs/v16_ppc/`, `src/v16_ppc.py`, comprobada por `src/v16_verificar.py`). Sin reajustes: 600 conjuntos replicados por metal a partir de los cinco ajustes finales. 14 de 16 estadísticos son compatibles con los datos. Los dos que no lo son son la mediana y la desviación estándar del logaritmo de la concentración de las detecciones de cadmio con $L$ = LOD: no hay ningún valor de cadmio entre el límite de detección (0.5 mg/kg) y la detección más pequeña (2.3 mg/kg), mientras que las réplicas ponen ahí cerca de la mitad de sus detecciones. En la misma carpeta están la tabla posterior de los cinco ajustes y la calibración basada en simulación de cinco parámetros (cuatro son uniformes; el intercepto no).
 
-**Auditoría** (`outputs/v17_auditoria/`, `src/v17_*.py`). El inventario de las figuras del manuscrito (`src/v17_inventario.py`) espera sus imágenes en `manuscript/imagenes/` (no incluidas; variable de entorno `V16_IMG`).
+**Auditoría** (`outputs/v17_auditoria/`, `src/v17_*.py`): tablas CSV de los bloques de validación cruzada, las pruebas de verosimilitud, la sensibilidad al prior y las comprobaciones de las figuras.
 
 - Los paneles de incertidumbre de los mapas muestran la desviación estándar predictiva posterior de una **observación nueva** (campo más ruido de medición), no la del campo latente solo.
 - Los bloques de validación cruzada tienen 26, 36, 12, 33 y 7 ubicaciones. Las covariables se estandarizan, y el prior del rango se fija, con las 114 ubicaciones (coordenadas y covariables, no las respuestas del bloque de prueba), y el umbral de enmascaramiento usa todos los valores; el tamaño de cada efecto está en `T4_*.csv`. La validación cruzada del cadmio se evalúa sobre solo 23 detecciones, y un bloque de 12 ubicaciones concentra el 57 % del error cuadrático.
@@ -179,9 +179,9 @@ Análisis adicionales, cada uno con su propio script (`src/sens_r3_*.py`, `src/s
 
 Si usas el código o los datos analíticos, cita la versión archivada de este repositorio y el informe fuente.
 
-> Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.2.0) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24347679>
+> Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.2.1) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24347679>
 
-- DOI de concepto, resuelve a la versión más reciente (v2.2.0): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
+- DOI de concepto, resuelve a la versión más reciente (v2.2.1): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
 - DOI de la versión (v2.1.0, versión anterior): [10.5281/zenodo.25308644](https://doi.org/10.5281/zenodo.25308644)
 - DOI de la versión (v2.0.0, versión previa): [10.5281/zenodo.24347680](https://doi.org/10.5281/zenodo.24347680)
 

@@ -106,7 +106,7 @@ the {len(BAYES)} Bayesian fits are what follows.
 
 ## What this threatens, stated plainly
 
-A reviewer can say: *"the L/2 model did not converge, so its narrow intervals are an artefact of the
+The obvious objection is: *"the L/2 model did not converge, so its narrow intervals are an artefact of the
 sampler, not a property of the method"* — and the headline depends on those intervals. That
 objection is legitimate and is answered twice:
 

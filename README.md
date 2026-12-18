@@ -19,6 +19,7 @@ The work started as a project of the course *Análisis Bayesiano* (Escuela Profe
 - Added: the posterior predictive check of the final fits (`outputs/v16_ppc/`), an audit of figures, cross-validation, likelihood and one prior (`outputs/v17_auditoria/`), and the Spanish class-version figures (`outputs/v18_figuras/`).
 - `requirements.txt` now lists PyMuPDF and pillow, used by the figure checks.
 - No data, seed, prior or previously reported result changed.
+- v2.2.1: working logs and narrative notes removed from the repository; code, data, figures and result tables unchanged.
 
 ## Repository structure
 
@@ -39,8 +40,8 @@ src/                        pipeline, experiments, figure and table scripts; con
 figuras/                    figures and tables (CSV/TEX) of the pipeline
 figuras/springer/           the article figures Fig1-Fig12 in EPS/PDF/TIFF/PNG, greyscale control copies
                             and the format checks
-outputs/springer_r1/        evidence behind Online Resource 1 (CSV, logs, report, Fig. S1)
-outputs/springer_r2/        mercury results recomputed with the strengthened fit (CSV, logs, report)
+outputs/springer_r1/        evidence behind Online Resource 1 (CSV tables, Fig. S1)
+outputs/springer_r2/        mercury results recomputed with the strengthened fit (CSV tables)
 outputs/v16_ppc/            posterior predictive check, posterior table and SBC of the final fits
 outputs/v17_auditoria/      audit tables: figures, CV blocks, likelihood tests, prior sensitivity
 outputs/v18_figuras/        class-version figures in Spanish
@@ -62,7 +63,7 @@ Python 3.12 or later is required (some scripts use f-string syntax introduced in
 ### Seeds and checkpoints
 
 - Dataset construction: seed 20260906 (notebook 1). Model runs: `SEED = 20260923`, `RUN_ID = F4-20260923` (`src/config.py`). Posterior maps: 4000 draws, seed 20260906.
-- The published results used seeds that, in some scripts, depended on Python's `hash()` (they changed between processes); 138 of them were reconstructed and the other results are reproduced from the archived files. From v2.2.0 those scripts use deterministic seeds (`zlib.crc32`), so a new run does not repeat the published draws. The sensitivity to the seed (12 refits) is in `outputs/sens_r3/`. `outputs/v17_auditoria/hashes_entrada.txt` records the inputs as audited in v2.0.x; after the seed change the hash of `notebooks/_src/masking_worker.py` no longer matches.
+- The published results used seeds that, in some scripts, depended on Python's `hash()` (they changed between processes); 138 of them were reconstructed and the other results are reproduced from the archived files. From v2.2.0 those scripts use deterministic seeds (`zlib.crc32`), so a new run does not repeat the published draws. The sensitivity to the seed (12 refits) is in `outputs/sens_r3/`.
 - The MCMC checkpoints (`.nc`, `.npz`, `.json`) are large and are **not versioned**. The scripts write them under `outputs/` and are resumable: a unit that already has its checkpoint is skipped.
 - Absolute paths: `PROJ` is hard-coded at the top of `notebooks/_src/nb01_dataset.py`, `nb02.py` and `nb02_*.py` (and in the notebooks): edit it to the location of your clone. The scripts in `src/` find the project root from their own location.
 - Inputs that are not versioned: the OEFA Excel tables (`data/fase1/oefa/suelo__*.xlsx`) and the SRTM 30 m elevation model (`data/fase1/covariables/santa_barbara_dem_srtm30.tif`), needed by notebook 1, by the prediction-grid maps and by the Cd/Hg scripts that rebuild the grid covariates; the administrative boundaries of the maps (INEI) and the basemap tiles (OpenStreetMap through `contextily`, needs network).
@@ -116,7 +117,7 @@ All are drawn by `src/figspringer.py` into `figuras/springer/` (EPS, PDF, TIFF a
 |---|---|---|
 | Fig. 1, study site, sampling design and mercury | `figuras/springer/Fig1.pdf` | `data/final/` |
 | Fig. 2, spatial pattern of censoring | `figuras/springer/Fig2.pdf` | `data/final/` and the elevation model (hillshade) |
-| Fig. 3, plate diagram | `figuras/springer/Fig3.pdf` | nodes follow `notebooks/_src/sbmodel.py`; correspondence in `outputs/v17_auditoria/FIG30_correspondencia.md` |
+| Fig. 3, plate diagram | `figuras/springer/Fig3.pdf` | nodes follow `build_censored_gp` in `notebooks/_src/sbmodel.py` |
 | Fig. 4, prior predictive check | `figuras/springer/Fig4.pdf` | prior predictive draws simulated in `src/figspringer.py` from the priors of `sbmodel.py` and `data/final/` |
 | Fig. 5, traces of the five site fits | `figuras/springer/Fig5.pdf` | final posterior draws (checkpoints, not versioned) |
 | Fig. 6, traces of the arsenic stress test | `figuras/springer/Fig6.pdf` | the two fits of `src/a2_baseline_no_convergencia.py` (`outputs/a2_stress_test/`, not versioned) |
@@ -129,22 +130,21 @@ All are drawn by `src/figspringer.py` into `figuras/springer/` (EPS, PDF, TIFF a
 
 The maps (Figs. 1, 2, 10-12) also need the unversioned map inputs listed under *Seeds and checkpoints*.
 
-### Online Resource 1 and the reports
+### Online Resource 1
 
 | Item | Script | Output |
 |---|---|---|
 | Sect. 1, Table S1: masking threshold with and without the test block | `src/springer_r1_umbral.py` | `outputs/springer_r1/umbral_fuga.csv` |
 | Sect. 2, Tables S2–S3 and Fig. S1: convergence of the latent field and of the map quantities | `src/springer_r1_campo_latente.py` | `outputs/springer_r1/campo_latente_diag.csv`, `campo_latente_por_dimension.csv`, `cantidades_mapa_diag*.csv`; `outputs/springer_r1/FigS1_latent_diagnostics.pdf` |
-| Sect. 3, Table S4: stability of the $L/2$ baseline | `src/springer_r1_baseline.py` | `outputs/springer_r1/baseline_diag.csv`, `baseline_cobertura_restringida.csv`, `baseline_mecanismo_ties.csv`, `baseline_diff_implementacion.md` |
-| Sect. 4: SBC of derived quantities (not available, with the reason) | `src/springer_r1_sbc.py` | `outputs/springer_r1/sbc_derivadas.csv`, `sbc_derivadas_nota.md` |
+| Sect. 3, Table S4: stability of the $L/2$ baseline | `src/springer_r1_baseline.py` | `outputs/springer_r1/baseline_diag.csv`, `baseline_cobertura_restringida.csv`, `baseline_mecanismo_ties.csv` |
+| Sect. 4: SBC of derived quantities (not available: the SBC and recovery scripts did not save the draws of the latent field) | `src/springer_r1_sbc.py` | `outputs/springer_r1/sbc_derivadas.csv` |
 | Mercury with the strengthened fit: results, noise analysis, figures, 42 checks | `src/springer_r2_inventario.py`, `springer_r2_hg_refuerzo.py`, `springer_r2_figuras.py`, `springer_r2_verificar.py` | `outputs/springer_r2/` |
-| Evidence reports (English, with the Spanish originals alongside) | `src/springer_r2_informe.py` (R2 Spanish) | `outputs/springer_r1/SPRINGER_R1_REPORT.md` (`SPRINGER_R1_INFORME.md`), `outputs/springer_r2/SPRINGER_R2_REPORT.md` (`SPRINGER_R2_INFORME.md`) |
 
 ## Checks added after v2.0.1
 
 **Posterior predictive check** (`outputs/v16_ppc/`, `src/v16_ppc.py`, checked by `src/v16_verificar.py`). No refit: 600 replicated data sets per metal from the five final fits. 14 of 16 statistics are compatible with the data. The two that are not are the median and the standard deviation of the log concentration of the cadmium detections under $L$ = LOD: no cadmium value lies between the limit of detection (0.5 mg/kg) and the smallest detection (2.3 mg/kg), while the replicates place about half of their detections there. The same folder holds the posterior table of the five fits and the simulation-based calibration of five parameters (four are uniform; the intercept is not).
 
-**Audit** (`outputs/v17_auditoria/`, `src/v17_*.py`). The inventory of the figures of the manuscript (`src/v17_inventario.py`) expects its image files in `manuscript/imagenes/` (not included; environment variable `V16_IMG`).
+**Audit** (`outputs/v17_auditoria/`, `src/v17_*.py`): CSV tables of the cross-validation blocks, the likelihood tests, the prior sensitivity and the figure checks.
 
 - The uncertainty panels of the maps show the posterior predictive standard deviation of a **new observation** (field plus measurement noise), not of the latent field alone.
 - Cross-validation blocks have 26, 36, 12, 33 and 7 locations. Covariates are standardised, and the range prior is set, with all 114 locations (coordinates and covariates, not the responses of the test block), and the masking threshold uses all values; the size of each effect is in `T4_*.csv`. The cadmium cross-validation is evaluated on only 23 detections, and one block of 12 locations carries 57 % of the squared error.
@@ -179,9 +179,9 @@ Additional analyses, each in its own script (`src/sens_r3_*.py`, `src/sens_r4_*.
 
 If you use the code or the analytical data, please cite the archived version of this repository and the source report.
 
-> Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.2.0) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24347679>
+> Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.2.1) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24347679>
 
-- Concept DOI, resolves to the latest version (v2.2.0): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
+- Concept DOI, resolves to the latest version (v2.2.1): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
 - Version DOI (v2.1.0, earlier version): [10.5281/zenodo.25308644](https://doi.org/10.5281/zenodo.25308644)
 - Version DOI (v2.0.0, earlier version): [10.5281/zenodo.24347680](https://doi.org/10.5281/zenodo.24347680)
 
