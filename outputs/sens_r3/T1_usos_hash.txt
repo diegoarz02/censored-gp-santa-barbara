@@ -1,0 +1,11 @@
+notebooks/_src/masking_worker.py:127: seed = int(seed0 + 1000 * rep + 97 * int(level * 100) + 13 * hash(metal) % 1000)
+notebooks/_src/masking_worker.py:254: seed = int(seed0 + 31 * block + 7 * (hash(metal) % 100))
+notebooks/_src/worker_v4.py:128: seed = int(SEED0 + 1000 * rep + 97 * int(level * 100) + 13 * (hash(metal) % 1000))
+src/cv_cd_LD.py:110: seed = int(SEED0 + 31 * b + 7 * (hash("Cd") % 100))
+src/h_cv_cd_limit_fix.py:87: seed = int(SEED0 + 31 * b + 7 * (hash("Cd") % 100))   # identico a run_cv_fold
+src/h_masking_distance_censoring.py:96: seed = int(SEED0 + 1000 * rep + 97 * int(level * 100) + 13 * (hash(metal) % 1000))
+src/q1_t2_cobertura_50_80.py:88: seed = int(SEED0 + 1000 * replicate + 97 * int(level * 100) + 13 * hash(metal) % 1000)
+src/springer_r1_tabla6.py:149: "seed = SEED0 + 1000*rep + 97*int(level*100) + 13*(hash(metal)%1000)  ->  depende de "
+src/v17_t4_bloques.py:141: h = [subprocess.check_output([sys.executable, "-c", 'print(hash("Cd") % 100)']).decode().strip() for _ in range(3)]
+src/v17_t4_bloques.py:142: say(f"\nSemillas por hash(): worker_v4.py:128 usa 13*(hash(metal)%1000) y cv_cd_LD.py:110 / masking_worker.py usan 7*(hash(metal)%100). hash() de un str cambia en cada pr
+src/v17_t4_bloques.py:143: f"(PYTHONHASHSEED no esta fijada en el repo): hash('Cd')%100 en tres procesos = {h}. Los resultados ya guardados no cambian, pero reejecutar esos ajustes usaria otras sem

@@ -26,6 +26,10 @@ Point 4 is the reason the experiment exists. Scoring only the detections would r
 comparison to the upper truncated tail, where the model that predicts higher wins automatically.
 """
 from __future__ import annotations
+import sys as _sys  # semillas deterministas
+from pathlib import Path as _Path
+_sys.path.insert(0, str(next(p for p in _Path(__file__).resolve().parents if (p / "src" / "sens_r3_seeds.py").exists()) / "src"))
+from sens_r3_seeds import seed_for  # noqa: E402
 
 import os
 import numpy as np
@@ -124,7 +128,7 @@ def run_cell(cell, *, draws=500, tune=500, chains=2, target_accept=0.95, n_pred=
     xy, cov, is_bg, is_comp = ctx["xy"], ctx["cov"], ctx["is_bg"], ctx["is_comp"]
 
     metal, level, rep, block = cell["metal"], cell["level"], cell["replicate"], cell["block"]
-    seed = int(seed0 + 1000 * rep + 97 * int(level * 100) + 13 * hash(metal) % 1000)
+    seed = seed_for(metal, block, rep, level, base=seed0)
 
     # Per-cell checkpoint, written as soon as the cell finishes. An interrupted run resumes
     # instead of repeating the whole experiment. Each worker writes its own file, so there is no
@@ -251,7 +255,7 @@ def run_cv_fold(job, *, k_blocks=5, seed0=20260906, n_pred=1000,
 
     labels = sb.spatial_blocks(xy, k=k_blocks, seed=seed0)
     test, train = labels == block, labels != block
-    seed = int(seed0 + 31 * block + 7 * (hash(metal) % 100))
+    seed = seed_for(metal, block, 0, 0.0, base=seed0)
 
     extra = (dict(limit_as_parameter=True, min_detected=min_det) if model_name == "censored GP"
              else dict(substitute_half_lod=True))

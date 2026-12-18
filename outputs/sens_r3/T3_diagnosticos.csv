@@ -1,0 +1,3 @@
+model,ajustes,rhat_max,divergencias,rhat_gt_105,segundos_medios
+GP with L/2,30,1.128209121316927,30,12,11497.079758810996
+censored GP,30,1.0138022327804366,0,0,334.4071694691976

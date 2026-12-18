@@ -17,6 +17,10 @@ One fit per unit, rather than both models per cell, so a kill loses at most one 
 scheduler can fill all workers evenly.
 """
 from __future__ import annotations
+import sys as _sys  # semillas deterministas
+from pathlib import Path as _Path
+_sys.path.insert(0, str(next(p for p in _Path(__file__).resolve().parents if (p / "src" / "sens_r3_seeds.py").exists()) / "src"))
+from sens_r3_seeds import seed_for  # noqa: E402
 
 import os
 
@@ -125,7 +129,7 @@ def run_deep(u: dict, **override) -> dict:
     xy, cov, is_bg, is_comp = ctx["xy"], ctx["cov"], ctx["is_bg"], ctx["is_comp"]
     metal, level, rep, block, model_name = (u["metal"], u["level"], u["replicate"],
                                             u["block"], u["model"])
-    seed = int(SEED0 + 1000 * rep + 97 * int(level * 100) + 13 * (hash(metal) % 1000))
+    seed = seed_for(metal, block, rep, level, base=SEED0)
 
     g = ctx["df"][ctx["df"].analyte == metal].set_index("location_id").loc[ctx["loc"].index]
     value = g["value"].to_numpy(float)

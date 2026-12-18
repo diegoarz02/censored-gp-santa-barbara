@@ -62,6 +62,7 @@ Se requiere Python 3.12 o posterior (algunos scripts usan sintaxis de f-strings 
 ### Semillas y checkpoints
 
 - Construcción del dataset: semilla 20260906 (notebook 1). Corrida de modelos: `SEED = 20260923`, `RUN_ID = F4-20260923` (`src/config.py`). Mapas posteriores: 4000 muestras, semilla 20260906.
+- Los resultados publicados usaron semillas que, en algunos scripts, dependían de `hash()` de Python (cambiaban entre procesos); se reconstruyeron 138 y los demás resultados se reproducen desde los archivos archivados. Desde v2.2.0 esos scripts usan semillas deterministas (`zlib.crc32`), así que una corrida nueva no repite las muestras publicadas. La sensibilidad a la semilla (12 reajustes) está en `outputs/sens_r3/`. `outputs/v17_auditoria/hashes_entrada.txt` registra los insumos tal como se auditaron en v2.0.x; tras el cambio de semillas el hash de `notebooks/_src/masking_worker.py` ya no coincide.
 - Los checkpoints de MCMC (`.nc`, `.npz`, `.json`) son voluminosos y **no se versionan**. Los scripts los escriben bajo `outputs/` y son reanudables: una unidad que ya tiene su checkpoint se omite.
 - Rutas absolutas: `PROJ` está escrito a mano al inicio de `notebooks/_src/nb01_dataset.py`, `nb02.py` y `nb02_*.py` (y en los notebooks): edítalo a la ubicación de tu clon. Los scripts de `src/` encuentran la raíz del proyecto desde su propia ubicación.
 - Entradas que no se versionan: las tablas Excel del OEFA (`data/fase1/oefa/suelo__*.xlsx`) y el modelo de elevación SRTM de 30 m (`data/fase1/covariables/santa_barbara_dem_srtm30.tif`), que necesitan el notebook 1, los mapas sobre la grilla de predicción y los scripts de Cd/Hg que reconstruyen las covariables de la grilla; los límites administrativos de los mapas (INEI) y los mosaicos del mapa base (OpenStreetMap vía `contextily`, requiere red).
@@ -153,6 +154,19 @@ Los mapas (Figs. 1, 2 y 10-12) necesitan además las entradas no versionadas que
 
 **Figuras de la versión del curso** (`outputs/v18_figuras/`, `src/v18_figuras_rotulos.py`): las figuras en español a su ancho impreso, sin rótulos repetidos y con los mismos datos dibujados.
 
+## Análisis de sensibilidad (v2.2.0)
+
+Análisis adicionales, cada uno con su propio script (`src/sens_r3_*.py`, `src/sens_r4_*.py`) y sus salidas en `outputs/sens_r3/` y `outputs/sens_r4/` (tablas CSV; cada cifra de abajo figura con su archivo de origen en `outputs/sens_r4/T2_cifras_readme.csv`). El análisis principal, los datos publicados, las semillas y los priors no cambian: usa las 114 ubicaciones de `data/final/`.
+
+- **Umbral de enmascaramiento calculado solo con las ubicaciones de entrenamiento** (`T3_*.csv`). Con 80 % de censura y 10 réplicas por metal, el modelo censurado mejora la cobertura frente a las dos referencias de sustitución en 15 de 15 pares metal × bloque (ventaja mediana 0.286 frente al proceso gaussiano con L/2 y 0.318 frente al kriging ordinario; 0.289 y 0.323 con el umbral publicado). Al 20, 40 y 60 % solo se recalculó el kriging.
+- **Semilla** (`T1_*.csv`). Doce reajustes con semillas nuevas cambian la cobertura de una celda en 0.016 en promedio (máximo 0.056). Algunos scripts publicados derivaban la semilla de `hash()` de Python, que cambia entre procesos; las semillas efectivas no se registraron y se reconstruyeron 138 (`T1_semillas_efectivas.csv`). Esos scripts ahora usan semillas deterministas (`src/sens_r3_seeds.py`, `zlib.crc32`) **solo para corridas futuras**. Los resultados publicados salen de los archivos archivados, que no cambian.
+- **Cuatro puntos junto a los hornos HPA (sin estrato en la tabla de origen) y el dominio** (`T2_*.csv`). Sin ellos, la proporción del dominio con probabilidad de excedencia del cadmio mayor que 0.5 (norma agrícola) es 14.8 % en lugar de 38.2 %; sin el punto L072 solo, 34.7 %, y sin L011 y L012, 31.8 %. Restringir el dominio al casco convexo de las 114 ubicaciones da 27.6 %. El mercurio pasa de 99.8 % a 99.7 %.
+- **Asociación entre censura y distancia a las labores** (`T4_*.csv`). Los p de Mann–Whitney de una cola (0.0002, 0.0009 y 0.0005 para Cd, Sb y Ag) pasan a 0.23, 0.81 y 0.073 al permutar las etiquetas dentro de cada bloque espacial: casi toda la diferencia está entre bloques.
+- **Desviación estándar posterior del campo latente** (`T5_sd_mu.csv`, `figuras/springer/OR_Fig_S1_latent_sd.*`): de 0.28 a 1.84 para el mercurio y de 0.59 a 3.65 para el cadmio.
+- **Parcelas de fondo** (`T6_*.csv`): 30 parcelas con cinco submuestras cada una; la mayor distancia entre submuestras de una parcela tiene mediana de 29 m y máximo de 50 m.
+- **Calibración basada en simulación** (`outputs/sens_r4/T2_sbc_diagnosticos.csv`): 200 réplicas, 133 divergencias en total, R̂ máximo 1.18 y 15 réplicas con R̂ mayor que 1.05.
+- **Ubicación de un punto de muestreo** (`outputs/sens_r4/T1_*.csv`, `datos_variante_n115.csv`). En la tabla de datos abiertos del OEFA el punto HPA-07/S-1 tiene el mismo este, norte y altitud que HPA-03/S-2 (504131, 8581424, 4414 m), a 3.87 km del horno HPA-07 (502838, 8585074; informe del OEFA, tabla 6-30); el análisis principal promedia los dos (ubicación L072). Un reajuste con HPA-07/S-1 junto al horno (115 ubicaciones; covariables recalculadas, altitud estimada con el modelo de elevación: 4170 m, el valor del DEM, 4160 m, más la mediana de la diferencia campo menos DEM de las 114 ubicaciones, 10 m; los 4414 m de la tabla son de HPA-03/S-2) da, para la proporción del dominio con probabilidad de excedencia mayor que 0.5 (norma agrícola): cadmio 38.0 % (38.7 % con el mismo código sobre las 114; 38.2 % publicado), mercurio 99.8 % (99.8 %; 99.8 %), arsénico 90.9 % (92.3 %; 92.2 %), plomo 98.8 % (98.6 %; 98.7 %) y bario 14.4 % (15.6 %; 15.5 %). El cadmio sin los cinco puntos de los hornos HPA (L011, L012, L071, L072 y el punto reubicado) da 14.9 %. El análisis principal se mantiene con las 114 ubicaciones porque mover el punto obligaría a repetir el experimento de enmascaramiento.
+
 ## Procedencia de los datos
 
 - **Fuente.** Informe OEFA *N.º 00341-2018-OEFA/DEAM-STEC* (evaluación ambiental de la unidad minera Santa Bárbara, Huancavelica, 2018). Se obtuvo por solicitud de acceso a la información pública al amparo de la Ley de Transparencia y Acceso a la Información Pública (Ley N.º 27806), expediente **2026-E01-114527**, y lo entregó la Dirección de Evaluación Ambiental (DEAM) del OEFA en <https://drive.google.com/drive/folders/1Vq_lQpRip0Q1i-UiC1JqNYwl4iyh9V6Z>.
@@ -165,10 +179,10 @@ Los mapas (Figs. 1, 2 y 10-12) necesitan además las entradas no versionadas que
 
 Si usas el código o los datos analíticos, cita la versión archivada de este repositorio y el informe fuente.
 
-> Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.1.0) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24347679>
+> Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.2.0) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24347679>
 
-- DOI de concepto, resuelve a la versión más reciente (v2.1.0): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
-- DOI de la versión (v2.1.0, esta versión): [10.5281/zenodo.25308644](https://doi.org/10.5281/zenodo.25308644)
+- DOI de concepto, resuelve a la versión más reciente (v2.2.0): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
+- DOI de la versión (v2.1.0, versión anterior): [10.5281/zenodo.25308644](https://doi.org/10.5281/zenodo.25308644)
 - DOI de la versión (v2.0.0, versión previa): [10.5281/zenodo.24347680](https://doi.org/10.5281/zenodo.24347680)
 
 Los metadatos para gestores de citas están en [`CITATION.cff`](CITATION.cff). **Cita de los datos:** Organismo de Evaluación y Fiscalización Ambiental (OEFA), Informe N.º 00341-2018-OEFA/DEAM-STEC, evaluación ambiental de la unidad minera Santa Bárbara, Huancavelica, 2018.

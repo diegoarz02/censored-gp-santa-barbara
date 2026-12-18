@@ -1,0 +1,142 @@
+--- a/notebooks/_src/masking_worker.py
++++ b/notebooks/_src/masking_worker.py
+@@ -26,6 +26,10 @@
+ comparison to the upper truncated tail, where the model that predicts higher wins automatically.
+ """
+ from __future__ import annotations
++import sys as _sys  # semillas deterministas
++from pathlib import Path as _Path
++_sys.path.insert(0, str(next(p for p in _Path(__file__).resolve().parents if (p / "src" / "sens_r3_seeds.py").exists()) / "src"))
++from sens_r3_seeds import seed_for  # noqa: E402
+ 
+ import os
+ import numpy as np
+@@ -124,7 +128,7 @@
+     xy, cov, is_bg, is_comp = ctx["xy"], ctx["cov"], ctx["is_bg"], ctx["is_comp"]
+ 
+     metal, level, rep, block = cell["metal"], cell["level"], cell["replicate"], cell["block"]
+-    seed = int(seed0 + 1000 * rep + 97 * int(level * 100) + 13 * hash(metal) % 1000)
++    seed = seed_for(metal, block, rep, level, base=seed0)
+ 
+     # Per-cell checkpoint, written as soon as the cell finishes. An interrupted run resumes
+     # instead of repeating the whole experiment. Each worker writes its own file, so there is no
+@@ -251,7 +255,7 @@
+ 
+     labels = sb.spatial_blocks(xy, k=k_blocks, seed=seed0)
+     test, train = labels == block, labels != block
+-    seed = int(seed0 + 31 * block + 7 * (hash(metal) % 100))
++    seed = seed_for(metal, block, 0, 0.0, base=seed0)
+ 
+     extra = (dict(limit_as_parameter=True, min_detected=min_det) if model_name == "censored GP"
+              else dict(substitute_half_lod=True))
+--- a/notebooks/_src/worker_v4.py
++++ b/notebooks/_src/worker_v4.py
+@@ -17,6 +17,10 @@
+ scheduler can fill all workers evenly.
+ """
+ from __future__ import annotations
++import sys as _sys  # semillas deterministas
++from pathlib import Path as _Path
++_sys.path.insert(0, str(next(p for p in _Path(__file__).resolve().parents if (p / "src" / "sens_r3_seeds.py").exists()) / "src"))
++from sens_r3_seeds import seed_for  # noqa: E402
+ 
+ import os
+ 
+@@ -125,7 +129,7 @@
+     xy, cov, is_bg, is_comp = ctx["xy"], ctx["cov"], ctx["is_bg"], ctx["is_comp"]
+     metal, level, rep, block, model_name = (u["metal"], u["level"], u["replicate"],
+                                             u["block"], u["model"])
+-    seed = int(SEED0 + 1000 * rep + 97 * int(level * 100) + 13 * (hash(metal) % 1000))
++    seed = seed_for(metal, block, rep, level, base=SEED0)
+ 
+     g = ctx["df"][ctx["df"].analyte == metal].set_index("location_id").loc[ctx["loc"].index]
+     value = g["value"].to_numpy(float)
+--- a/src/cv_cd_LD.py
++++ b/src/cv_cd_LD.py
+@@ -12,6 +12,10 @@
+ que estimar, asi que el joint_log_score se evalua contra el LOD crudo sin la ambiguedad de
+ referencia que motivo H_CV_Cd_limitfix.md (una sola cifra, no dos).
+ """
++import sys as _sys  # semillas deterministas
++from pathlib import Path as _Path
++_sys.path.insert(0, str(next(p for p in _Path(__file__).resolve().parents if (p / "src" / "sens_r3_seeds.py").exists()) / "src"))
++from sens_r3_seeds import seed_for  # noqa: E402
+ import sys
+ import time
+ from pathlib import Path
+@@ -107,7 +111,7 @@
+             print(f"[cache] block {b}")
+         else:
+             min_det = float(np.nanmin(ctx["value"])) if np.isfinite(ctx["value"]).any() else None
+-            seed = int(SEED0 + 31 * b + 7 * (hash("Cd") % 100))
++            seed = seed_for("Cd", b, 0, 0.0, base=SEED0)
+ 
+             model = sb.build_censored_gp(
+                 ctx["xy"][tr], ctx["cov"][tr], np.where(ctx["censored"][tr], np.nan, ctx["value"][tr]),
+--- a/src/h_cv_cd_limit_fix.py
++++ b/src/h_cv_cd_limit_fix.py
+@@ -18,6 +18,10 @@
+ Mismos datos/covariables/priors/particiones/semillas que la CV oficial
+ (`notebooks/_src/masking_worker.py::run_cv_fold`, k=5 bloques espaciales, seed0=20260906).
+ """
++import sys as _sys  # semillas deterministas
++from pathlib import Path as _Path
++_sys.path.insert(0, str(next(p for p in _Path(__file__).resolve().parents if (p / "src" / "sens_r3_seeds.py").exists()) / "src"))
++from sens_r3_seeds import seed_for  # noqa: E402
+ import sys
+ import time
+ from pathlib import Path
+@@ -84,7 +88,7 @@
+         te = labels == b
+         tr = ~te
+         min_det = float(np.nanmin(ctx["value"])) if np.isfinite(ctx["value"]).any() else None
+-        seed = int(SEED0 + 31 * b + 7 * (hash("Cd") % 100))   # identico a run_cv_fold
++        seed = seed_for("Cd", b, 0, 0.0, base=SEED0)
+ 
+         model = sb.build_censored_gp(
+             ctx["xy"][tr], ctx["cov"][tr], np.where(ctx["censored"][tr], np.nan, ctx["value"][tr]),
+--- a/src/h_masking_distance_censoring.py
++++ b/src/h_masking_distance_censoring.py
+@@ -16,6 +16,10 @@
+ la ventaja es clara) x 3 replicas x 2 modelos = 36 celdas. Documentado, no escondido -- el objetivo
+ es robustez bajo otro mecanismo, no repetir el barrido completo de niveles.
+ """
++import sys as _sys  # semillas deterministas
++from pathlib import Path as _Path
++_sys.path.insert(0, str(next(p for p in _Path(__file__).resolve().parents if (p / "src" / "sens_r3_seeds.py").exists()) / "src"))
++from sens_r3_seeds import seed_for  # noqa: E402
+ import sys
+ import time
+ from pathlib import Path
+@@ -93,7 +97,7 @@
+     assert np.isfinite(value).all(), f"{metal} no es un truth field completo"
+     y_true_log = np.log(value)
+ 
+-    seed = int(SEED0 + 1000 * rep + 97 * int(level * 100) + 13 * (hash(metal) % 1000))
++    seed = seed_for(metal, rep % N_BLOCKS, rep, level, base=SEED0)
+     censored, limit = distance_censoring(value, ctx["dist"], level, seed)
+ 
+     labels = sb.spatial_blocks(ctx["xy"], k=N_BLOCKS, seed=SEED0)
+--- a/src/q1_t2_cobertura_50_80.py
++++ b/src/q1_t2_cobertura_50_80.py
+@@ -21,6 +21,10 @@
+ MISMAS muestras predictivas que ya usa run_cell, y se guardan esas muestras (antes se
+ descartaban) para poder verificar 90/95 como control de regresion.
+ """
++import sys as _sys  # semillas deterministas
++from pathlib import Path as _Path
++_sys.path.insert(0, str(next(p for p in _Path(__file__).resolve().parents if (p / "src" / "sens_r3_seeds.py").exists()) / "src"))
++from sens_r3_seeds import seed_for  # noqa: E402
+ import json
+ import sys
+ import time
+@@ -85,8 +89,8 @@
+ 
+     ctx = mw._context()
+     xy, cov, is_bg, is_comp = ctx["xy"], ctx["cov"], ctx["is_bg"], ctx["is_comp"]
+-    seed = int(SEED0 + 1000 * replicate + 97 * int(level * 100) + 13 * hash(metal) % 1000)
+     block = replicate % N_BLOCKS
++    seed = seed_for(metal, block, replicate, level, base=SEED0)
+ 
+     g = ctx["df"][ctx["df"].analyte == metal].set_index("location_id").loc[ctx["loc"].index]
+     value = g["value"].to_numpy(float)

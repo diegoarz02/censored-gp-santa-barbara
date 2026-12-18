@@ -16,6 +16,10 @@ x 2 modelos = 240 celdas): aqui 3 metales x 2 niveles (60%, 80%, el regimen dond
 la ventaja es clara) x 3 replicas x 2 modelos = 36 celdas. Documentado, no escondido -- el objetivo
 es robustez bajo otro mecanismo, no repetir el barrido completo de niveles.
 """
+import sys as _sys  # semillas deterministas
+from pathlib import Path as _Path
+_sys.path.insert(0, str(next(p for p in _Path(__file__).resolve().parents if (p / "src" / "sens_r3_seeds.py").exists()) / "src"))
+from sens_r3_seeds import seed_for  # noqa: E402
 import sys
 import time
 from pathlib import Path
@@ -93,7 +97,7 @@ def run_cell(metal, level, rep, ctx):
     assert np.isfinite(value).all(), f"{metal} no es un truth field completo"
     y_true_log = np.log(value)
 
-    seed = int(SEED0 + 1000 * rep + 97 * int(level * 100) + 13 * (hash(metal) % 1000))
+    seed = seed_for(metal, rep % N_BLOCKS, rep, level, base=SEED0)
     censored, limit = distance_censoring(value, ctx["dist"], level, seed)
 
     labels = sb.spatial_blocks(ctx["xy"], k=N_BLOCKS, seed=SEED0)

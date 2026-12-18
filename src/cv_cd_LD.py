@@ -12,6 +12,10 @@ picp90/95_det, width90/95_det, joint_log_score) -- no reinventadas. Bajo L=LD no
 que estimar, asi que el joint_log_score se evalua contra el LOD crudo sin la ambiguedad de
 referencia que motivo H_CV_Cd_limitfix.md (una sola cifra, no dos).
 """
+import sys as _sys  # semillas deterministas
+from pathlib import Path as _Path
+_sys.path.insert(0, str(next(p for p in _Path(__file__).resolve().parents if (p / "src" / "sens_r3_seeds.py").exists()) / "src"))
+from sens_r3_seeds import seed_for  # noqa: E402
 import sys
 import time
 from pathlib import Path
@@ -107,7 +111,7 @@ def main():
             print(f"[cache] block {b}")
         else:
             min_det = float(np.nanmin(ctx["value"])) if np.isfinite(ctx["value"]).any() else None
-            seed = int(SEED0 + 31 * b + 7 * (hash("Cd") % 100))
+            seed = seed_for("Cd", b, 0, 0.0, base=SEED0)
 
             model = sb.build_censored_gp(
                 ctx["xy"][tr], ctx["cov"][tr], np.where(ctx["censored"][tr], np.nan, ctx["value"][tr]),

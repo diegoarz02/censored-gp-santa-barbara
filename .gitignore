@@ -107,6 +107,25 @@
 !/outputs/v18_figuras/*.csv
 !/outputs/v18_figuras/V18_REPORT.md
 
+# --- outputs/sens_r3/ and outputs/sens_r4/: sensitivity analyses. Only the CSV tables, the short .txt
+# lists and the seed patch are published. The MCMC checkpoints, the run logs, and the reports and the
+# number-tracing table that quote the manuscript stay local. ---
+!/outputs/sens_r3/
+/outputs/sens_r3/*
+!/outputs/sens_r3/*.csv
+!/outputs/sens_r3/T1_usos_hash.txt
+!/outputs/sens_r3/T1_parche_semillas.diff
+/outputs/sens_r3/T0_*
+!/outputs/sens_r4/
+/outputs/sens_r4/*
+!/outputs/sens_r4/*.csv
+/src/sens_r3_t0_trazabilidad.py
+# local working files
+/src/sens_r3_snapshot.py
+/src/sens_r4_t3_barrido.py
+/src/sens_r4_t3_textos_release.py
+/outputs/sens_r4/T3_barrido_menciones.csv
+
 # --- never, anywhere, regardless of the allowlist above ---
 .env
 *.env

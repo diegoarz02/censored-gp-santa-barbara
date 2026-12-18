@@ -21,6 +21,10 @@ extiende el calculo de metricas a 50/80% (que sb.metrics() no calcula, solo 90/9
 MISMAS muestras predictivas que ya usa run_cell, y se guardan esas muestras (antes se
 descartaban) para poder verificar 90/95 como control de regresion.
 """
+import sys as _sys  # semillas deterministas
+from pathlib import Path as _Path
+_sys.path.insert(0, str(next(p for p in _Path(__file__).resolve().parents if (p / "src" / "sens_r3_seeds.py").exists()) / "src"))
+from sens_r3_seeds import seed_for  # noqa: E402
 import json
 import sys
 import time
@@ -85,8 +89,8 @@ def run_one_cell(metal, level, replicate):
 
     ctx = mw._context()
     xy, cov, is_bg, is_comp = ctx["xy"], ctx["cov"], ctx["is_bg"], ctx["is_comp"]
-    seed = int(SEED0 + 1000 * replicate + 97 * int(level * 100) + 13 * hash(metal) % 1000)
     block = replicate % N_BLOCKS
+    seed = seed_for(metal, block, replicate, level, base=SEED0)
 
     g = ctx["df"][ctx["df"].analyte == metal].set_index("location_id").loc[ctx["loc"].index]
     value = g["value"].to_numpy(float)

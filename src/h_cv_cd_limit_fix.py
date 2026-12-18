@@ -18,6 +18,10 @@ no se tocan -- guardando `limit_ratio` por celda para el recalculo riguroso, sin
 Mismos datos/covariables/priors/particiones/semillas que la CV oficial
 (`notebooks/_src/masking_worker.py::run_cv_fold`, k=5 bloques espaciales, seed0=20260906).
 """
+import sys as _sys  # semillas deterministas
+from pathlib import Path as _Path
+_sys.path.insert(0, str(next(p for p in _Path(__file__).resolve().parents if (p / "src" / "sens_r3_seeds.py").exists()) / "src"))
+from sens_r3_seeds import seed_for  # noqa: E402
 import sys
 import time
 from pathlib import Path
@@ -84,7 +88,7 @@ def main():
         te = labels == b
         tr = ~te
         min_det = float(np.nanmin(ctx["value"])) if np.isfinite(ctx["value"]).any() else None
-        seed = int(SEED0 + 31 * b + 7 * (hash("Cd") % 100))   # identico a run_cv_fold
+        seed = seed_for("Cd", b, 0, 0.0, base=SEED0)
 
         model = sb.build_censored_gp(
             ctx["xy"][tr], ctx["cov"][tr], np.where(ctx["censored"][tr], np.nan, ctx["value"][tr]),

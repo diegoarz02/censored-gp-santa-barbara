@@ -1,0 +1,67 @@
+﻿clave,valor,fuente,calculo
+umbral_publicado_80_gp_pares_favor,15 de 15,sens_r3/T3_pares.csv,"columna favorecen_censurado, nivel 0.8"
+umbral_publicado_80_gp_mediana,0.289,sens_r3/T3_pares.csv,"columna mediana_ventaja, nivel 0.8"
+umbral_publicado_80_kriging_pares_favor,15 de 15,sens_r3/T3_pares.csv,"columna favorecen_censurado, nivel 0.8"
+umbral_publicado_80_kriging_mediana,0.323,sens_r3/T3_pares.csv,"columna mediana_ventaja, nivel 0.8"
+umbral_umbral_entrenamiento_80_gp_pares_favor,15 de 15,sens_r3/T3_pares.csv,"columna favorecen_censurado, nivel 0.8"
+umbral_umbral_entrenamiento_80_gp_mediana,0.286,sens_r3/T3_pares.csv,"columna mediana_ventaja, nivel 0.8"
+umbral_umbral_entrenamiento_80_kriging_pares_favor,15 de 15,sens_r3/T3_pares.csv,"columna favorecen_censurado, nivel 0.8"
+umbral_umbral_entrenamiento_80_kriging_mediana,0.318,sens_r3/T3_pares.csv,"columna mediana_ventaja, nivel 0.8"
+semilla_reajustes,12,sens_r3/T1_sensibilidad_semilla.csv,filas
+semilla_dif_media,0.016,sens_r3/T1_sensibilidad_semilla.csv,media de |picp95_semilla_nueva - picp95_archivado_replica|
+semilla_dif_max,0.056,sens_r3/T1_sensibilidad_semilla.csv,maximo de la misma diferencia
+cd_sin4_pct_agricola,14.8,sens_r3/T2_sin_puntos_Cd.csv,"pct_P_gt_0.5_agricola, primera fila"
+cd_sin4_area_mediana,27.2,sens_r3/T2_sin_puntos_Cd.csv,area_mediana_agri_pct
+hg_sin4_pct_agricola,99.7,sens_r3/T2_sin_puntos_Hg.csv,pct_P_gt_0.5_agricola
+semillas_reconstruidas,138,sens_r3/T1_semillas_efectivas.csv,filas
+cd_sin_L072_pct,34.7,sens_r3/T2_atribucion_Cd.csv,primera fila
+cd_sin_L011_L012_pct,31.8,sens_r3/T2_atribucion_Cd.csv,segunda fila
+cd_grilla_completa_pct,38.2,sens_r3/T2_sensibilidad_dominio.csv,"Cd agricola, grilla completa"
+cd_casco_convexo_pct,27.6,sens_r3/T2_sensibilidad_dominio.csv,"Cd agricola, casco convexo"
+perm_bloques_p_Cd,0.23,sens_r3/T4_permutacion_bloques.csv,p_permutacion_bloques_1cola
+mann_whitney_p_Cd,0.00022,sens_r3/T4_permutacion_bloques.csv,p_mann_whitney_1cola
+perm_bloques_p_Sb,0.807,sens_r3/T4_permutacion_bloques.csv,p_permutacion_bloques_1cola
+mann_whitney_p_Sb,0.00094,sens_r3/T4_permutacion_bloques.csv,p_mann_whitney_1cola
+perm_bloques_p_Ag,0.073,sens_r3/T4_permutacion_bloques.csv,p_permutacion_bloques_1cola
+mann_whitney_p_Ag,0.00045,sens_r3/T4_permutacion_bloques.csv,p_mann_whitney_1cola
+sd_mu_Hg,0.28-1.84,sens_r3/T5_sd_mu.csv,sd_mu_min y sd_mu_max
+sd_mu_Cd,0.59-3.65,sens_r3/T5_sd_mu.csv,sd_mu_min y sd_mu_max
+fondo_parcelas,30,sens_r3/T6_submuestras.csv,filas
+fondo_dist_max_entre_submuestras,50.0,sens_r3/T6_submuestras.csv,maximo de max_dist_entre_submuestras_m
+fondo_dist_mediana_entre_submuestras,29.0,sens_r3/T6_submuestras.csv,mediana de max_dist_entre_submuestras_m
+sbc_replicas,200,"sens_r4/T2_sbc_diagnosticos.csv (de outputs/c1_sbc/rep_*.json, local)",archivos
+sbc_divergencias,133,"sens_r4/T2_sbc_diagnosticos.csv (de outputs/c1_sbc/rep_*.json, local)",suma de divergences
+sbc_rhat_max,1.18,"sens_r4/T2_sbc_diagnosticos.csv (de outputs/c1_sbc/rep_*.json, local)",maximo de rhat_max
+sbc_rhat_gt_105,15,"sens_r4/T2_sbc_diagnosticos.csv (de outputs/c1_sbc/rep_*.json, local)",replicas con rhat_max > 1.05
+l2_ajustes_problematicos,34,sens_r3/T7_l2_ajustes_problematicos.csv,filas
+hpa_As_control114_pct_agricola,92.3,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola
+hpa_As_control114_area_mediana,72.3,sens_r4/T1_comparativa_n115.csv,area_mediana_agri_pct
+hpa_As_publicado_pct_agricola,92.2,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola_archivado (mapas archivados)
+hpa_As_n115_pct_agricola,90.9,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola
+hpa_As_n115_area_mediana,70.7,sens_r4/T1_comparativa_n115.csv,area_mediana_agri_pct
+hpa_Ba_control114_pct_agricola,15.6,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola
+hpa_Ba_control114_area_mediana,27.0,sens_r4/T1_comparativa_n115.csv,area_mediana_agri_pct
+hpa_Ba_publicado_pct_agricola,15.5,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola_archivado (mapas archivados)
+hpa_Ba_n115_pct_agricola,14.4,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola
+hpa_Ba_n115_area_mediana,25.3,sens_r4/T1_comparativa_n115.csv,area_mediana_agri_pct
+hpa_Cd_control114_pct_agricola,38.7,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola
+hpa_Cd_control114_pct_residencial,7.0,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_residencial
+hpa_Cd_control114_area_mediana,40.4,sens_r4/T1_comparativa_n115.csv,area_mediana_agri_pct
+hpa_Cd_publicado_pct_agricola,38.2,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola_archivado (mapas archivados)
+hpa_Cd_n115_pct_agricola,38.0,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola
+hpa_Cd_n115_pct_residencial,6.8,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_residencial
+hpa_Cd_n115_area_mediana,39.9,sens_r4/T1_comparativa_n115.csv,area_mediana_agri_pct
+hpa_Cd_sin5_pct_agricola,14.9,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola
+hpa_Cd_sin5_pct_residencial,0.4,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_residencial
+hpa_Cd_sin5_area_mediana,27.3,sens_r4/T1_comparativa_n115.csv,area_mediana_agri_pct
+hpa_Hg_control114_pct_agricola,99.8,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola
+hpa_Hg_control114_area_mediana,96.6,sens_r4/T1_comparativa_n115.csv,area_mediana_agri_pct
+hpa_Hg_publicado_pct_agricola,99.8,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola_archivado (mapas archivados)
+hpa_Hg_n115_pct_agricola,99.8,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola
+hpa_Hg_n115_area_mediana,95.7,sens_r4/T1_comparativa_n115.csv,area_mediana_agri_pct
+hpa_Pb_control114_pct_agricola,98.6,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola
+hpa_Pb_control114_area_mediana,84.4,sens_r4/T1_comparativa_n115.csv,area_mediana_agri_pct
+hpa_Pb_publicado_pct_agricola,98.7,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola_archivado (mapas archivados)
+hpa_Pb_n115_pct_agricola,98.8,sens_r4/T1_comparativa_n115.csv,pct_P_gt_0.5_agricola
+hpa_Pb_n115_area_mediana,84.2,sens_r4/T1_comparativa_n115.csv,area_mediana_agri_pct
+hpa_distancia_ubicacion_publicada_km,3.87,sens_r4/T1_covariables_nuevo_punto.csv,dist_a_ubicacion_publicada_m / 1000
