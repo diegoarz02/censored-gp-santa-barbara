@@ -12,7 +12,7 @@ antes de este arreglo).
 Por que un script aparte y no re-ejecutar el notebook
 ------------------------------------------------------
 `nb01_dataset.py` construye el dataset desde los crudos de OEFA y **escribe en `data/`**, que esta
-fuera de limites (regla explicita del cierre: nunca tocar `data/`). Volver a correr el notebook
+fuera de limites (regla del proyecto: nunca tocar `data/`). Volver a correr el notebook
 entero para arreglar dos tamanos de fuente seria however arriesgar exactamente lo que la regla
 prohibe. Este script en cambio **solo lee** `data/final/santa_barbara_soil.csv` y
 `data/final/mine_workings.csv`, que ya estan exportados, y reconstruye la figura con el modulo de

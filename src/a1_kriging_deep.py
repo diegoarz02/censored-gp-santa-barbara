@@ -1,7 +1,7 @@
 """A1 (corrida 3) — kriging ordinario sobre las mismas 120 celdas del protocolo profundo.
 
 El baseline clasico se habia quedado fuera de la tabla estrella de F3 (outputs/h6_deep/, solo
-censored GP y GP with L/2). La rubrica pesa la comparacion con el clasico un 20%. Este script:
+censored GP y GP with L/2). La comparacion con el clasico es necesaria para no comparar un bayesiano afinado contra un baseline mal puesto. Este script:
 
 1. mide el coste de una celda de kriging antes de lanzar las 120 (regla 3);
 2. las corre via runner.py (checkpoint por unidad, reanudable);
@@ -135,9 +135,8 @@ def main():
 ## Por qué
 
 El baseline clásico (`sb.ordinary_kriging`) no estaba en la tabla de los 240 ajustes profundos de
-F3 (`outputs/h6_deep/`), que solo comparaba los dos modelos bayesianos (censurado y GP con L/2). La
-rúbrica del curso pesa la comparación con un modelo clásico de referencia un 20 %, y el error #12
-del docente es justo comparar un bayesiano afinado contra un baseline mal puesto en la mesa.
+F3 (`outputs/h6_deep/`), que solo comparaba los dos modelos bayesianos (censurado y GP con L/2). Un
+modelo clásico de referencia es necesario para no comparar un bayesiano afinado contra un baseline mal puesto.
 
 ## Qué se corrió
 
@@ -167,8 +166,8 @@ Tabla completa: `TABLE_H6_MAIN_con_kriging.csv`. Figura: `FIG28_coverage_three_m
     observe(f"A1 completo: kriging ordinario reincorporado a la tabla principal de cobertura, "
             f"{len(units)} celdas, {len(missing)} faltantes, {len(errored)} con error. "
             f"Escrito TABLE_H6_MAIN_con_kriging.csv, FIG28_coverage_three_models, "
-            f"outputs/A1_kriging_tabla_principal.md. Cierra la brecha de rubrica del 20%% "
-            f"(comparacion con clasico).", "Bloque A - corrida 3")
+            f"outputs/A1_kriging_tabla_principal.md. Incluye la comparacion "
+            f"con el clasico.", "Bloque A - corrida 3")
     print("\nescrito: TABLE_H6_MAIN_con_kriging.csv, FIG28_coverage_three_models, "
           "A1_kriging_tabla_principal.md")
 

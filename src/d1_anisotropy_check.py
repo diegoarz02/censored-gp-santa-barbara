@@ -1,7 +1,7 @@
-"""Item 4 (cierre corrida 3, opcional) -- chequeo de anisotropia, alcance ajustado y declarado.
+"""Chequeo de anisotropia, alcance declarado.
 
-Lo que pedi literalmente: ajustar un Matern anisotropico geometrico (con rotacion) para
-"blindar la eleccion isotropica". **Alcance ajustado, declarado aqui**: el modelo principal YA es
+Un Matern anisotropico geometrico (con rotacion) serviria para
+"blindar la eleccion isotropica". **Alcance declarado aqui**: el modelo principal YA es
 anisotropico -- ARD, un ell por eje (`anisotropic=True` en build_censored_gp), no isotropico. No
 hay una eleccion isotropica que blindar; la eleccion real a defender es la ANISOTROPIA ARD frente a
 la alternativa MAS SIMPLE (un solo ell, isotropico), no frente a una alternativa MAS COMPLEJA
@@ -149,11 +149,11 @@ def main():
 
     txt = f"""{stamp_header()}
 
-# Item 4 (corrida 3, opcional) — chequeo de anisotropía, alcance ajustado
+# Chequeo de anisotropía, alcance declarado
 
 ## Alcance, declarado antes del resultado
 
-Lo pedido literalmente fue un Matérn con anisotropía geométrica (rotación) para "blindar la
+Un Matérn con anisotropía geométrica (rotación) serviría para "blindar la
 elección isotrópica". **El modelo principal ya es anisotrópico** (ARD, un `ell` por eje,
 `anisotropic=True` en `build_censored_gp`) — no hay una elección isotrópica vigente que defender.
 La alternativa relevante y la que se prueba aquí es **ARD frente a isotrópico** (un solo `ell`),
@@ -180,9 +180,9 @@ Figura `FIG36_anisotropy_check`, tabla `TABLE_D1_anisotropy_check.csv`. Checkpoi
 `outputs/d1_anisotropy/` (no tocan `outputs/h6_deep/`).
 """
     (OUT / "D1_anisotropy_check.md").write_text(txt, encoding="utf-8")
-    observe(f"Item 4 (opcional) completo, alcance ajustado y declarado: el modelo ya es "
+    observe(f"Chequeo de anisotropia completo, alcance declarado: el modelo ya es "
             f"anisotropico (ARD), no isotropico, asi que se probo ARD vs isotropico (no la "
-            f"anisotropia geometrica con rotacion pedida literalmente, que exigiria covarianza "
+            f"anisotropia geometrica con rotacion, que exigiria covarianza "
             f"nueva). Cobertura identica en los 2 metales (diff 0.0000). CRPS: {crps_txt} "
             f"-- solo As cruza el umbral 0.02, y en ese caso favorece al isotropico, pero ese mismo "
             f"ajuste isotropico de As es el unico de los 4 que no pasa limpio los diagnosticos "

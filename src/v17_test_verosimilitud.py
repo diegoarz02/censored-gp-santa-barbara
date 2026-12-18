@@ -3,7 +3,7 @@
 Cada prueba imprime PASA o FALLA. Salida: outputs/v17_auditoria/test_verosimilitud.txt (y el mismo texto por pantalla).
 El modelo se evalua en un punto fijo (compile_fn sobre los potenciales `logp_detected` y `logp_censored`) y se compara con
 integracion numerica independiente (scipy.integrate.quad de la densidad normal en escala log) hecha a mano. Las pruebas
-numericas se reportan con la tolerancia pedida (1e-8) y, aparte, con la tolerancia operativa 1e-5, para distinguir un error
+numericas se reportan con la tolerancia fijada (1e-8) y, aparte, con la tolerancia operativa 1e-5, para distinguir un error
 de formula de la precision finita de logcdf (ver la prueba 4).
 """
 import re
@@ -45,7 +45,7 @@ def report(name, ok, detail=""):
 
 
 def report_num(name, diff, detail=""):
-    """Una prueba numerica: se reporta con la tolerancia pedida (1e-8) y con la operativa (1e-5)."""
+    """Una prueba numerica: se reporta con la tolerancia fijada (1e-8) y con la operativa (1e-5)."""
     report(f"{name} [tolerancia 1e-8]", diff < TOL, f"max |dif| = {diff:.2e}. {detail}")
     report(f"{name} [tolerancia operativa 1e-5]", diff < TOL_OP, f"max |dif| = {diff:.2e}")
 

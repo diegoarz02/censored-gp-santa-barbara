@@ -151,8 +151,7 @@ def main():
     ctx = mw._context()
 
     # --------------------------------------------------------------------------- regla 3: medir
-    # Continuacion (2026-09-23, a peticion mia explicita: "ejecuta todo lo pendiente, no
-    # dejes nada en stand by"). La primera pasada corrio 73/200 bajo un techo de tiempo de 90 min;
+    # Continuacion (2026-09-23). La primera pasada corrio 73/200 bajo un techo de tiempo de 90 min;
     # esta corrida completa las 200 sin techo -- ya no es una estimacion, es lo que falta medido
     # directamente: 127 replicas nuevas x el costo ya medido por replica en la primera pasada.
     already = len(list(CK_DIR.glob("rep_*.json")))
@@ -167,8 +166,7 @@ def main():
         print(f"[C1] {already} réplicas ya calculadas, faltan {N_TARGET - already} -> "
              f"proyección {proj_min:.0f} min, sin techo: se corre hasta las {N_TARGET}")
         observe(f"C1 continuacion: {already} replicas ya calculadas, corriendo las "
-                f"{N_TARGET - already} restantes hasta completar {N_TARGET}, sin techo de tiempo "
-                f"(peticion explicita de completar todo lo pendiente).", "Bloque C - corrida 3")
+                f"{N_TARGET - already} restantes hasta completar {N_TARGET}, sin techo de tiempo.", "Bloque C - corrida 3")
     n_reps = N_TARGET
 
     rows = [r0]
@@ -234,7 +232,7 @@ y guardar el rango del valor verdadero dentro de las muestras posteriores de cad
 
 Primera pasada: 73 de 200 réplicas, bajo un techo de tiempo de 90 min fijado para no bloquear el
 resto de la corrida 3. **Completadas las {len(rows)} de las {N_TARGET} objetivo en una segunda
-pasada**, a petición explícita de no dejar nada pendiente — **{len(ok_rows)} completadas sin
+pasada** — **{len(ok_rows)} completadas sin
 error** ({100*fail_rate:.1f} % de fallo, casos donde el ajuste no convergió o lanzó una excepción).
 
 ## Resultado — uniformidad de los rangos
@@ -254,7 +252,7 @@ ninguna réplica de SBC por correr.
 """
     (OUT / "C1_sbc.md").write_text(txt, encoding="utf-8")
     observe(f"C1 COMPLETADO a las {N_TARGET} replicas objetivo (venia de una primera pasada de 73 "
-            f"bajo techo de tiempo; completado a peticion explicita de no dejar nada pendiente). "
+            f"bajo techo de tiempo; completado en una segunda pasada). "
             f"{len(ok_rows)} de {len(rows)} sin error ({100*fail_rate:.1f}%% de fallo). "
             f"Uniformidad de rangos: {'todos los parametros compatibles con uniforme' if chi2_df['uniforme'].all() else 'al menos un parametro se desvia'}. "
             f"Escrito outputs/C1_sbc.md, TABLE_C1_sbc_ranks.csv, FIG35_sbc_ranks. Ya no queda SBC "

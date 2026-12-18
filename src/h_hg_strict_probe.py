@@ -3,14 +3,13 @@ para ver si pasa el criterio estricto de convergencia (R-hat<1.01, ESS>400, 0 di
 falla por poco (R-hat=1.0104, ESS bulk=331, Cuadro IV).
 
 Alcance acotado (2026-10-26): correr y reportar, nada mas. No toca
-el PDF, no toca ningun otro analito ni figura. La redaccion se hace
-despues de validar estos numeros.
+ningun otro analito ni figura.
 
 Replica EXACTAMENTE la preparacion de datos de `notebooks/_src/nb02.py::fit_main()` (seccion 7,
 "Main hierarchical censored GP models"): mismas coordenadas, mismas covariables estandarizadas,
 mismo stratum en la media, mismo kernel Matern 5/2 ARD, misma censura por intervalo, mismo limite
 como parametro, misma semilla (SEED=20260906, la semilla propia de nb02.py, no la de config.py).
-Lo UNICO que cambia es el protocolo de NUTS: tune/draws/chains/target_accept, segun lo pedido.
+Lo UNICO que cambia es el protocolo de NUTS: tune/draws/chains/target_accept.
 
 Checkpoint separado de `outputs/idata/main_Hg.nc` (el oficial, F4-20260923) para no tocarlo:
 `outputs/idata/probe_Hg_strict_2026-10-26.nc`.
@@ -125,7 +124,7 @@ def main():
 
 # Sonda: Hg con protocolo de muestreo reforzado
 
-Pedido mio (2026-10-26): ver si el modelo censurado de Hg pasa el criterio estricto de
+Comprobacion (2026-10-26): ver si el modelo censurado de Hg pasa el criterio estricto de
 convergencia (R-hat<1.01, ESS bulk y tail >400, 0 divergencias) con mas presupuesto de computo.
 Hoy (Cuadro IV, corrida oficial F4-20260923, protocolo draws=1000/tune=1500/chains=4/
 target_accept=0.99): **R-hat=1.0104, ESS bulk=331, ESS tail=460, 0 divergencias, NO pasa** (falla
@@ -141,20 +140,18 @@ linea por linea desde el CSV. Unico cambio: el protocolo de NUTS.
 
 Checkpoints: {", ".join(r["checkpoint"] for r in results)}.
 
-**No se tocó** el PDF del artículo, la Tabla IV, ni ningún otro analito/figura/cifra del
-proyecto -- alcance acotado. Estos números se validan antes de
-decidir si reemplazan a los de la corrida oficial en la redacción final.
+**Alcance**: solo Hg censurado, con un protocolo de muestreo mas largo; la corrida oficial no se modifica.
 """
     (OUT / "H_Hg_strict_probe.md").write_text(report, encoding="utf-8")
 
     final = results[-1]
-    observe(f"Sonda Hg con protocolo reforzado (pedido puntual mio, no parte de la corrida "
+    observe(f"Sonda Hg con protocolo reforzado (aparte de la corrida "
             f"oficial F4): probados target_accept {[r['protocol']['target_accept'] for r in results]}, "
             f"draws=2000/tune=3000/chains=4. Mejor resultado: R-hat={final['rhat_max']:.4f}, "
             f"ESS bulk={final['ess_bulk_min']:.0f}, ESS tail={final['ess_tail_min']:.0f}, "
             f"divergencias={final['divergences']}, pasa={final['passes']}. "
             f"No se tocó ningún otro analito. Informe en outputs/H_Hg_strict_probe.md.",
-            "Sonda Hg -- pedido puntual 2026-10-26")
+            "Sonda Hg -- protocolo reforzado 2026-10-26")
     print("\nescrito: outputs/H_Hg_strict_probe.md")
     for r in results:
         print(f"  target_accept={r['protocol']['target_accept']}: R-hat={r['rhat_max']:.4f}, "

@@ -1,5 +1,4 @@
-"""Springer-R1 T1 -- evidencia reproducible de la Tabla 6 / Fig6 / Wilcoxon, para la revision por
-pares antes del envio a Springer. Puro recalculo desde figuras/TABLE_H6_MAIN_con_kriging.csv y
+"""Springer-R1 T1 -- evidencia reproducible de la Tabla 6 / Fig6 / Wilcoxon. Puro recalculo desde figuras/TABLE_H6_MAIN_con_kriging.csv y
 outputs/h6_deep/*.json -- cero ajustes nuevos.
 """
 import glob

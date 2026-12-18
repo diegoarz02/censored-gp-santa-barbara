@@ -8,7 +8,7 @@ IMPORTANTE -- checkpoint AISLADO: este script NUNCA usa worker_v4.ckpt_path/_loa
 run_deep() sobre unidades existentes. Escribe en outputs/a2_stress_test/, un namespace propio,
 precisamente porque un intento anterior de este mismo test llamo a run_deep() directo sobre una
 unidad de produccion y worker_v4._load() borro el checkpoint original al ver un run_id distinto
-(bug real, reparado). Ver OBSERVACIONES.md, bloque A - corrida 3.
+(bug real, reparado).
 """
 import json
 import sys

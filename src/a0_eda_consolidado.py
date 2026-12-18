@@ -1,8 +1,8 @@
 """A0 (corrida 3) — EDA consolidado, corre antes que cualquier modelo.
 
 Comprobe que el EDA existe disperso (TABLE1, FIG2-FIG4, FIG7, Moran's I,
-criterio ECA/LD) pero lo reuni en un bloque propio porque la rubrica evalua "Datos" como seccion
-explicita. Cuatro piezas, todas leidas de data/final/ (solo lectura, nunca se escribe en data/):
+criterio ECA/LD) pero lo reuni en un bloque propio como seccion "Datos".
+Cuatro piezas, todas leidas de data/final/ (solo lectura, nunca se escribe en data/):
 
 1. patron espacial de censura (Cd, Sb, Ag) -- se muestra, no se afirma
 2. covariables faltantes -- auditado en los xlsx crudos de OEFA, no solo en el dataset final

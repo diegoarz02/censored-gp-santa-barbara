@@ -1,5 +1,5 @@
-"""Corrida extra v3 -- extrae tres numeros que faltan para levantar las observaciones 3, 4 y 5
-pendientes.
+"""Extrae tres cifras complementarias sin MCMC nuevo: los parametros de la InvGamma de las escalas,
+el ESS tail de los cinco ajustes y el sesgo con signo de la recuperacion de parametros.
 
 Regla dura: NADA de MCMC nuevo, nada de aumento de muestra. Los tres numeros salen de:
 1. ell_prior_params(xy) -- determinista, de la configuracion real de puntos (sb.ell_prior_params).
@@ -70,7 +70,7 @@ def bloque1_invgamma():
           "isotropica entre los 114 puntos -- NO distingue direccion este-oeste de norte-sur, y "
           "no depende de la concentracion de ningun metal. Por construccion hay UN SOLO par "
           "(alpha, beta), compartido por ell_1 y ell_2, y por los 5 metales -- no 'por dimension "
-          "y por metal' como insinua la observacion de Luis. La anisotropia (ell_1 != ell_2 en "
+          "y por metal'. La anisotropia (ell_1 != ell_2 en "
           "la posterior) la aporta el dato vía ARD, no el prior.")
     return row
 
@@ -207,14 +207,14 @@ def main():
     if not df3.empty:
         df3.round(4).to_csv(FIG / "TABLE_V3_sesgo_recuperacion.csv", index=False, encoding="utf-8")
 
-    observe(f"Corrida extra v3 (obs Luis): Bloque 1 InvGamma alpha={row1['alpha']:.4f} "
+    observe(f"Cifras complementarias: Bloque 1 InvGamma alpha={row1['alpha']:.4f} "
             f"beta={row1['beta']:.4f} (un solo par, compartido por ambos ejes y los 5 metales, "
             f"verificado contra el codigo). Bloque 2 ESS tail recalculado para los 5 metales "
             f"desde outputs/idata/main_*.nc{' -- faltantes: ' + str(falt2) if falt2 else ', coincide con TABLE10 cacheado'}. "
             f"Bloque 3 sesgo con signo recalculado desde sim_censored.nc/sim_substitution.nc, "
             f"8 parametros x 2 modelos{' -- faltantes: ' + str(falt3) if falt3 else ', coincide con TABLE9 cacheado'}. "
             f"Escrito TABLE_V3_invgamma_escalas.csv, TABLE_V3_ess_tail.csv, "
-            f"TABLE_V3_sesgo_recuperacion.csv.", "Corrida extra v3 - obs Luis")
+            f"TABLE_V3_sesgo_recuperacion.csv.", "Cifras complementarias")
     print("\nescrito: figuras/TABLE_V3_invgamma_escalas.csv, TABLE_V3_ess_tail.csv, "
          "TABLE_V3_sesgo_recuperacion.csv")
 

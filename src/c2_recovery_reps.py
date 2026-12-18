@@ -1,12 +1,12 @@
-"""C2 -- recuperacion de parametros sobre N replicas (observacion 2: "repetir con al menos 50
-replicas, reportando sesgo, RMSE y cobertura por parametro").
+"""C2 -- recuperacion de parametros sobre N replicas: al menos 50 replicas, reportando sesgo,
+RMSE y cobertura por parametro.
 
 Diseno A (verdad fija, datos repetidos), preferido sobre el Diseno B (theta del
 prior, estilo SBC) que usa c1_sbc.py::simulate_one por defecto: aqui theta queda FIJO en los
 mismos valores que ya usa TABLE9_parameter_recovery.csv (el TRUE dict de notebooks/_src/nb02.py,
 seccion 6), y solo varia la parte estocastica (realizacion del campo, ruido, que puntos caen bajo
 censura) replica a replica. Asi el sesgo y el RMSE por parametro tienen una interpretacion limpia
-respecto de una verdad conocida -- exactamente lo que pide esa observacion.
+respecto de una verdad conocida.
 
 Mecanismo de generacion: Matern 5/2, reparametrizacion sigma_tot/rho, resolucion REAL de As
 (reutilizado tal cual de c1_sbc.py::simulate_one). El ajuste (build_censored_gp, las dos variantes
@@ -14,7 +14,7 @@ censurada y sustitucion L/2) es el mismo de nb02.py, con el protocolo de muestre
 validado (c1_sbc.CHEAP, correlacion 0.9994 contra NUTS completo) en vez del caro KW_MAIN de
 nb02.py, para que 50 replicas x 2 modelos sea factible en horas, no dias.
 
-CORREGIDO 2026-10-23: la version original pedia reutilizar tambien el LOD "real" de As de
+CORREGIDO 2026-10-23: la version original reutilizaba tambien el LOD "real" de As de
 c1_sbc.py::simulate_one, asumiendo que ese campo existia -- As tiene 0% de censura real en el
 dataset (es uno de los "truth fields" completos), asi que `reported_limit` es NaN en las 114
 filas por diseno, no un hueco accidental. La primera version de este script uso ese NaN sin
@@ -237,7 +237,7 @@ def main():
          f"-> proyeccion {N_TARGET} replicas: {proj_min:.0f} min")
     observe(f"C2 recuperacion sobre N replicas: replica 0 midio {per_rep_s:.1f}s para los 2 "
             f"ajustes, proyeccion {proj_min:.0f} min para {N_TARGET}. Arrancando.",
-            "Corrida extra v3 - obs Luis (replicas)")
+            "Réplicas de recuperación")
 
     rows = [r0]
     for i in range(1, N_TARGET):
@@ -313,12 +313,12 @@ def main():
 
     txt = f"""{stamp_header()}
 
-# Corrida de réplicas de recuperación — obs. 2 de Luis
+# Réplicas de recuperación de parámetros (verdad fija)
 
-## Objetivo (textual)
+## Objetivo
 
-> "Repetir el análisis con al menos 50 réplicas, reportando el sesgo, el RMSE y la cobertura para
-> cada parámetro, para evaluar con mayor solidez el desempeño del método."
+Repetir el análisis con al menos 50 réplicas, reportando el sesgo, el RMSE y la cobertura para
+cada parámetro, para evaluar con mayor solidez el desempeño del método.
 
 ## Diseño usado
 
@@ -328,7 +328,7 @@ def main():
 la parte estocástica: la realización del campo gaussiano, el ruido de medición, y qué puntos caen
 bajo censura (depende de la realización, no de un umbral fijo). Se prefirió sobre el Diseño B
 (θ del prior, estilo SBC) porque da una interpretación limpia de sesgo/RMSE respecto de una verdad
-conocida — que es exactamente lo que pide la observación de Luis.
+conocida, y es lo que permite evaluar el sesgo directamente.
 
 Mecanismo de generación: Matérn 5/2, reparametrización σ_tot/ρ, resolución real de As (reutilizado
 de `src/c1_sbc.py::simulate_one`). El ajuste (`build_censored_gp`, variantes censurada y
@@ -404,94 +404,23 @@ sustitución L/2 en los parámetros de escala/ruido (ℓ₂, σₙ), y cobertura
 
 {chr(10).join('- ' + l for l in lectura_sostiene)}
 
-## Barrido amplio de otros bugs (pedido explícito mío: "revisa que no haya más bugs antes de enviar a una revista")
-
-Mientras esta corrida avanzaba se lanzó un barrido adicional (revisión adicional + verificación
-propia, recalculando cada cifra desde el CSV fuente, nunca aceptando lo que reportó esa revisión sin
-recalcular) sobre el resto del código que alimenta números citados en el artículo. Resultado: **un
-bug de contenido real en el texto del artículo** (no de código, no requiere recómputo) y dos
-hallazgos verificados y descartados como inocuos.
-
-### Bug real #2 — el texto del artículo cita las métricas de convergencia del experimento BARATO
-describiéndolas como si fueran las del experimento PROFUNDO
-
-Texto actual: *"Sobre los 120 ajustes profundos del experimento de enmascaramiento, la sustitución
-por L/2 acumula 488 transiciones divergentes y un R̂ máximo de 1.49, frente a una sola divergencia
-en el modelo censurado."*
-
-Verificado recalculando directamente ambos datasets (no solo leído del informe anterior):
-
-| dataset | archivo | divergencias GP+L/2 | R̂ max GP+L/2 | divergencias censurado |
-|---|---|---|---|---|
-| barato (lo que cita el texto) | `outputs/H6_masking_experiment.csv` | 488 | 1.4904 | 1 |
-| profundo (lo que el texto dice citar, y lo que de hecho alimenta FIG28/FIG29/tab:cobertura) | `figuras/TABLE_H6_MAIN_con_kriging.csv` | 52 | 1.1916 | 0 |
-
-La frase describe "120 ajustes profundos" pero los tres números (488, 1.49, "una sola divergencia")
-coinciden exactamente con el dataset barato, no con el profundo. Causa probable: el informe
-`outputs/H0.2_h6_diagnostics.md` (de `src/h02_h6_diagnostics.py`) se escribió antes de "corrida 3",
-que introdujo el protocolo profundo como reemplazo del barato; nadie regeneró ese informe contra
-`h6_deep` cuando el protocolo cambió, y el párrafo tomó el número del informe viejo.
-
-**Corrección sugerida, lista para pegar en la fase de redacción** (no aplicada aquí: es
-trabajo de redacción):
-
-*"Sobre los 120 ajustes profundos del experimento de enmascaramiento, la sustitución por L/2
-acumula 52 transiciones divergentes y un R̂ máximo de 1.19, frente a ninguna divergencia en el
-modelo censurado."*
-
-No cambia ningún otro número del artículo: la Tabla~\\ref{{tab:cobertura}} y FIG28/FIG29 ya usan el
-dataset profundo correcto (verificado número por número, sin discrepancia).
-
-### Verificado y descartado — esto NO son bugs
-
-1. **Test de Wilcoxon (p=0.002)**: `notebooks/_src/nb02.py` línea 1531
-   (`cal = h6.copy()`) calcula este test sobre el dataset barato (`h6`, cargado en la línea 1301
-   desde `H6_masking_experiment.csv`), no sobre el profundo. Recalculado el mismo test sobre
-   `TABLE_H6_MAIN_con_kriging.csv` (profundo): da exactamente el mismo resultado — p=0.002, 10/10
-   réplicas ganadas, en los 6 pares metal×baseline a 80 % de censura. Con n=10 pares sin empates,
-   10/10 es el patrón que produce el p-valor mínimo posible del test exacto en cualquiera de los
-   dos datasets, así que el número citado es correcto pese a que el pipeline no apunta al dataset
-   que reemplazó al barato. Fragilidad de procedencia a corregir en el código algún día; no afecta
-   el texto del artículo.
-2. **Correlaciones LMC** (tab:lmc: Cd-Sb 0.78, Cd-Ag 0.64) **vs. 0.750/0.616 vistos en otro
-   archivo**: `figuras/TABLE23_lmc_cross_correlation.csv` tiene dos columnas del mismo ajuste,
-   `mean` (0.7496/0.616/0.8994) y `median` (0.7795/0.6414/0.9299). el texto etiqueta su tabla
-   explícitamente "Mediana", y sus valores (0.78/0.64/0.93) junto con los IC95 % ([0.36,0.97] /
-   [0.16,0.93] / [0.64,1.00]) coinciden exactamente con la columna `median` de ese CSV redondeada a
-   2 decimales. No hay inconsistencia real: son dos estadísticos distintos de la misma fila, no dos
-   cifras que se contradicen.
-
-### Archivos no cubiertos en este barrido (alcance, no exhaustivo — declarado, no asumido limpio)
-
-`src/h85a_perdidas.py`, `src/h_red_bayesiana.py`, `src/h_sens_priors_informe.py`,
-`src/b1_preferencial_restringido.py`, `src/b2_hsgp_test.py`, la mayor parte de
-`notebooks/_src/nb02.py` (EDA univariado/bivariado, ajuste de variogramas, diseño de monitoreo) y
-los notebooks sueltos `nb02_a_eda.py` … `nb02_h_realmaps.py` no se revisaron línea por línea. No se
-encontró nada que apunte a que haga falta revisarlos con más urgencia, pero tampoco se afirma que
-estén libres de bugs — solo que no se llegó a ellos en este barrido.
-
 ## Archivos generados
 
 - `figuras/TABLE9b_recovery_reps.csv`
 - `outputs/c2_recovery/rep_0000.json` … `rep_{N_TARGET-1:04d}.json`
-- Este informe: `revision_externa/INFORME_CORRIDA_REPLICAS_RECUPERACION.md`
-
-## No se tocó
-
-El texto del artículo, `referencias.bib` y ninguna figura del paper. La redacción es la fase
-siguiente.
+- Este informe: `outputs/c2_recovery/INFORME_REPLICAS.md`
 """
-    out_dir = Path(__file__).resolve().parent.parent.parent / "revision_externa"
+    out_dir = Path(__file__).resolve().parent.parent / "outputs" / "c2_recovery"
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "INFORME_CORRIDA_REPLICAS_RECUPERACION.md").write_text(txt, encoding="utf-8")
+    (out_dir / "INFORME_REPLICAS.md").write_text(txt, encoding="utf-8")
 
     observe(f"C2 completado: {N_TARGET} réplicas (diseño A, verdad fija), 2 modelos cada una. "
             f"Tabla figuras/TABLE9b_recovery_reps.csv. Descartadas: censurado "
             f"{descartadas['censored']}, L/2 {descartadas['L/2 substitution']}. Informe en "
-            f"'revision_externa/INFORME_CORRIDA_REPLICAS_RECUPERACION.md'.",
-            "Corrida extra v3 - obs Luis (replicas)")
+            f"'outputs/c2_recovery/INFORME_REPLICAS.md'.",
+            "Réplicas de recuperación")
     print(f"\nescrito: figuras/TABLE9b_recovery_reps.csv, "
-         f"revision_externa/INFORME_CORRIDA_REPLICAS_RECUPERACION.md, "
+         f"outputs/c2_recovery/INFORME_REPLICAS.md, "
          f"{N_TARGET} checkpoints en outputs/c2_recovery/")
 
 

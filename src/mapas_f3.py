@@ -350,7 +350,7 @@ def mean_and_uncertainty(D, analyte):
     e0, e1, n0, n1 = D["extent"]
     # `mean` and `median` are stored in mg/kg, back-transformed sample by sample; `sd_f` and
     # `sd_y` are on the log scale. The array names do not carry the unit, which is how this was
-    # misread once — see OBSERVACIONES.
+    # misread once.
     med = mp[f"{analyte}_median"].reshape(sh)
     sdy = mp[f"{analyte}_sd_y"].reshape(sh)
 
@@ -438,10 +438,10 @@ def exceedance(D, analyte, land_use="agricultural"):
 
 
 # =============================================================================================
-# Rejilla 2x2 de excedencia — idea mia, y el argumento es bueno: cuatro PDF separados
+# Rejilla 2x2 de excedencia — cuatro PDF separados
 # obligan al lector a recordar; una rejilla con los mismos limites geograficos deja ver de un
 # vistazo si los focos de As, Hg, Pb, Cd y Ba comparten la misma huella espacial desde la mina.
-# 2026-09-25, pedido mio: se agrega As (antes solo Hg/Pb/Cd/Ba) y la 6a celda del grid 2x3
+# 2026-09-25: se agrega As (antes solo Hg/Pb/Cd/Ba) y la 6a celda del grid 2x3
 # se usa para Cd residencial en vez de quedar vacia -- aporta el contraste agricola/residencial
 # de cadmio (la tesis del articulo) sin gastar una figura aparte.
 # =============================================================================================
@@ -452,12 +452,12 @@ def exceedance_grid(D, analytes=("As", "Hg", "Pb", "Cd", "Ba"), land_use="agricu
     mismo limite de deteccion, bajo el otro umbral regulatorio -- el contraste que sostiene el
     argumento del articulo sobre por que el criterio ECA/LD importa.
 
-    Los puntos de muestreo van encima como cruces negras, tambien por sugerencia mia: sin
+    Los puntos de muestreo van encima como cruces negras: sin
     ellos no se distingue donde el modelo tiene soporte de datos duros y donde esta interpolando
     por pura covarianza. Es la diferencia entre un mapa que informa y uno que solo decora.
 
     Sin `message_title`: esta figura lleva su mensaje en el caption de LaTeX, no impreso encima
-    del contenido -- pedido explicito mio para esta figura en particular.
+    del contenido.
     """
     ef.apply_style()
     key_agri = "p_agri"

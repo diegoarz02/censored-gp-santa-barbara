@@ -21,6 +21,7 @@ El trabajo nació como proyecto del curso *Análisis Bayesiano* (Escuela Profesi
 - No cambió ningún dato, semilla, prior ni resultado ya reportado.
 - v2.2.1: se quitaron del repositorio los logs de trabajo y las notas narrativas; el código, los datos, las figuras y las tablas de resultados no cambiaron.
 - v2.2.2: comentarios del código reescritos para describir cada comprobación por sí misma; herramientas de inventario quitadas. No cambió ningún cálculo, dato ni resultado.
+- v2.2.3: se quitaron las notas de trabajo restantes de los comentarios del código y de los informes incrustados; no cambió ningún cálculo, dato ni resultado.
 
 ## Estructura del repositorio
 
@@ -180,9 +181,9 @@ Análisis adicionales, cada uno con su propio script (`src/sens_r3_*.py`, `src/s
 
 Si usas el código o los datos analíticos, cita la versión archivada de este repositorio y el informe fuente.
 
-> Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.2.2) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24347679>
+> Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.2.3) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24347679>
 
-- DOI de concepto, resuelve a la versión más reciente (v2.2.2): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
+- DOI de concepto, resuelve a la versión más reciente (v2.2.3): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
 - DOI de la versión (v2.1.0, versión anterior): [10.5281/zenodo.25308644](https://doi.org/10.5281/zenodo.25308644)
 - DOI de la versión (v2.0.0, versión previa): [10.5281/zenodo.24347680](https://doi.org/10.5281/zenodo.24347680)
 

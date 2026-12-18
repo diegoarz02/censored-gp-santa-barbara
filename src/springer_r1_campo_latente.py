@@ -303,8 +303,8 @@ def fig_s1(dim_df):
 
 def consolidar(area_df, cellwise, loc6_df):
     """cantidades_mapa_diag.csv: formato largo con TODO lo de T2.2 (menos el detalle por celda,
-    que sigue en cantidades_mapa_diag_cd_cellwise.csv) -- el nombre y la forma de un solo archivo
-    que pedia la tarea. Pura concatenacion de los CSV ya escritos, sin recalculo."""
+    que sigue en cantidades_mapa_diag_cd_cellwise.csv) -- el nombre y la forma de un solo archivo.
+    Pura concatenacion de los CSV ya escritos, sin recalculo."""
     rows = []
     for _, r in area_df.iterrows():
         for stat in ["area_frac_median_pct", "area_frac_q025_pct", "area_frac_q975_pct", "rhat",

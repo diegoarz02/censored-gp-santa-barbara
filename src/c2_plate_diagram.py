@@ -1,6 +1,6 @@
 """C2 (corrida 3) — diagrama de placas del modelo generativo.
 
-Requisito 2 de la Guía del docente: "modelo generativo formal + diagrama de placas". El DAG de
+Modelo generativo formal y diagrama de placas. El DAG de
 `h_red_bayesiana.py` ya cubre el mecanismo causal (semana 7 del sílabo, d-separación); este es el
 complemento de notación estándar de modelos gráficos (Bishop 2006 §8.1, Murphy PML1 §3.6): un
 rectángulo ("placa") marca qué nodos se repiten por localización, y qué queda fuera porque es
@@ -123,8 +123,7 @@ def main():
 
 # C2 (corrida 3) — diagrama de placas del modelo generativo
 
-Requisito 2 de la Guía del docente ("modelo generativo formal + diagrama de placas"), la única
-pieza de código que faltaba de los 7 requisitos obligatorios. Mismos nodos y aristas que el DAG de
+Modelo generativo formal y diagrama de placas. Mismos nodos y aristas que el DAG de
 `h_red_bayesiana.py` (el modelo no cambia); la notación es la estándar de modelos gráficos
 (Bishop 2006 §8.1; Murphy, *Probabilistic Machine Learning: An Introduction*, §3.6, `RECURSOS/`).
 
@@ -143,8 +142,8 @@ No hace falta la librería `daft`: dibujado a mano con `matplotlib.patches`, mis
 """
     from config import OUT
     (OUT / "C2_plate_diagram.md").write_text(txt, encoding="utf-8")
-    observe("C2 completo: diagrama de placas del modelo generativo (requisito 2 de la Guia del "
-            "docente, el ultimo de codigo que faltaba de los 7 obligatorios). Mismos nodos/aristas "
+    observe("C2 completo: diagrama de placas del modelo generativo. "
+            "Mismos nodos/aristas "
             "que el DAG de h_red_bayesiana.py, notacion estandar (Bishop 2006, Murphy PML1 S3.6). "
             "Escrito FIG30_plate_diagram, outputs/C2_plate_diagram.md.", "Bloque C - corrida 3")
     print("escrito: FIG30_plate_diagram, outputs/C2_plate_diagram.md")

@@ -219,7 +219,7 @@ n_c = int(ppc.compatible.sum())
 cdp = ppc[ppc.analyte == "Cd"].round(4)
 inc = ppc[~ppc.compatible]
 R = []
-R.append("# V16_REPORT — verificación predictiva posterior y cierre de código para la versión en español\n")
+R.append("# V16_REPORT — verificación predictiva posterior\n")
 R.append("Generado por `src/v16_ppc.py` (cálculo) y `src/v16_verificar.py` (verificación independiente y este informe). **Cero ajustes nuevos**: solo se leen los "
          "InferenceData guardados. Ningún resultado, figura, CSV ni script previo se modificó. Sin commit, push, tag ni release.\n")
 R.append("## 1. Qué se hizo\n")
@@ -254,7 +254,7 @@ R.append(f"\nDiagnóstico (no es un reajuste, solo lectura de datos y réplicas)
          f"{cdp[cdp.statistic == 'median_log'].observed.iloc[0]}) y su dispersión demasiado alta. Con la razón libre de `main_Cd` (`limit_ratio` = {lr}, umbral efectivo "
          f"{0.5 * lr:.2f} mg/kg) TABLE14 daba esos dos estadísticos compatibles (p = 0.145 y 0.92). Es coherente con lo que el artículo ya declara sobre LOD frente a LOQ: la cifra del Cd depende del "
          "umbral de la verosimilitud (38.2 % con L = LD; 46.1 % anclado al LOQ; 57.7 % con la razón estimada). **La PPC del Cd con L = LD debe reportarse como incompatible en mediana y SD de las detecciones; "
-         "el porcentaje de censurados sí es compatible (p = 0.093).** No se maquilla ni se explica de más en el texto: ver la sección sobre la redacción.\n")
+         "el porcentaje de censurados sí es compatible (p = 0.093).** No se maquilla ni se explica de más: ver la sección 8.\n")
 R.append("## 4. Comparación con TABLE14\n")
 R.append("As, Ba y Pb coinciden **exactamente** con TABLE14 (mismos ajustes, misma semilla y mismo `n_rep`). Hg difiere porque TABLE14 usaba `main_Hg` (estándar, 4000 draws) y aquí se usa el reforzado "
          "(8000 draws, otro índice de réplicas): sus tres estadísticos siguen compatibles (máx_log pasa de p = 0.9533 a 0.9717). Cd difiere por el umbral (ver arriba). Detalle: `TABLE_PPC_vs_TABLE14.csv`.\n")
@@ -279,10 +279,10 @@ R.append("2. **El calentamiento de la mezcla.** Las mezclas del Cd usan `target_
          "(`TABLE_B3_mixture_components.csv`, filas k = 2). Los ajustes del sitio usan 1500 (y 3000 el Hg reforzado); el enmascaramiento, 2000.\n")
 R.append(f"3. **La referencia de la distancia a la ciudad.** `dist_city_m` es la distancia euclidiana, en UTM 18S, de cada ubicación al centro de Huancavelica (**Plaza de Armas, lon −74.9758, lat −12.7867**), "
          f"construida en `notebooks/_src/nb01_dataset.py`; rango {c_.min():.0f}–{c_.max():.0f} m, mediana {c_.median():.0f} m. Entra al modelo como `log_dist_city` estandarizada (cuarta covariable).\n")
-R.append("## 8. Para la redacción\n")
-R.append("La sección PPC del español puede reportar 14 de 16 estadísticos compatibles y declarar los dos del Cd (mediana y SD de las detecciones) como incompatibles, con la causa medida arriba "
+R.append("## 8. Notas\n")
+R.append("14 de 16 estadísticos son compatibles; los dos del Cd (mediana y SD de las detecciones) no lo son, con la causa medida arriba "
          "(las réplicas con L = LD generan detecciones entre 0.5 y 2.3 mg/kg que los datos no tienen), enlazada con la sensibilidad LOD/LOQ que el artículo ya presenta. "
-         "FIG36 marca esos dos puntos con una X. Si se prefiere la PPC del Cd con el umbral del laboratorio, haría falta un ajuste nuevo, que esta ronda no hace.\n")
+         "FIG36 marca esos dos puntos con una X. La PPC del Cd con el umbral del laboratorio requeriría un ajuste nuevo, que no se hace aquí.\n")
 R.append("## 9. Verificaciones obligatorias\n")
 R.append(f"`TABLE_v16_verificacion.csv` y `v16_verificacion_log.txt`: **{n_ok}/{len(checks)} OK**. Incluye: los 5 idata = Tabla 4 (R̂ y ESS), una fila recalculada a mano de cada tabla (PPC As y Cd, "
          "posterior Hg, SBC β₀), coincidencia con TABLE14 y TABLE11 en As/Ba/Pb, los p y χ² del SBC y el coeficiente 0.46 [0.07, 0.84].\n")

@@ -51,7 +51,7 @@ formula_var_marginal_ok = sp.simplify(var_Y_i - var_Y_i_target) == 0
 print("=== Prueba simbolica ===")
 print(f"sigma_f^2+sigma_n^2 (codigo real, sigma_f=sigma_tot*sqrt(rho)) = {suma_code}")
 print(f"¿Igual a sigma_tot^2? {identidad_code_ok}")
-print(f"Forma del profe (sigma_tot^2*[rho^2+(1-rho)]) solo si sigma_f=sigma_tot*rho (sin raiz): "
+print(f"Forma alternativa (sigma_tot^2*[rho^2+(1-rho)]) solo si sigma_f=sigma_tot*rho (sin raiz): "
       f"{coincide_forma_profe}")
 print(f"Var(Y_i) simbolica = {var_Y_i}")
 print(f"¿Igual a sigma_tot^2*[rho+(1-rho)*exp(2*log_tau*c_i)]? {formula_var_marginal_ok}")

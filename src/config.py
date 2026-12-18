@@ -15,7 +15,7 @@ from pathlib import Path
 
 # ---------------------------------------------------------------------------------- run identity
 RUN_ID = "F4-20260923"
-RUN_DESC = "corrida 3: cierra rubrica sobre F3 (bloques A-C)"
+RUN_DESC = "verificaciones sobre ajustes y figuras (bloques A-C)"
 SEED = 20260923
 RUN_ID_PREV = "F3-20260908"      # para leer checkpoints/figuras de la corrida anterior sin invalidarlos
 
@@ -137,7 +137,7 @@ def state_summary() -> str:
 
 
 # ------------------------------------------------------------------------------- observation log
-OBS = OUT / "OBSERVACIONES.md"
+OBS = OUT / "REGISTRO_CORRIDA.md"
 
 
 def observe(text: str, section: str = None) -> None:
