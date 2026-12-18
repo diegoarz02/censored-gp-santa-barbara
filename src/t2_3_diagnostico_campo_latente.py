@@ -5,7 +5,7 @@ sobre los hiperparametros, no sobre el campo latente de ~114 dimensiones (ver
 outputs/AUDITORIA_UMBRAL_CENSURA.md, Bloque 2, donde se confirmo que esa exclusion reproduce
 exacto la tabla publicada). Este script:
 
-1. Verifica esa afirmacion (que main.tex describe correctamente la convencion).
+1. Verifica esa afirmacion (que el articulo describe correctamente la convencion).
 2. Resume R-hat/ESS del campo `f` completo: distribucion, maximo, cuantiles, patron espacial
    (¿los puntos con peor R-hat estan donde falta densidad de muestreo, o son aleatorios?).
 3. Reporta BFMI, profundidad de arbol maxima, divergencias -- diagnosticos que la tabla de

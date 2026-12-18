@@ -7,7 +7,7 @@ authors:
     given-names: "Diego Alonso"
     orcid: "https://orcid.org/0000-0002-6987-3948"
     affiliation: "Universidad Nacional Mayor de San Marcos"
-version: v2.2.1
+version: v2.2.2
 doi: 10.5281/zenodo.24347679
 identifiers:
   - type: doi
@@ -22,7 +22,7 @@ identifiers:
 date-released: 2026-12-18
 license: MIT
 repository-code: "https://github.com/diegoarz02/censored-gp-santa-barbara"
-abstract: "Code and analytical data supporting the article on Bayesian spatial geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mercury mine (Huancavelica, Peru): a spatial Gaussian process with an interval-censored (Tobit) likelihood, compared against substitution by half the detection limit and ordinary kriging through spatial block cross-validation and a masking experiment, and used to map concentrations, uncertainty and exceedance probabilities. Version v2.1.0 adds the article figures redrawn to the Springer artwork guidelines, a posterior predictive check of the final fits, an audit of figures, cross-validation, likelihood and prior sensitivity, and class-version figures in Spanish; no previously reported result changed. Version v2.2.0 adds sensitivity analyses (masking threshold from the training data only, seed, influence of four sampling points and of the domain, block-permutation test, location of one sampling point corrected) and deterministic seeds for future runs; no previously reported result changed. Version v2.2.1 removes working logs and narrative notes from the repository; code, data, figures and result tables are unchanged."
+abstract: "Code and analytical data supporting the article on Bayesian spatial geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mercury mine (Huancavelica, Peru): a spatial Gaussian process with an interval-censored (Tobit) likelihood, compared against substitution by half the detection limit and ordinary kriging through spatial block cross-validation and a masking experiment, and used to map concentrations, uncertainty and exceedance probabilities. Version v2.1.0 adds the article figures redrawn to the Springer artwork guidelines, a posterior predictive check of the final fits, an audit of figures, cross-validation, likelihood and prior sensitivity, and class-version figures in Spanish; no previously reported result changed. Version v2.2.0 adds sensitivity analyses (masking threshold from the training data only, seed, influence of four sampling points and of the domain, block-permutation test, location of one sampling point corrected) and deterministic seeds for future runs; no previously reported result changed. Version v2.2.1 removes working logs and narrative notes from the repository; code, data, figures and result tables are unchanged. Version v2.2.2 rewords code comments to describe each check on its own and removes inventory tools; no computation, data or result changed."
 keywords:
   - censored data
   - Gaussian process

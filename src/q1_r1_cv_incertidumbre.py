@@ -144,9 +144,8 @@ def main():
 
     report = f"""# Q1_CV_INCERTIDUMBRE.md -- SE pareado entre pliegues de la CV del Cd bajo L=LD (Q1-R1)
 
-Orden de revision externa (Q1-R1), preparado tras la evaluacion de
-la revision externa (objecion: el margen del censurado sobre la media global en `joint_log_score` es de
-solo 0.02 -- sin variabilidad entre pliegues no se sabe si es ruido). Puro post-procesamiento:
+Motivo: el margen del censurado sobre la media global en `joint_log_score` es de
+solo 0.02 -- sin variabilidad entre pliegues no se sabe si es ruido. Puro post-procesamiento:
 el censurado L=LD reutiliza las muestras ya guardadas en `outputs/cv_cd_LD/` (`src/cv_cd_LD.py`),
 los 3 baselines se leen de `outputs/cv_real_data.csv` (ya calculados por `notebooks/_src/nb02.py`
 sobre la MISMA particion espacial k=5/seed0=20260906). Nada se reajusto.
@@ -184,8 +183,6 @@ media de la diferencia pareada = {jls_mean['mean_diff_LD_minus_baseline']:.4f} +
 **PICP95** (positivo = el censurado L=LD cubre mas):
 
 {picp[['baseline','mean_diff_LD_minus_baseline','se','ci95_lo','ci95_hi','ic_excluye_cero']].round(4).to_markdown(index=False)}
-
-No se toco `main.tex` ni `referencias.bib`. No se hizo push.
 """
     (OUT / "Q1_CV_INCERTIDUMBRE.md").write_text(report, encoding="utf-8")
     print("\nescrito: figuras/TABLE_CV_Cd_LD_folds_detalle.csv, outputs/Q1_CV_INCERTIDUMBRE.md")

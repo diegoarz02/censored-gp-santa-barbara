@@ -1,4 +1,4 @@
-"""T1.2 (segunda parte) del blindaje Q1/Q2: sensibilidad al soporte muestral (objecion #5).
+"""T1.2 (segunda parte) del blindaje Q1/Q2: sensibilidad al soporte muestral.
 
 El modelo oficial trata el ruido de las muestras compuestas (estrato de fondo) con un factor
 MULTIPLICATIVO sobre sigma_n: sd_i = sigma_n*exp(log_tau*c_i), log_tau~Normal(0,0.5) (sbmodel.py

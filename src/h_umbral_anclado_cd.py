@@ -15,7 +15,7 @@ convergencia (R-hat/ESS/divergencias), y ancho de los intervalos de prediccion.
 
 Protocolo: KW_MAIN de nb02.py (draws=1000, tune=1500, chains=4, target_accept=0.99) -- el mismo
 que usa el ajuste oficial, no el protocolo barato de sensibilidad de prior, para que la
-comparacion sea directa contra el numero publicado (57.4% / 6.3%, main.tex linea 538).
+comparacion sea directa contra el numero publicado (57.4% / 6.3%).
 
 Solo Cd (obligatorio, es el unico metal con censura real en los 114 puntos del estudio; As, Ba,
 Hg, Pb tienen 0/114 censurados, ver bloque 1.3 de la auditoria -- un refit con limite anclado no

@@ -151,7 +151,7 @@ def main():
     report = f"""# Q1_ROBUSTEZ_PRIOR_EXCEDENCIA.md -- robustez de la decision ambiental del Cd a los
 priors, bajo L=LD (Q1-R2)
 
-Orden de revision externa (Q1-R2), tras una objecion #5:
+Comprobacion de robustez:
 sigma_f cambia 86% entre priors (ver `outputs/PRIOR_SENS_Cd_LD.md`), pero eso no dice si la
 CONCLUSION ambiental (clasificacion de excedencia agricola, ECA=1.4, y el intervalo del area) se
 mueve o no. Reajuste de los 3 priors bajo L=LD con idata completo persistido (a diferencia de
@@ -184,9 +184,7 @@ especificacion de prior.
 
 Esto contrasta con `sigma_f` (69%/85.8% r-libre/L=LD entre calibrada y vaga, ver
 `outputs/PRIOR_SENS_Cd_LD.md`): el hiperparametro individual es sensible al prior, pero
-{'la CONCLUSION ambiental que de el depende (excedencia/area) se sostiene pese a eso -- son cosas distintas, y main.tex puede afirmar robustez ambiental a los priors con esta evidencia.' if (clasificacion_estable and intervalo_estable) else 'la CONCLUSION ambiental tambien se mueve de forma apreciable -- no se puede afirmar robustez ambiental a los priors con esta evidencia; main.tex deberia matizar o declarar esta sensibilidad como limitacion.'}
-
-No se toco `main.tex` ni `referencias.bib`. No se hizo push.
+{'la CONCLUSION ambiental que de el depende (excedencia/area) se sostiene pese a eso -- son cosas distintas, y se puede afirmar robustez ambiental a los priors con esta evidencia.' if (clasificacion_estable and intervalo_estable) else 'la CONCLUSION ambiental tambien se mueve de forma apreciable -- no se puede afirmar robustez ambiental a los priors con esta evidencia; habria que matizar o declarar esta sensibilidad como limitacion.'}
 """
     (OUT / "Q1_ROBUSTEZ_PRIOR_EXCEDENCIA.md").write_text(report, encoding="utf-8")
     print("\nescrito: figuras/TABLE_Q1_excedencia_por_prior.csv, outputs/Q1_ROBUSTEZ_PRIOR_EXCEDENCIA.md")

@@ -1,11 +1,11 @@
 """B4 (corrida 3) -- coregionalizacion del cadmio con censura, go/no-go.
 
 CORRECCION IMPORTANTE respecto al plan original: `outputs/H11_lmc_cd_sb_ag_convergencia.md`
-(escrito el 22-sep, respondiendo a una auditoria externa) afirmaba que el LMC Cd-Sb-Ag "esta
+(escrito el 22-sep) afirmaba que el LMC Cd-Sb-Ag "esta
 ajustado con L/2 sustituido, no con censura como parametro". **Es falso, verificado ahora leyendo
 `build_lmc()` en `notebooks/_src/nb02_g_design_lmc.py`**: la funcion ya implementa verosimilitud
 censurada real por metal (interval-censoring en los detectados via logdiffexp, logcdf en el limite
-para los censurados) -- exactamente el patron del modelo principal, no una sustitucion. La auditoria externa
+para los censurados) -- exactamente el patron del modelo principal, no una sustitucion. El informe
 tampoco lo verifico contra el codigo (su nota decia "a verificar al reajustar con censura", una
 suposicion, no una lectura). El ajuste ya cacheado en outputs/idata/lmc_cd_sb_ag.nc YA es la
 version censurada. No hace falta reajustar nada.
@@ -153,8 +153,8 @@ def main():
 `outputs/H11_lmc_cd_sb_ag_convergencia.md` (22-sep) afirmaba que el LMC Cd-Sb-Ag estaba "ajustado
 con L/2 sustituido, no con censura como parámetro". **Es incorrecto** — verificado ahora leyendo
 `build_lmc()` en `nb02_g_design_lmc.py`: usa verosimilitud censurada real (interval-censoring en
-detectados, `logcdf` en el límite para censurados), el mismo patrón del modelo principal. La
-auditoría externa tampoco lo verificó contra el código (su nota decía "a verificar", una
+detectados, `logcdf` en el límite para censurados), el mismo patrón del modelo principal. El
+informe tampoco lo verificó contra el código (su nota decía "a verificar", una
 suposición). El ajuste cacheado en `outputs/idata/lmc_cd_sb_ag.nc` **ya es la versión censurada** —
 no hizo falta reajustar nada, y no se reajustó nada aquí.
 
@@ -200,15 +200,15 @@ ajuste ya estaba hecho.
 Esta nota afirmaba arriba que el ajuste "usa L/2 sustituido, no censura como parámetro". **Es
 incorrecto.** Verificado leyendo `build_lmc()` en `nb02_g_design_lmc.py`: la función implementa
 verosimilitud censurada real por metal desde el principio. El error salió de repetir sin verificar
-la suposición de la auditoría externa ("a verificar al reajustar con censura"), en vez de abrir
+una suposición ("a verificar al reajustar con censura"), en vez de abrir
 el código fuente. Detalle y el go/no-go resultante en `outputs/B4_coregionalizacion_cd_gonogo.md`.
 """
             h11_path.write_text(old + correction, encoding="utf-8")
 
     observe(f"B4 completo, y con una correccion importante: el LMC Cd-Sb-Ag YA usaba verosimilitud "
             f"censurada real (verificado leyendo build_lmc() en el codigo), no L/2 como decia mi "
-            f"propio H11 del 22-sep (ese informe repetia sin verificar una suposicion de la "
-            f"auditoria externa). No hizo falta reajustar nada. Go/no-go via LOO reconstruido del "
+            f"propio H11 del 22-sep (ese informe repetia sin verificar una suposicion no "
+            f"comprobada). No hizo falta reajustar nada. Go/no-go via LOO reconstruido del "
             f"posterior ya ajustado (sin MCMC nuevo): Cd univariado elpd_loo=-241.21, Cd dentro del "
             f"LMC elpd_loo={loo_lmc.elpd:.2f}, diferencia {diff:+.2f} -- "
             f"{'GO: el coregionalizado supera' if gana else 'NO-GO: el univariado supera, reportado como negativo honesto'}. "

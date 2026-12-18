@@ -180,7 +180,7 @@ distancias.
 
 ## 2. Covariables edafológicas — auditadas contra los xlsx crudos, no asumidas
 
-{"No se encontró ninguna columna de pH, materia orgánica, granulometría, arcilla o arena en ninguno de los xlsx de suelo de OEFA (" + str(len(glob.glob(str(DATA / 'fase1' / 'oefa' / 'suelo__*.xlsx')))) + " ficheros revisados). **Corrección a la auditoría externa**: no hay pH/materia orgánica en 16 de 114 puntos — no hay pH ni materia orgánica en ningún punto. OEFA no midió esas variables en esta campaña. No es un dato faltante que se pueda imputar: es una covariable que nunca se recolectó." if not len(cov_raw) else cov_raw.to_markdown(index=False)}
+{"No se encontró ninguna columna de pH, materia orgánica, granulometría, arcilla o arena en ninguno de los xlsx de suelo de OEFA (" + str(len(glob.glob(str(DATA / 'fase1' / 'oefa' / 'suelo__*.xlsx')))) + " ficheros revisados). **Corrección**: no hay pH/materia orgánica en 16 de 114 puntos — no hay pH ni materia orgánica en ningún punto. OEFA no midió esas variables en esta campaña. No es un dato faltante que se pueda imputar: es una covariable que nunca se recolectó." if not len(cov_raw) else cov_raw.to_markdown(index=False)}
 
 **Consecuencia declarada, no escondida**: el modelo no puede controlar por pH ni materia orgánica,
 que son moduladores conocidos de la movilidad de metales pesados en suelo. Las covariables
@@ -219,7 +219,7 @@ rúbrica con evidencia auditada, no con una lista de verificación genérica.
     censpat.round(4).to_csv(FIG / "TABLE_A0_censura_espacial.csv", index=False, encoding="utf-8")
     observe(f"A0 completo: EDA consolidado. Patron de censura NO aleatorio confirmado en Cd/Sb/Ag "
             f"(Mann-Whitney unilateral, distancia a labor minera censurado > detectado, p<0.05 en "
-            f"los tres). CORRECCION a la auditoria externa: no hay pH/materia organica en 16/114 puntos -- NO HAY "
+            f"los tres). CORRECCION: no hay pH/materia organica en 16/114 puntos -- NO HAY "
             f"pH ni materia organica en NINGUN punto, verificado contra los {len(glob.glob(str(DATA / 'fase1' / 'oefa' / 'suelo__*.xlsx')))} xlsx crudos de OEFA. "
             f"Cola de Pb: max {outliers['max_over_eca']:.0f}x el ECA, {outliers['n_over_10x_eca']} "
             f"de {outliers['n']} puntos sobre 10x ECA. QC coordenadas: el duplicado ya estaba "

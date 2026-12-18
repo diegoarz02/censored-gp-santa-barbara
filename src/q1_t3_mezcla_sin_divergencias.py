@@ -1,6 +1,6 @@
 """Q1-T3 (ronda Q1): intenta eliminar/reducir las 41 divergencias de la mezcla k=2 del Cd.
 
-main.tex cita (tab:mix) el modelo de 2 componentes como el que domina en elpd-LOO, pero tiene 41
+El articulo cita (tab:mix) el modelo de 2 componentes como el que domina en elpd-LOO, pero tiene 41
 divergencias de 4000 (ver outputs/RESULTADOS_VERIFICADOS.md, V7 parte 2) -- no declaradas en el
 texto. h_cierre_pendientes.mixture_censored ya documenta en su propio docstring que un intento
 anterior de subir solo target_accept (sin tune) de 72->48 divergencias EMPEORO el R-hat (1.01->
@@ -60,7 +60,7 @@ def main():
               f"({out.get('seconds', 0):.0f}s)", flush=True)
         rows.append(out)
 
-    # fila de referencia (la que cita main.tex hoy, 41 divergencias) -- NO se borra, se reutiliza
+    # fila de referencia (la publicada, 41 divergencias) -- NO se borra, se reutiliza
     old = pd.read_csv(FIG / "TABLE_B3_mixture_components.csv")
     old_k2 = old[(old.metal == "Cd") & (old.k == 2)].iloc[0].to_dict()
     old_k2["tag"] = "original_citado_en_main_tex"

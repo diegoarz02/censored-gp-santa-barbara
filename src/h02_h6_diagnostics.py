@@ -1,6 +1,6 @@
 """H0.2 — publish the convergence diagnostics of the 360 fits that produce the headline.
 
-The external audit's finding: the report cited "31 of 32 criteria" and the single R-hat failure of
+The finding: the report cited "31 of 32 criteria" and the single R-hat failure of
 the main models, while the 360 fits behind the coverage result were never diagnosed in any table.
 This is the same omission the Phase 1 audit found, at twenty times the scale.
 

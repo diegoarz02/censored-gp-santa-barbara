@@ -1,6 +1,6 @@
 """T2.1 del blindaje Q1/Q2 (2026-10-28) -- LA TAREA MAS IMPORTANTE.
 
-Ajuste #2 + objecion #4: el manuscrito reporta "57.4% del dominio con
+El manuscrito reporta "57.4% del dominio con
 P(excedencia)>0.5" como una cifra puntual, pero eso mezcla dos preguntas distintas. Este script
 separa y calcula TRES cantidades, reutilizando el idata oficial ya guardado (main_{metal}.nc,
 SIN reajustar el modelo) y replicando EXACTO el grid/seed/protocolo de
@@ -14,7 +14,7 @@ oficial publicado):
 
 (1) viene de agregar sobre CELDAS (promediando sobre draws primero, por celda). (2)-(3) vienen de
 agregar sobre DRAWS (promediando sobre celdas primero, por draw) -- son ejes de agregacion
-distintos y por eso main.tex hoy las mezcla en una sola cifra.
+distintos y por eso el texto las mezcla en una sola cifra.
 
 Clave de reproducibilidad: `sb.predict_field(..., seed=SEED)` elige los MISMOS N_MAP_SAMPLES
 indices de draw del posterior sin importar que bloque de celdas se le pase (ver

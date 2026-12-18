@@ -196,7 +196,7 @@ def main():
 
     report = f"""# CV_Cd_LD.md -- validacion cruzada del Cd bajo L=LD (tab:cv)
 
-Orden de revision externa (C1). Reutiliza `src/h_cv_cd_limit_fix.py`
+Reutiliza `src/h_cv_cd_limit_fix.py`
 con un solo cambio (`limit_as_parameter=False`, L=LD fijo). Checkpoints en `outputs/cv_cd_LD/`
 (no se tocan los de `outputs/cv_cd_limitfix/`, que quedan como el registro r-libre).
 
@@ -221,10 +221,8 @@ Bajo L=LD no hay `limit_ratio` que estimar, asi que el `joint_log_score` se eval
 crudo sin ambiguedad de referencia -- una sola cifra honesta, no las dos versiones (-1.83/-1.11)
 que coexistian bajo r-libre (`H_CV_Cd_limitfix.md`).
 
-**Comparacion directa contra el r-libre que hoy cita main.tex** (RMSE 2.1862->{agg['rmse_det']:.4f},
+**Comparacion directa contra el r-libre publicado** (RMSE 2.1862->{agg['rmse_det']:.4f},
 PICP95 0.8261->{agg['picp95_det']:.4f}, joint_log_score -1.833->{agg['joint_log_score']:.4f}).
-
-No se toco `main.tex` ni `referencias.bib`. No se hizo push.
 """
     (OUT / "CV_Cd_LD.md").write_text(report, encoding="utf-8")
     print("\nescrito: figuras/TABLE_CV_Cd_LD.csv, TABLE_CV_Cd_LD_folds.csv, outputs/CV_Cd_LD.md")

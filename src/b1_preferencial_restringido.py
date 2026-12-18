@@ -1,6 +1,6 @@
 """B1 (corrida 3) -- muestreo preferencial con cuadricula restringida a celdas con soporte.
 
-Cierra la circularidad de H4.4 senalada en el informe de auditoria externa, S4.4: el tercio oeste del
+Comprueba la circularidad de H4.4: el tercio oeste del
 dominio no tiene un solo dato, asi que su f_grid es pura extrapolacion, y si el modelo extrapola
 alto justo donde nadie muestreo, delta sale negativo por construccion. Se repite el ajuste
 restringiendo las celdas de recuento a las que estan a <= 1.5 rangos de correlacion del punto real
@@ -116,7 +116,7 @@ Figura `FIG31_preferencial_restringido`. Resultado en `outputs/cierre_pendientes
             f"delta = {restricted['delta_mean']:.3f}, IC [{restricted['delta_ci_low']:.3f}, "
             f"{restricted['delta_ci_high']:.3f}], {'excluye' if restricted['excluye_cero'] else 'NO excluye'} "
             f"cero. Signo {'se mantiene' if signo_igual else 'CAMBIA'} respecto al original. "
-            f"Cierra (o revela) la circularidad senalada en el informe de auditoria externa, S4.4. Escrito "
+            f"Comprueba la circularidad de H4.4. Escrito "
             f"outputs/B1_preferencial_restringido.md, FIG31_preferencial_restringido.",
             "Bloque B - corrida 3")
     print("\nescrito: outputs/B1_preferencial_restringido.md, FIG31_preferencial_restringido")

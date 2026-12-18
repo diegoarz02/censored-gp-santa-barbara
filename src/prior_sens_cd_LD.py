@@ -124,7 +124,7 @@ def main():
 
     report = f"""# PRIOR_SENS_Cd_LD.md -- sensibilidad al prior de sigma_f del Cd bajo L=LD (tab:sens)
 
-Orden de revision externa (C2). Reutiliza
+Reutiliza
 `notebooks/_src/prior_worker.py::run_prior()` con un solo cambio (`limit_as_parameter=False`),
 mismo protocolo (draws=800/tune=1200/chains=4/target_accept=0.95) y semilla (20260906) que el
 run oficial F3-20260908. Solo la fila del Cd se reajusta -- Hg/As/Pb (0% censura real) se copian
@@ -147,11 +147,9 @@ tal cual de `TABLE31_prior_sensitivity.csv`, no se re-ejecutan.
 ## Veredicto cualitativo
 
 {"El efecto del prior sobre sigma_f SIGUE creciendo bajo censura fuerte, y bajo L=LD pesa AUN MAS que bajo r-libre, consistente con lo esperado (la verosimilitud censurada informa menos con el limite fijo pequeno)." if pct_change > pct_change_old else "El efecto del prior bajo L=LD es menor que bajo r-libre -- revisar si el mecanismo (el prior pesa mas cuando los datos informan menos) se mantiene cualitativamente pese al numero mas chico."}
-La lectura cualitativa de main.tex ("el prior pesa mas justamente cuando los datos informan
+La lectura cualitativa del articulo ("el prior pesa mas justamente cuando los datos informan
 menos") se mantiene; el numero puntual del Cd (69% bajo r-libre) cambia a {pct_change:.1f}% bajo
 L=LD.
-
-No se toco `main.tex` ni `referencias.bib`. No se hizo push.
 """
     (OUT / "PRIOR_SENS_Cd_LD.md").write_text(report, encoding="utf-8")
     print("\nescrito: figuras/TABLE_prior_sens_Cd_LD.csv, outputs/PRIOR_SENS_Cd_LD.md")

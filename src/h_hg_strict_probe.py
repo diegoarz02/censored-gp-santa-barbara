@@ -2,8 +2,8 @@
 para ver si pasa el criterio estricto de convergencia (R-hat<1.01, ESS>400, 0 divergencias) que hoy
 falla por poco (R-hat=1.0104, ESS bulk=331, Cuadro IV).
 
-Pedido mio (2026-10-26), alcance acotado: correr y reportar, nada mas. No toca
-main.tex, no toca el PDF, no toca ningun otro analito ni figura. La redaccion se hace
+Alcance acotado (2026-10-26): correr y reportar, nada mas. No toca
+el PDF, no toca ningun otro analito ni figura. La redaccion se hace
 despues de validar estos numeros.
 
 Replica EXACTAMENTE la preparacion de datos de `notebooks/_src/nb02.py::fit_main()` (seccion 7,
@@ -80,7 +80,7 @@ def main():
     min_det = float(np.nanmin(ctx["value"])) if np.isfinite(ctx["value"]).any() else None
 
     # ANISO_MAX > 2.0 en toda la corrida oficial (Hg 1.55, Pb 2.07, As 3.54, Ba 3.55 -- rango ya
-    # publicado en main.tex linea 443) -> USE_ANISOTROPIC=True de forma global, no solo para Hg.
+    # publicado en el articulo) -> USE_ANISOTROPIC=True de forma global, no solo para Hg.
     model = sb.build_censored_gp(
         ctx["xy"], ctx["cov"], ctx["value"], ctx["censored"], ctx["resolution"], ctx["lod"],
         ell_params=ctx["ell_params"], is_background=ctx["is_background"],
@@ -141,8 +141,8 @@ linea por linea desde el CSV. Unico cambio: el protocolo de NUTS.
 
 Checkpoints: {", ".join(r["checkpoint"] for r in results)}.
 
-**No se tocó** `main.tex`, el PDF del artículo, la Tabla IV, ni ningún otro analito/figura/cifra del
-proyecto -- alcance acotado a mi pedido explícito. Estos números se validan antes de
+**No se tocó** el PDF del artículo, la Tabla IV, ni ningún otro analito/figura/cifra del
+proyecto -- alcance acotado. Estos números se validan antes de
 decidir si reemplazan a los de la corrida oficial en la redacción final.
 """
     (OUT / "H_Hg_strict_probe.md").write_text(report, encoding="utf-8")
@@ -153,7 +153,7 @@ decidir si reemplazan a los de la corrida oficial en la redacción final.
             f"draws=2000/tune=3000/chains=4. Mejor resultado: R-hat={final['rhat_max']:.4f}, "
             f"ESS bulk={final['ess_bulk_min']:.0f}, ESS tail={final['ess_tail_min']:.0f}, "
             f"divergencias={final['divergences']}, pasa={final['passes']}. "
-            f"No se tocó main.tex ni ningún otro analito. Informe en outputs/H_Hg_strict_probe.md.",
+            f"No se tocó ningún otro analito. Informe en outputs/H_Hg_strict_probe.md.",
             "Sonda Hg -- pedido puntual 2026-10-26")
     print("\nescrito: outputs/H_Hg_strict_probe.md")
     for r in results:

@@ -1,6 +1,6 @@
 """H0.1 — settle the cadmium discrepancy by fixing one aggregation for the whole project.
 
-The report published -1.833 / -1.371 and the external audit recomputed -1.748 / -1.569. Both are
+The report published -1.833 / -1.371 and an independent recomputation gave -1.748 / -1.569. Both are
 correct arithmetic on the same file; they differ in how folds are pooled. This script shows the two,
 states which is right and why, and rewrites the cross-validation table with it.
 """
@@ -83,7 +83,7 @@ detection-only metric by `n_detected`.** Used everywhere from this run onward.
 ## Why the two numbers differed
 
 Both were right arithmetic on `outputs/cv_real_data.csv`. The report pooled the five spatial blocks
-weighted by size; the external audit took a simple mean over blocks.
+weighted by size; the recomputation took a simple mean over blocks.
 
 | cadmium, joint log score | censored GP | global mean with L/2 |
 |---|---|---|

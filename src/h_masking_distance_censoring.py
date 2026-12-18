@@ -12,7 +12,7 @@ para mantener la MISMA fraccion objetivo de censura por nivel (comparable con el
 por cuantil).
 
 Alcance deliberadamente mas chico que el experimento original (3 metales x 4 niveles x 10 replicas
-x 2 modelos = 240 celdas): aqui 3 metales x 2 niveles (60%, 80%, el regimen donde main.tex dice que
+x 2 modelos = 240 celdas): aqui 3 metales x 2 niveles (60%, 80%, el regimen donde el articulo dice que
 la ventaja es clara) x 3 replicas x 2 modelos = 36 celdas. Documentado, no escondido -- el objetivo
 es robustez bajo otro mecanismo, no repetir el barrido completo de niveles.
 """

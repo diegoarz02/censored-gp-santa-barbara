@@ -168,7 +168,7 @@ Tabla completa: `TABLE_H6_MAIN_con_kriging.csv`. Figura: `FIG28_coverage_three_m
             f"{len(units)} celdas, {len(missing)} faltantes, {len(errored)} con error. "
             f"Escrito TABLE_H6_MAIN_con_kriging.csv, FIG28_coverage_three_models, "
             f"outputs/A1_kriging_tabla_principal.md. Cierra la brecha de rubrica del 20%% "
-            f"(comparacion con clasico) que senalo la auditoria externa.", "Bloque A - corrida 3")
+            f"(comparacion con clasico).", "Bloque A - corrida 3")
     print("\nescrito: TABLE_H6_MAIN_con_kriging.csv, FIG28_coverage_three_models, "
           "A1_kriging_tabla_principal.md")
 

@@ -398,7 +398,7 @@ def stage_ruido():
     print(f"escrito: {f_out.name}")
 
 
-# Tabla 4 del articulo (tab:conv, main_FINAL_v15.tex L.336-346): lo que imprime, por metal.
+# Tabla 4 del articulo (tab:conv): lo que imprime, por metal.
 TAB4_ARTICULO = {"Hg": (1.0059, 467, 693, IDATA_NEW.name), "Pb": (1.0068, 752, 1272, "main_Pb.nc"),
                  "As": (1.0064, 913, 1205, "main_As.nc"), "Ba": (1.0035, 1026, 1323, "main_Ba.nc"),
                  "Cd": (1.0051, 767, 845, "flip_LD_Cd.nc")}

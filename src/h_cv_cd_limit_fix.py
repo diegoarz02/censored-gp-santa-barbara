@@ -2,7 +2,7 @@
 `limit_ratio`, para recalcular el `joint_log_score` contra el limite que el propio modelo estima
 (L = LOD*ratio), no contra el LOD crudo.
 
-Hallazgo real de la auditoria de revista (2026-10-26): `score_fold()` en nb02.py evalua los puntos
+Hallazgo real (2026-10-26): `score_fold()` en nb02.py evalua los puntos
 censurados retenidos con `np.log(lod)` (el LOD crudo), pero el modelo censurado de Cd usa
 `limit_as_parameter=True` y estima `limit_ratio` ~ 4.4 (el limite real de cuantificacion es ~4.4x
 el LOD crudo, consistente con Currie 1968). Comparar el `mu`/`sd` de ese modelo contra el LOD crudo
@@ -172,12 +172,12 @@ baselines.
 
 ## Qué significa para el artículo
 
-`main.tex` (línea 415, tab:cv) no cita `joint_log_score` en el texto -- solo RMSE/cobertura sobre
+El texto del artículo (tab:cv) no cita `joint_log_score` en el texto -- solo RMSE/cobertura sobre
 detecciones, y lo declara honestamente como tal ("sobre las detecciones reales"). Así que esta
 corrección **no contradice ningún número publicado**. Pero si se decide fortalecer el argumento
 citando la métrica que la propia leyenda de TABLE17 llama "la primaria" (que cubre todo punto
 retenido, no solo el 20.2 % detectado), el número correcto a usar es -1.11 con límite propio, no
--1.83. Decisión de redacción, no de esta sesión.
+-1.83. Decisión de redacción.
 
 ## Arreglo de código recomendado (no aplicado, a decidir)
 

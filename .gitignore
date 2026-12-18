@@ -125,6 +125,14 @@
 /src/springer_r2_informe.py
 /src/h_sens_priors_informe.py
 /src/audit_figure_language.py
+/src/v17_hashes.py
+/src/v17_inventario.py
+/src/v17_inventario_md.py
+/src/springer_r2_inventario.py
+/src/inventario_fase2.py
+/outputs/springer_r2/inventario_T1.csv
+/outputs/springer_r2/inventario_T1_scan.csv
+/outputs/v17_auditoria/T1_medidas_originales.csv
 .env
 *.env
 __pycache__/

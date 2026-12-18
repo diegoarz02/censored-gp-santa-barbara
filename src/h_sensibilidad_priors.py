@@ -75,7 +75,7 @@ if __name__ == "__main__":
     # para su informe final (con FIG21, que SÍ se cita). Este script solo deja el log crudo del
     # ajuste MCMC -- antes ambos escribian al mismo archivo y re-correr este borraba en silencio
     # el informe bueno (hallazgo del barrido de bugs del 2026-10-23, sin impacto en el articulo
-    # porque main.tex lee TABLE31_prior_sensitivity.csv, no ningun .md).
+    # porque la tabla publicada sale de TABLE31_prior_sensitivity.csv, no de ningun .md).
     (OUT / "H_sensibilidad_priors_RAW_fit.md").write_text("\n".join(txt), encoding="utf-8")
     observe(f"Sensibilidad al prior ejecutada: {len(ok)} de {len(units)} ajustes. Tres "
             f"especificaciones (actual, PC priors con U despejado del limite fisico, y vaga segun "

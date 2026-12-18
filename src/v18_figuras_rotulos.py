@@ -1,4 +1,4 @@
-"""V18 -- figuras en espanol con rotulos sin repetir y a su ancho final en el main (main_FINAL_v18.tex).
+"""V18 -- figuras en espanol con rotulos sin repetir y a su ancho final impreso.
 
 No cambia datos, semillas, escalas de color ni limites de ejes: usa los mismos datos que src/v17_figuras_es.py y lo comprueba con las mismas huellas
 de artistas (v17_figuras_es.compare). Salidas en outputs/v18_figuras/<nombre del main>.pdf/.png (300 dpi) y V18_REPORT.md.
@@ -21,7 +21,7 @@ PROJ = V.PROJ
 OUT18 = PROJ / "outputs" / "v18_figuras"
 OUT18.mkdir(parents=True, exist_ok=True)
 
-# ancho impreso (mm) de cada figura segun main_FINAL_v18.tex
+# ancho impreso (mm) de cada figura
 ANCHOS = {"FIG1": 75, "FIG27": 79, "FIG30": 88, "FIG5b": 75, "FIG37": 84, "FIG29": 79, "FIG36": 88, "FIG28": 88, "FIG35b": 181, "FIG17Hg": 88, "FIG17Cd": 88, "FIG18a": 72, "FIG18r": 72}
 STEMS = {"FIG1": "FIG1_sampling_design_and_mercury", "FIG27": "FIG27_censura_espacial", "FIG30": "FIG30_plate_diagram", "FIG5b": "FIG5b_prior_predictive_concentrations",
          "FIG37": "FIG37_trazas_sitio", "FIG29": "FIG29_trazas_no_convergencia", "FIG36": "FIG36_ppc_final", "FIG28": "FIG28_coverage_three_models",
@@ -331,8 +331,8 @@ def build(only=None):
 def escribir_informe():
     t = pd.read_csv(OUT18 / "verificacion_v18.csv")
     L = ["# V18 — rótulos sin repetir y anchos finales (2026-11-23)", "",
-         "Figuras en español regeneradas a su ancho impreso en `main_FINAL_v18.tex` (`src/v18_figuras_rotulos.py`, que reutiliza los datos de `src/v17_figuras_es.py`). "
-         "Salidas en `outputs/v18_figuras/`, con los mismos nombres que usa el main, en PDF vectorial y PNG de 300 dpi. Sin cambios en datos, semillas, escalas de color, límites de ejes ni resultados; no se tocó ningún `main.tex`.", "",
+         "Figuras en español regeneradas a su ancho impreso (`src/v18_figuras_rotulos.py`, que reutiliza los datos de `src/v17_figuras_es.py`). "
+         "Salidas en `outputs/v18_figuras/`, con los mismos nombres que usa el main, en PDF vectorial y PNG de 300 dpi. Sin cambios en datos, semillas, escalas de color, límites de ejes ni resultados.", "",
          "`datos_identicos`: huellas SHA-1 de los datos de cada artista (líneas, dispersiones, imágenes, polígonos, contornos) de la figura nueva frente a la de la V17 (`outputs/v17_auditoria/figuras_es/`), más escalas de color y límites de los ejes de datos. "
          "FIG30 y FIG28 no cambian respecto de la V17 (ya medían su ancho final y no repiten rótulos): se regeneran con la misma función.", "",
          f"**{int(t.datos_identicos.sum())} de {len(t)} figuras con `datos_identicos=True`.** Fuente mínima de todo el conjunto: {t.fuente_min_con_subindices_pt.min():.1f} pt (subíndices de mathtext; el texto base es de {t.fuente_min_texto_pt.min():.1f} pt o más).", "",

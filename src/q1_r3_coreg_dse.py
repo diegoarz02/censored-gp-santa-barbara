@@ -156,7 +156,7 @@ def main():
 
     report = f"""# Q1_COREG_DSE.md -- dse correcto de la diferencia LOO de la coregionalizacion (Q1-R3)
 
-Orden de revision externa (Q1-R3), objecion: el texto de
+Motivo: el texto de
 `outputs/B4_coregionalizacion_cd_gonogo.md` compara +4.40 contra la suma en cuadratura de los SE
 marginales de cada elpd (~sqrt(30.12^2+30.41^2)~43), que no es el estadistico correcto para un
 contraste LOO pareado -- el correcto es `dse` (SE de la diferencia punto a punto) de
@@ -186,8 +186,6 @@ que resulta de combinar en cuadratura los SE marginales (lo que hoy cita
 ## Veredicto
 
 {"Con el dse correcto, |elpd_diff| = " + f"{abs(elpd_diff_lmc_minus_uni):.2f}" + " SIGUE siendo menor que 2*dse = " + f"{2*dse:.2f}" + " -- la lectura de 'senal debil/no concluyente' del GO se MANTIENE (si acaso se refuerza: el dse pareado es " + ("menor" if dse < marginal_se_combo else "mayor") + " que el SE marginal combinado, por la correlacion entre modelos que comparten las mismas observaciones)." if n_dse else "Con el dse correcto, |elpd_diff| = " + f"{abs(elpd_diff_lmc_minus_uni):.2f}" + " SUPERA 2*dse = " + f"{2*dse:.2f}" + " -- a diferencia de la lectura con el SE marginal combinado, el dse pareado (mas chico, por la correlacion entre modelos) SI deja la diferencia como una senal estadisticamente mas solida. Cambia la lectura de 'debil/no concluyente' respecto a B4_coregionalizacion_cd_gonogo.md."}
-
-No se toco `main.tex` ni `referencias.bib`. No se hizo push.
 """
     (OUT / "Q1_COREG_DSE.md").write_text(report, encoding="utf-8")
 
@@ -198,7 +196,7 @@ No se toco `main.tex` ni `referencias.bib`. No se hizo push.
     if marker not in old:
         addendum = f"""
 
-{marker} (orden de revision externa)
+{marker}
 
 Se objeto que el +4.40 de arriba se compara contra la suma en cuadratura de los SE
 marginales (~{marginal_se_combo:.0f}), no contra el `dse` pareado correcto de `az.compare`. Dse

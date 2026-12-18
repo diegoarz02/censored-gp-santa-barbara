@@ -20,6 +20,7 @@ The work started as a project of the course *Análisis Bayesiano* (Escuela Profe
 - `requirements.txt` now lists PyMuPDF and pillow, used by the figure checks.
 - No data, seed, prior or previously reported result changed.
 - v2.2.1: working logs and narrative notes removed from the repository; code, data, figures and result tables unchanged.
+- v2.2.2: code comments reworded to describe each check on its own; inventory tools removed. No computation, data or result changed.
 
 ## Repository structure
 
@@ -138,7 +139,7 @@ The maps (Figs. 1, 2, 10-12) also need the unversioned map inputs listed under *
 | Sect. 2, Tables S2–S3 and Fig. S1: convergence of the latent field and of the map quantities | `src/springer_r1_campo_latente.py` | `outputs/springer_r1/campo_latente_diag.csv`, `campo_latente_por_dimension.csv`, `cantidades_mapa_diag*.csv`; `outputs/springer_r1/FigS1_latent_diagnostics.pdf` |
 | Sect. 3, Table S4: stability of the $L/2$ baseline | `src/springer_r1_baseline.py` | `outputs/springer_r1/baseline_diag.csv`, `baseline_cobertura_restringida.csv`, `baseline_mecanismo_ties.csv` |
 | Sect. 4: SBC of derived quantities (not available: the SBC and recovery scripts did not save the draws of the latent field) | `src/springer_r1_sbc.py` | `outputs/springer_r1/sbc_derivadas.csv` |
-| Mercury with the strengthened fit: results, noise analysis, figures, 42 checks | `src/springer_r2_inventario.py`, `springer_r2_hg_refuerzo.py`, `springer_r2_figuras.py`, `springer_r2_verificar.py` | `outputs/springer_r2/` |
+| Mercury with the strengthened fit: results, noise analysis, figures, 42 checks | `src/springer_r2_hg_refuerzo.py`, `springer_r2_figuras.py`, `springer_r2_verificar.py` | `outputs/springer_r2/` |
 
 ## Checks added after v2.0.1
 
@@ -179,9 +180,9 @@ Additional analyses, each in its own script (`src/sens_r3_*.py`, `src/sens_r4_*.
 
 If you use the code or the analytical data, please cite the archived version of this repository and the source report.
 
-> Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.2.1) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24347679>
+> Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.2.2) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24347679>
 
-- Concept DOI, resolves to the latest version (v2.2.1): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
+- Concept DOI, resolves to the latest version (v2.2.2): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
 - Version DOI (v2.1.0, earlier version): [10.5281/zenodo.25308644](https://doi.org/10.5281/zenodo.25308644)
 - Version DOI (v2.0.0, earlier version): [10.5281/zenodo.24347680](https://doi.org/10.5281/zenodo.24347680)
 

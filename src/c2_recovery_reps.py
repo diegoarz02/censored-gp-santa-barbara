@@ -351,7 +351,7 @@ los dos modelos ajustaron exactamente los mismos datos sin diferencia real entre
 en `outputs/c2_recovery_BUGGY_sin_censura_2026-10-23/`, no borradas).
 
 **Más grave**: el mismo bug está en las **200 réplicas de SBC ya publicadas en el artículo**
-(`FIG35_sbc_ranks`, citadas en `main.tex` línea ~375) — verificado corriendo `simulate_one`
+(`FIG35_sbc_ranks`) — verificado corriendo `simulate_one`
 directamente: produce 0 puntos censurados en 20/20 pruebas. El SBC publicado nunca puso a prueba
 el mecanismo de censura del modelo, solo el régimen sin censura. Decidí corregir y
 re-correr también el SBC (ver informe separado si esta corrida se hizo junto con esa).
@@ -408,11 +408,11 @@ sustitución L/2 en los parámetros de escala/ruido (ℓ₂, σₙ), y cobertura
 
 Mientras esta corrida avanzaba se lanzó un barrido adicional (revisión adicional + verificación
 propia, recalculando cada cifra desde el CSV fuente, nunca aceptando lo que reportó esa revisión sin
-recalcular) sobre el resto del código que alimenta números citados en `main.tex`. Resultado: **un
+recalcular) sobre el resto del código que alimenta números citados en el artículo. Resultado: **un
 bug de contenido real en el texto del artículo** (no de código, no requiere recómputo) y dos
 hallazgos verificados y descartados como inocuos.
 
-### Bug real #2 — `main.tex` línea 297 cita las métricas de convergencia del experimento BARATO
+### Bug real #2 — el texto del artículo cita las métricas de convergencia del experimento BARATO
 describiéndolas como si fueran las del experimento PROFUNDO
 
 Texto actual: *"Sobre los 120 ajustes profundos del experimento de enmascaramiento, la sustitución
@@ -423,8 +423,8 @@ Verificado recalculando directamente ambos datasets (no solo leído del informe 
 
 | dataset | archivo | divergencias GP+L/2 | R̂ max GP+L/2 | divergencias censurado |
 |---|---|---|---|---|
-| barato (lo que main.tex cita hoy) | `outputs/H6_masking_experiment.csv` | 488 | 1.4904 | 1 |
-| profundo (lo que main.tex dice citar, y lo que de hecho alimenta FIG28/FIG29/tab:cobertura) | `figuras/TABLE_H6_MAIN_con_kriging.csv` | 52 | 1.1916 | 0 |
+| barato (lo que cita el texto) | `outputs/H6_masking_experiment.csv` | 488 | 1.4904 | 1 |
+| profundo (lo que el texto dice citar, y lo que de hecho alimenta FIG28/FIG29/tab:cobertura) | `figuras/TABLE_H6_MAIN_con_kriging.csv` | 52 | 1.1916 | 0 |
 
 La frase describe "120 ajustes profundos" pero los tres números (488, 1.49, "una sola divergencia")
 coinciden exactamente con el dataset barato, no con el profundo. Causa probable: el informe
@@ -432,8 +432,8 @@ coinciden exactamente con el dataset barato, no con el profundo. Causa probable:
 que introdujo el protocolo profundo como reemplazo del barato; nadie regeneró ese informe contra
 `h6_deep` cuando el protocolo cambió, y el párrafo tomó el número del informe viejo.
 
-**Corrección sugerida, lista para pegar en la fase de redacción** (no aplicada aquí: `main.tex` no
-se toca en esta sesión por instrucción explícita, es trabajo de revisión externa/redacción):
+**Corrección sugerida, lista para pegar en la fase de redacción** (no aplicada aquí: es
+trabajo de redacción):
 
 *"Sobre los 120 ajustes profundos del experimento de enmascaramiento, la sustitución por L/2
 acumula 52 transiciones divergentes y un R̂ máximo de 1.19, frente a ninguna divergencia en el
@@ -444,7 +444,7 @@ dataset profundo correcto (verificado número por número, sin discrepancia).
 
 ### Verificado y descartado — esto NO son bugs
 
-1. **Test de Wilcoxon (p=0.002, main.tex ~línea 361)**: `notebooks/_src/nb02.py` línea 1531
+1. **Test de Wilcoxon (p=0.002)**: `notebooks/_src/nb02.py` línea 1531
    (`cal = h6.copy()`) calcula este test sobre el dataset barato (`h6`, cargado en la línea 1301
    desde `H6_masking_experiment.csv`), no sobre el profundo. Recalculado el mismo test sobre
    `TABLE_H6_MAIN_con_kriging.csv` (profundo): da exactamente el mismo resultado — p=0.002, 10/10
@@ -455,7 +455,7 @@ dataset profundo correcto (verificado número por número, sin discrepancia).
    el texto del artículo.
 2. **Correlaciones LMC** (tab:lmc: Cd-Sb 0.78, Cd-Ag 0.64) **vs. 0.750/0.616 vistos en otro
    archivo**: `figuras/TABLE23_lmc_cross_correlation.csv` tiene dos columnas del mismo ajuste,
-   `mean` (0.7496/0.616/0.8994) y `median` (0.7795/0.6414/0.9299). `main.tex` etiqueta su tabla
+   `mean` (0.7496/0.616/0.8994) y `median` (0.7795/0.6414/0.9299). el texto etiqueta su tabla
    explícitamente "Mediana", y sus valores (0.78/0.64/0.93) junto con los IC95 % ([0.36,0.97] /
    [0.16,0.93] / [0.64,1.00]) coinciden exactamente con la columna `median` de ese CSV redondeada a
    2 decimales. No hay inconsistencia real: son dos estadísticos distintos de la misma fila, no dos
@@ -478,8 +478,8 @@ estén libres de bugs — solo que no se llegó a ellos en este barrido.
 
 ## No se tocó
 
-`articulo_latex/main.tex`, `referencias.bib`, ninguna figura del paper — por instrucción explícita
-de la version original. La redacción es la fase siguiente.
+El texto del artículo, `referencias.bib` y ninguna figura del paper. La redacción es la fase
+siguiente.
 """
     out_dir = Path(__file__).resolve().parent.parent.parent / "revision_externa"
     out_dir.mkdir(parents=True, exist_ok=True)
