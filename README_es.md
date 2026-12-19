@@ -14,14 +14,16 @@ El trabajo nació como proyecto del curso *Análisis Bayesiano* (Escuela Profesi
 
 ## Cambios desde v2.0.1
 
-- Las doce figuras del artículo se redibujaron en inglés según las normas de ilustración de Springer (`figuras/springer/`, `Fig1`-`Fig12`). Los datos, las escalas de color y los límites de ejes son los mismos que en las versiones de las figuras ya auditadas.
-- La carpeta de figuras, las carpetas de evidencia y sus scripts comparten ahora el prefijo neutro `springer` (`src/figspringer.py`, `src/springer_r1_*.py`, `outputs/springer_r1/`, etc.).
-- Se añadieron: la verificación predictiva posterior de los ajustes finales (`outputs/v16_ppc/`), una auditoría de figuras, validación cruzada, verosimilitud y un prior (`outputs/v17_auditoria/`) y las figuras en español de la versión del curso (`outputs/v18_figuras/`).
-- `requirements.txt` incluye ahora PyMuPDF y pillow, que usan las comprobaciones de las figuras.
-- No cambió ningún dato, semilla, prior ni resultado ya reportado.
-- v2.2.1: se quitaron del repositorio los logs de trabajo y las notas narrativas; el código, los datos, las figuras y las tablas de resultados no cambiaron.
-- v2.2.2: comentarios del código reescritos para describir cada comprobación por sí misma; herramientas de inventario quitadas. No cambió ningún cálculo, dato ni resultado.
-- v2.2.3: se quitaron las notas de trabajo restantes de los comentarios del código y de los informes incrustados; no cambió ningún cálculo, dato ni resultado.
+**v2.1.0**
+- Las doce figuras del artículo se redibujaron en inglés según las normas de ilustración de Springer (`figuras/springer/`, `Fig1`-`Fig12`); los datos, las escalas de color y los límites de los ejes no cambian.
+- Se añadieron la verificación predictiva posterior de los ajustes finales (`outputs/v16_ppc/`), comprobaciones de las figuras, de los bloques de validación cruzada, de la verosimilitud censurada y de un prior (`outputs/v17_auditoria/`), y las figuras en español de la versión del curso (`outputs/v18_figuras/`).
+- `requirements.txt` incluye PyMuPDF y pillow, que usan las comprobaciones de las figuras.
+
+**v2.2.0**
+- Análisis de sensibilidad (ver *Análisis de sensibilidad*) y semillas deterministas para corridas futuras.
+- El repositorio contiene solo código, datos, figuras y tablas de resultados.
+
+En ninguna de las dos versiones cambió un dato, un prior ni un resultado ya reportado.
 
 ## Estructura del repositorio
 
@@ -45,7 +47,7 @@ figuras/springer/           las figuras del artículo Fig1-Fig12 en EPS/PDF/TIFF
 outputs/springer_r1/        evidencia del Online Resource 1 (tablas CSV, Fig. S1)
 outputs/springer_r2/        resultados de mercurio recalculados con el ajuste reforzado (tablas CSV)
 outputs/v16_ppc/            verificación predictiva posterior, tabla posterior y SBC de los ajustes finales
-outputs/v17_auditoria/      tablas de auditoría: figuras, bloques de CV, verosimilitud, sensibilidad
+outputs/v17_auditoria/      tablas de comprobación: figuras, bloques de CV, verosimilitud, sensibilidad
 outputs/v18_figuras/        figuras en español de la versión del curso
 ```
 
@@ -82,7 +84,7 @@ No hay un único script maestro; las etapas siguientes se corren en este orden y
 | 4 | Calibración y recuperación: 200 réplicas de SBC, 50 de recuperación | `python src/c1_sbc.py`, `python src/c2_recovery_reps.py` | **caro**: unos 74 s por réplica, unas 5 h en total |
 | 5 | Ajustes y chequeos del caso de aplicación: cadmio con $L$ = LOD, validación cruzada espacial, sensibilidad al prior, mezcla, ajuste reforzado de mercurio | `src/flip_ld_cd_f2_f4.py`, `src/cv_cd_LD.py`, `src/prior_sens_cd_LD.py`, `src/b3_mezcla_censurada.py`, `src/h_hg_strict_probe.py` | ajustes individuales del orden de 10 min o más (el de mercurio reforzado es el más lento); los mapas de los cinco metales tardan unos 35 min |
 | 6 | Evidencia de reproducibilidad del Online Resource 1 y recálculo de mercurio | `src/springer_r1_*.py`, `src/springer_r2_*.py` | **rápido**: posprocesamiento de las posteriores guardadas, sin MCMC nuevo |
-| 7 | Verificación predictiva posterior y auditoría | `python src/v16_ppc.py`, `python src/v16_verificar.py`, `src/v17_*.py` | **rápido** (posprocesamiento), salvo `src/v17_sens_beta0.py`, que corre tres ajustes nuevos de cadmio |
+| 7 | Verificación predictiva posterior y otras comprobaciones | `python src/v16_ppc.py`, `python src/v16_verificar.py`, `src/v17_*.py` | **rápido** (posprocesamiento), salvo `src/v17_sens_beta0.py`, que corre tres ajustes nuevos de cadmio |
 | 8 | Figuras del artículo y sus comprobaciones | `python src/figspringer.py`, `python src/verify_figspringer.py`, `python src/springer_r2_verificar.py` | **rápido** una vez existen los checkpoints de las etapas anteriores: redibujo desde arrays ya existentes, unos minutos |
 
 Las figuras en español del pipeline en `figuras/` (`FIG*.pdf`) salen de los mismos resultados: `python src/mapas_f3.py` dibuja los mapas de media, incertidumbre y excedencia, y `python src/fig9_crps.py` las curvas de CRPS del experimento de enmascaramiento (la cabecera de cada script de `src/` indica la figura que escribe). Cada salida lleva su `RUN_ID` en los metadatos.
@@ -104,7 +106,7 @@ La numeración de tablas y figuras sigue la versión actual del artículo. Los n
 | Tabla 5, diagnósticos de convergencia | `notebooks/_src/nb02_c_main.py`; fila de mercurio con el ajuste reforzado: `src/h_hg_strict_probe.py`, `src/springer_r2_hg_refuerzo.py` | `figuras/TABLE10_convergence.csv`, `outputs/springer_r2/tabla4_convergencia_articulo.csv` |
 | Tabla 6, recuperación de parámetros (50 réplicas) | `src/c2_recovery_reps.py` | `figuras/TABLE9b_recovery_reps.csv` |
 | Tabla 7, cobertura por metal y nivel de censura (360 filas) | `src/run_h31_h45.py` con `notebooks/_src/worker_v4.py`; `src/a1_kriging_deep.py`; recálculo independiente y tests de Wilcoxon: `src/springer_r1_tabla6.py` | `figuras/TABLE_H6_MAIN_con_kriging.csv`; `outputs/springer_r1/T6_recalculo.csv`, `T6_diff.csv`, `T6_wilcoxon.csv` |
-| Tabla 8, validación cruzada espacial por bloques | `notebooks/_src/nb02_e_cv.py`; cadmio con $L$ = LOD: `src/cv_cd_LD.py`; auditoría de bloques: `src/v17_t4_bloques.py` | `figuras/TABLE17_cross_validation.csv`; `outputs/v17_auditoria/T4_*.csv` |
+| Tabla 8, validación cruzada espacial por bloques | `notebooks/_src/nb02_e_cv.py`; cadmio con $L$ = LOD: `src/cv_cd_LD.py`; comprobación de bloques: `src/v17_t4_bloques.py` | `figuras/TABLE17_cross_validation.csv`; `outputs/v17_auditoria/T4_*.csv` |
 | Tabla 9, posterior de los parámetros | `notebooks/_src/nb02_c_main.py`, `src/v16_ppc.py` | `figuras/TABLE11_posterior_parameters.csv`, `outputs/v16_ppc/TABLE_posterior_final.csv` |
 | Tabla 10, sensibilidad al prior | `src/prior_sens_cd_LD.py`; centro del prior del intercepto: `src/v17_sens_beta0.py` | `figuras/TABLE_prior_sens_Cd_LD.csv`; `outputs/v17_auditoria/sens_beta0_resultados.csv` |
 | Tabla 11, excedencia por umbral y uso de suelo | `src/t2_1_area_excedida_posterior.py`, `notebooks/_src/nb02_f_maps.py`; cadmio: `src/flip_ld_cd_f2_f4.py`; mercurio: `src/springer_r2_hg_refuerzo.py` | `figuras/TABLE_area_excedida_posterior.csv`, `figuras/TABLE20_exceedance_summary.csv`, `outputs/springer_r2/hg_antes_despues.csv`; comprobaciones en `outputs/springer_r2/verificacion_R2.csv` |
@@ -146,7 +148,7 @@ Los mapas (Figs. 1, 2 y 10-12) necesitan además las entradas no versionadas que
 
 **Verificación predictiva posterior** (`outputs/v16_ppc/`, `src/v16_ppc.py`, comprobada por `src/v16_verificar.py`). Sin reajustes: 600 conjuntos replicados por metal a partir de los cinco ajustes finales. 14 de 16 estadísticos son compatibles con los datos. Los dos que no lo son son la mediana y la desviación estándar del logaritmo de la concentración de las detecciones de cadmio con $L$ = LOD: no hay ningún valor de cadmio entre el límite de detección (0.5 mg/kg) y la detección más pequeña (2.3 mg/kg), mientras que las réplicas ponen ahí cerca de la mitad de sus detecciones. En la misma carpeta están la tabla posterior de los cinco ajustes y la calibración basada en simulación de cinco parámetros (cuatro son uniformes; el intercepto no).
 
-**Auditoría** (`outputs/v17_auditoria/`, `src/v17_*.py`): tablas CSV de los bloques de validación cruzada, las pruebas de verosimilitud, la sensibilidad al prior y las comprobaciones de las figuras.
+**Comprobaciones** (`outputs/v17_auditoria/`, `src/v17_*.py`): tablas CSV de los bloques de validación cruzada, las pruebas de verosimilitud, la sensibilidad al prior y las comprobaciones de las figuras.
 
 - Los paneles de incertidumbre de los mapas muestran la desviación estándar predictiva posterior de una **observación nueva** (campo más ruido de medición), no la del campo latente solo.
 - Los bloques de validación cruzada tienen 26, 36, 12, 33 y 7 ubicaciones. Las covariables se estandarizan, y el prior del rango se fija, con las 114 ubicaciones (coordenadas y covariables, no las respuestas del bloque de prueba), y el umbral de enmascaramiento usa todos los valores; el tamaño de cada efecto está en `T4_*.csv`. La validación cruzada del cadmio se evalúa sobre solo 23 detecciones, y un bloque de 12 ubicaciones concentra el 57 % del error cuadrático.
@@ -181,9 +183,9 @@ Análisis adicionales, cada uno con su propio script (`src/sens_r3_*.py`, `src/s
 
 Si usas el código o los datos analíticos, cita la versión archivada de este repositorio y el informe fuente.
 
-> Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.2.3) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24347679>
+> Araujo Villegas, D. A. (2026). *censored-gp-santa-barbara: code and analytical data for "Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)"* (v2.2.0) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.24347679>
 
-- DOI de concepto, resuelve a la versión más reciente (v2.2.3): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
+- DOI de concepto, resuelve a la versión más reciente (v2.2.0): [10.5281/zenodo.24347679](https://doi.org/10.5281/zenodo.24347679)
 - DOI de la versión (v2.1.0, versión anterior): [10.5281/zenodo.25308644](https://doi.org/10.5281/zenodo.25308644)
 - DOI de la versión (v2.0.0, versión previa): [10.5281/zenodo.24347680](https://doi.org/10.5281/zenodo.24347680)
 

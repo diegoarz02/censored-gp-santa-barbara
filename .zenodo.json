@@ -10,7 +10,7 @@
   "description": "Code and analytical data supporting the article \"Bayesian geostatistics with censored data for mapping heavy-metal soil contamination around the Santa Bárbara mine (Huancavelica, Peru)\". The archive contains the Bayesian censored Gaussian-process pipeline (PyMC with nutpie), the analytical dataset (114 locations, 10 analytes, data/final/santa_barbara_soil.csv) with its data dictionary, the article figures and tables, the supplementary checks (posterior predictive check, spatial block cross-validation, masking experiment, simulation-based calibration, prior sensitivity) and the sensitivity analyses (outputs/sens_r3/ and outputs/sens_r4/). Seeds are deterministic for future runs; the published results come from the archived outputs. In addition to the repository, this Zenodo record includes the scanned source report, OEFA Informe N.° 00341-2018-OEFA/DEAM-STEC, obtained through a public-records request (Ley N.° 27806, case file 2026-E01-114527); the scanned report is an OEFA document and is not covered by the MIT licence of the code. Documentation in English (README.md) and Spanish (README_es.md).",
   "upload_type": "software",
   "license": "MIT",
-  "version": "v2.2.3",
+  "version": "v2.2.0",
   "keywords": [
     "censored data",
     "Gaussian process",
